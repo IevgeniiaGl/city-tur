@@ -1,0 +1,50 @@
+/* HOME HERO SLIDER */
+.hero-slider{
+    position: relative;
+}
+
+.heroSwiper{
+    height: 650px;
+}
+
+.heroSwiper .swiper-slide{
+    position: relative;
+}
+
+.heroSwiper .swiper-slide img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+}
+
+.hero-content{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 2;
+    color: var(--white);
+    text-align: left;
+}
+
+.hero-content h1{
+    font-size: 72px;
+    margin-bottom: 20px;
+    max-width: 900px;
+    color: var(--white);
+    text-align: left;
+}
+
+.hero-content p{
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 0 30px;
+}

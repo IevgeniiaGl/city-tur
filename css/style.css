@@ -1,0 +1,18 @@
+@import url("reset.css?v=24");
+@import url("variables.css?v=24");
+@import url("common.css?v=24");
+@import url("header.css?v=24");
+@import url("footer.css?v=24");
+@import url("hero.css?v=24");
+@import url("categories.css?v=24");
+@import url("events.css?v=24");
+@import url("locations.css?v=24");
+@import url("tags.css?v=24");
+@import url("location-page.css?v=24");
+@import url("start.css?v=24");
+@import url("hotel.css?v=24");
+@import url("pages.css?v=24");
+@import url("theme.css?v=24");
+@import url("mobile.css?v=24");
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=PT+Sans+Narrow:wght@400;700&display=swap');

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityTur — Кишинёв</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/style.css?v=24">
+</head>
+
+<body class="site site--home">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero-slider">
+            <div class="swiper heroSwiper">
+                <div class="swiper-wrapper">
+
+                    <div class="swiper-slide">
+                        <img src="img/citytur/restaurant-01.jpg" alt="">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content container">
+                            <h1>Куда пойти в Кишинёве сегодня?</h1>
+                            <p>Рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                            <a href="restaurants.html" class="btn btn--primary btn--lg">Найти место</a>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <img src="img/citytur/hero-lobby.jpg" alt="">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content container">
+                            <h1>Отели и СПА для выходных в городе</h1>
+                            <p>Номера, СПА-программы и предложения для двоих.</p>
+                            <a href="restaurants.html" class="btn btn--primary btn--lg">Найти место</a>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <img src="img/citytur/restaurant-08.jpg" alt="">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content container">
+                            <h1>Бронируйте столик без звонков</h1>
+                            <p>Отправляйте заявки в рестораны, отели и СПА прямо на сайте.</p>
+                            <a href="restaurants.html" class="btn btn--primary btn--lg">Найти место</a>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <section class="categories">
+            <div class="container">
+
+                <div class="section-head">
+                    <h2>Выберите заведение</h2>
+                </div>
+
+                <div class="categories__grid">
+
+                    <a href="restaurants.html" class="category-card">
+                        <img src="img/citytur/restaurant-07.jpg" alt="Рестораны">
+                        <div class="category-card__content">
+                            <h3>Рестораны</h3>
+                        </div>
+                </a>
+
+                    <a href="#" class="category-card">
+                        <img src="img/citytur/cat-coffee.jpg" alt="Кофейни">
+                        <div class="category-card__content">
+                            <h3>Кофейни</h3>
+                        </div>
+                </a>
+
+                    <a href="#" class="category-card">
+                        <img src="img/citytur/cat-bar.jpg" alt="Бары">
+                        <div class="category-card__content">
+                            <h3>Бары</h3>
+                        </div>
+                </a>
+
+                    <a href="hotel.html" class="category-card">
+                        <img src="img/citytur/cat-hotel.jpg" alt="Отели">
+                        <div class="category-card__content">
+                            <h3>Отели</h3>
+                        </div>
+                </a>
+
+                    <a href="#" class="category-card">
+                        <img src="img/citytur/cat-spa.jpg" alt="СПА-центры">
+                        <div class="category-card__content">
+                            <h3>СПА-центры</h3>
+                        </div>
+                </a>
+
+                    <a href="#" class="category-card">
+                        <img src="img/citytur/cat-pastry.jpg" alt="Кондитерские">
+                        <div class="category-card__content">
+                            <h3>Кондитерские</h3>
+                        </div>
+                </a>
+
+                    <a href="#" class="category-card">
+                        <img src="img/citytur/cat-brunch.jpg" alt="Завтраки и бранчи">
+                        <div class="category-card__content">
+                            <h3>Завтраки и бранчи</h3>
+                        </div>
+                </a>
+
+                    <a href="#" class="category-card">
+                        <img src="img/citytur/cat-gym.jpg" alt="Фитнес-клубы">
+                        <div class="category-card__content">
+                            <h3>Фитнес-клубы</h3>
+                        </div>
+                </a>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="events">
+            <div class="container">
+
+                <div class="section-head">
+                    <h2>Предложения недели</h2>
+                    <p>Бранчи, ужины от шефа и СПА-программы в заведениях города.</p>
+                </div>
+
+                <div class="events__grid">
+
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-brunch.jpg" alt="Бранч выходного дня">
+                            <span class="event-card__date">По выходным</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="event-card__body">
+                            <span class="tag tag-orange">Ресторан</span>
+
+                            <h3>Бранч выходного дня</h3>
+
+                            <div class="event-card__company">Casa Mare</div>
+
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">350 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Хочу</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/offer-spa.jpg" alt="СПА-день для двоих">
+                            <span class="event-card__date">До 31 октября 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="event-card__body">
+                            <span class="tag tag-green">СПА</span>
+
+                            <h3>СПА-день для двоих</h3>
+
+                            <div class="event-card__company">Aqua SPA</div>
+
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">1200 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Хочу</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/restaurant-03.jpg" alt="Ужин от шефа: 5 блюд">
+                            <span class="event-card__date">24 октября 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="event-card__body">
+                            <span class="tag tag-orange">Ресторан</span>
+
+                            <h3><a href="event.html">Иммерсивный ужин «Пять чувств»</a></h3>
+
+                            <div class="event-card__company">Casa Mare</div>
+
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">1450 <small>MDL</small></div>
+                                <a href="event.html" class="btn btn--green event-card__button">Хочу</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="show-more">
+                    <a href="events.html">Показать все <span>+</span></a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="locations">
+            <div class="container">
+
+                <div class="section-head">
+                    <h2>Популярные заведения</h2>
+                    <p>Рестораны, кофейни, бары, отели и СПА, которые чаще всего выбирают гости города.</p>
+                </div>
+
+                <div class="locations__grid">
+
+                    <article class="card location-card">
+                        <a href="restaurant.html" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-02.jpg" alt="Casa Mare">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Casa Mare</h3>
+
+                            <div class="location-card__meta">
+                                <span>350 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-coffee.jpg" alt="Kofeinia Centru">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-brown">Кофейня</span>
+                            </div>
+
+                            <h3>Kofeinia Centru</h3>
+
+                            <div class="location-card__meta">
+                                <span>800 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Sky Bar 360">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-purple">Бар</span>
+                            </div>
+
+                            <h3>Sky Bar 360</h3>
+
+                            <div class="location-card__meta">
+                                <span>1,1 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="hotel.html" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-hotel.jpg" alt="Hotel Central">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-blue">Отель</span>
+                            </div>
+
+                            <h3>Hotel Central</h3>
+
+                            <div class="location-card__meta">
+                                <span>1,4 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-spa.jpg" alt="Aqua SPA">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-green">СПА</span>
+                            </div>
+
+                            <h3>Aqua SPA</h3>
+
+                            <div class="location-card__meta">
+                                <span>2,2 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-pastry.jpg" alt="Dolce Pâtisserie">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Кондитерская</span>
+                            </div>
+
+                            <h3>Dolce Pâtisserie</h3>
+
+                            <div class="location-card__meta">
+                                <span>2,7 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/include.js?v=7"></script>
+
+</body>
+
+</html>

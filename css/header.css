@@ -1,0 +1,256 @@
+.header{
+    height: 72px;
+    background: var(--header-bg);
+}
+
+.header__inner{
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-right: 130px;
+
+    color: var(--white);
+}
+
+.logo__mark{
+    flex: 0 0 auto;
+    width: 30px;
+    height: 36px;
+}
+
+.logo__text{
+    font-family: var(--font-body);
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+}
+
+.nav{
+    display: flex;
+    align-items: center;
+    gap: 56px;
+
+    margin-right: auto;
+}
+
+.nav a{
+    position: relative;
+    padding-block: 6px;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color var(--transition);
+}
+
+.nav a:hover,
+.nav a[aria-current]{
+    color: var(--accent);
+}
+
+/* "Места" dropdown */
+.nav__item{
+    position: relative;
+}
+
+.nav__toggle{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color var(--transition);
+}
+
+.nav__toggle::after{
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--transition);
+}
+
+.nav__toggle:hover,
+.nav__toggle[aria-current],
+.nav__toggle[aria-expanded="true"]{
+    color: var(--accent);
+}
+
+.nav__toggle[aria-expanded="true"]::after{
+    transform: translateY(2px) rotate(225deg);
+}
+
+.nav__toggle:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.header__actions{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* Right side: favorites, language, account.
+   Icons are SVG files drawn through a mask (no inline <svg> in the header fragment:
+   a dev server injecting its reload script into </svg> would break the markup). */
+.header__icon{
+    display: block;
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.header__icon--heart{ --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E%3C/svg%3E"); }
+
+.header__icon--globe{ --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E"); width: 20px; height: 20px; }
+
+.header__icon--user{ --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.83 17.5v-1.67a3.33 3.33 0 0 0-3.33-3.33h-5a3.33 3.33 0 0 0-3.33 3.33v1.67'/%3E%3Ccircle cx='10' cy='5.83' r='3.33'/%3E%3C/svg%3E"); width: 22px; height: 22px; }
+
+.header__icon-btn{
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--white);
+    transition: color var(--transition), background-color var(--transition);
+}
+
+.header__icon-btn:hover{
+    background: rgba(255,255,255,.1);
+    color: var(--accent);
+}
+
+.header__lang{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 6px;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    transition: color var(--transition);
+}
+
+.header__lang:hover{
+    color: var(--accent);
+}
+
+.nav a:focus-visible,
+.header__lang:focus-visible,
+.header__icon-btn:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.header__menu{ display: contents; }
+
+.header__toggle{ display: none; }
+
+/* Desktop: the menu sits in the exact centre of the header */
+@media (min-width: 1101px){
+    .header__inner{ position: relative; }
+
+    .header .nav{
+        position: absolute;
+        left: 50%;
+        margin-right: 0;
+        transform: translateX(-50%);
+    }
+
+    .header__actions{ margin-left: auto; }
+
+    .header .nav{ z-index: 110; }
+
+    .nav__dropdown{
+        position: absolute;
+        top: 100%;
+        left: -24px;
+        padding-top: 21px;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity var(--transition), visibility var(--transition);
+    }
+
+    .nav__item.is-open .nav__dropdown{
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .nav__panel{
+        display: grid;
+        grid-template-columns: max-content;
+        padding: 12px;
+        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        background: var(--header-bg);
+        box-shadow: 0 16px 36px rgba(0,0,0,.28);
+    }
+
+    .header .nav__panel a{
+        padding: 10px 28px 10px 12px;
+        border-radius: var(--radius-xs);
+        text-transform: none;
+    }
+
+    .header .nav__panel a:hover{ background: rgba(255,255,255,.08); }
+}
+
+@media (max-width: 1100px){
+    .header{ position: relative; z-index: 100; }
+
+    .header .logo{ margin-right: auto; }
+
+    .header__toggle{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 10px; border: 0; background: transparent; color: var(--white); cursor: pointer; }
+
+    .header__toggle span{ display: block; width: 24px; height: 2px; background: currentColor; }
+
+    .header__toggle[aria-expanded="true"] span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+
+    .header__toggle[aria-expanded="true"] span:nth-child(2){ opacity: 0; }
+
+    .header__toggle[aria-expanded="true"] span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+    .header__toggle:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .header__menu{ display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 16px 24px 24px; max-height: calc(100dvh - 72px); overflow-y: auto; background: var(--header-bg); box-shadow: 0 12px 20px rgba(0,0,0,.12); }
+
+    .header--menu-open .header__menu{ display: block; }
+
+    .header .nav{ flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
+
+    .header .nav a{ display: block; padding: 14px 0; font-size: 16px; }
+
+    .nav__toggle{ width: 100%; justify-content: space-between; padding: 14px 4px 14px 0; font-size: 16px; }
+
+    .nav__dropdown{ display: none; padding: 0 0 8px 16px; }
+
+    .nav__item.is-open .nav__dropdown{ display: block; }
+
+    .header .nav__panel a{ padding: 10px 0; text-transform: none; }
+
+    .header__actions{ justify-content: flex-start; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); }
+
+    .header__lang{ min-width: 44px; min-height: 44px; }
+}

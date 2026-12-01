@@ -1,0 +1,102 @@
+/* Slider headline: white, left-aligned on the photo */
+.site .hero-content h1{
+    color: var(--white);
+    text-align: left;
+}
+
+.site .swiper-pagination-bullet-active{
+    background: var(--accent);
+}
+
+/* «Хочу» buttons on offer cards use the accent colour */
+.site .event-card__button{
+    background: var(--accent);
+}
+
+.site .event-card__button:hover{
+    background: var(--accent-hover);
+}
+
+/* Event details (event.html): accent label and a strong value */
+.site .event-facts dt{
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.site .event-facts dd{
+    color: var(--black);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.site .event-facts dd a{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Accent "go to page" arrow after the organiser name (SVG mask, coloured by --accent) */
+.site .event-facts dd a::after{
+    content: "";
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M9 7h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M9 7h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform var(--transition), background-color var(--transition);
+}
+
+.site .event-facts dd a:hover::after{
+    background: var(--accent-hover);
+    transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce){
+    .site .event-facts dd a::after{
+        transition: none;
+    }
+}
+
+/* Breadcrumb links */
+.breadcrumbs a{
+    color: inherit;
+}
+
+.breadcrumbs a:hover{
+    color: var(--text);
+}
+
+/* Home: semi-transparent header over the slider photo */
+.site--home .header{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(38,42,49,.6);
+}
+
+.site--home .header--menu-open{
+    background: var(--header-bg);
+}
+
+/* The photo extends under the header; the text keeps its position on the page */
+.site--home .heroSwiper{
+    height: 722px;
+}
+
+.site--home .hero-content{
+    top: calc(50% + 36px);
+}
+
+/* Event page: light orange outline around the "Принять участие" card */
+.event-page .location-details__contacts .location-sidebar--contact{
+    border-color: rgba(248,139,66,.5);
+}

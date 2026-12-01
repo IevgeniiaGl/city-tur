@@ -1,0 +1,64 @@
+:root{
+    /* Brand */
+    --green: #262A31;
+    --green-dark: #16191E;
+    --header-bg: #262A31;
+    --accent: #F88B42;
+    --accent-hover: #E67A31;
+    --accent-soft: #FCE4D6;
+    --accent-ink: #924216;
+
+    /* Text */
+    --black: #000;
+    --text: #2D2D2D;
+    --text-strong: #2F2F2F;
+    --gray-900: #222;
+    --gray-850: #252525;
+    --gray-800: #333;
+    --gray-700: #4A4A4A;
+    --gray-650: #4B4B4B;
+    --gray-600: #555;
+    --gray-550: #666;
+    --muted: #6F6F6F;
+    --gray-500: #777;
+    --white: #FFFFFF;
+
+    /* Lines and surfaces */
+    --line: #ECECEC;
+    --line-soft: #E8E8E8;
+    --line-warm: #E7E1D8;
+    --line-cool: #E5E7EB;
+    --line-contact: #E3DFD9;
+    --surface-gray: #F2F3F2;
+    --surface-soft: #F6F5F2;
+    --line-input: #DCDEDE;
+    --placeholder: #DDD;
+
+    /* Typography */
+    --font-body: "Montserrat", sans-serif;
+    --font-heading: "PT Sans Narrow", sans-serif;
+
+    /* Layout */
+    --container: 1180px;
+    --section-spacing: 80px;
+
+    /* Radii */
+    --radius-xs: 8px;
+    --radius-input: 10px;
+    --radius-sm: 12px;
+    --radius-md: 14px;
+    --radius-lg: 16px;
+    --radius: 18px;
+    --radius-xl: 20px;
+    --radius-card: 22px;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-card: 0 20px 45px rgba(0,0,0,.10);
+    --shadow-card-strong: 0 20px 45px rgba(0,0,0,.12);
+    --shadow-card-hover: 0 24px 55px rgba(0,0,0,.14);
+    --shadow-soft: 0 4px 12px rgba(0,0,0,.025);
+
+    /* Motion */
+    --transition: .2s ease;
+}

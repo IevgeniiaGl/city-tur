@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Партнёрам — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=24">
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container partners">
+
+        <div class="breadcrumbs"><a href="home.html">Главная</a> / Партнёрам</div>
+
+        <h1>Партнёрам</h1>
+        <p class="page-lead">Приглашаем рестораны, кафе, бары, отели, СПА и организаторов мероприятий Кишинёва. Выберите формат, который подходит вам.</p>
+
+        <section class="page-section">
+            <h2>Предложения</h2>
+            <div class="partners__grid">
+                <article class="card offer-card">
+                    <h3>Размещение</h3>
+                    <p>Страница вашего заведения в каталоге.</p>
+                    <ul>
+                        <li>Карточка в списке мест</li>
+                        <li>Отдельная страница с фото и описанием</li>
+                        <li>Меню в PDF или номера с ценами</li>
+                        <li>Адрес, телефон и ссылка на карту</li>
+                        <li>Форма бронирования</li>
+                    </ul>
+                    <a class="btn btn--primary btn--lg" href="mailto:hello@citytur.md?subject=CityTur:%20Размещение">Обсудить</a>
+                </article>
+                <article class="card offer-card">
+                    <h3>Мероприятия</h3>
+                    <p>Для тех, кто проводит ужины, дегустации и мастер-классы.</p>
+                    <ul>
+                        <li>Всё из «Размещения»</li>
+                        <li>Отдельная страница мероприятия</li>
+                        <li>Дата, цена и что включено</li>
+                        <li>Карточка в разделе «Мероприятия»</li>
+                        <li>Заявки на участие</li>
+                    </ul>
+                    <a class="btn btn--primary btn--lg" href="mailto:hello@citytur.md?subject=CityTur:%20Мероприятия">Обсудить</a>
+                </article>
+                <article class="card offer-card">
+                    <h3>Продвижение</h3>
+                    <p>Для тех, кто хочет быть на виду.</p>
+                    <ul>
+                        <li>Всё из «Мероприятий»</li>
+                        <li>Место в слайдере на главной</li>
+                        <li>Блок «Популярные заведения»</li>
+                        <li>Место в предложениях недели</li>
+                        <li>Первые позиции в списке своей категории</li>
+                    </ul>
+                    <a class="btn btn--primary btn--lg" href="mailto:hello@citytur.md?subject=CityTur:%20Продвижение">Обсудить</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <h2>Как начать</h2>
+            <ol class="partners__steps">
+                <li>Напишите нам и расскажите о своём заведении.</li>
+                <li>Пришлите фото, описание, контакты, меню или список номеров.</li>
+                <li>Мы подготовим страницу и согласуем её с вами перед публикацией.</li>
+            </ol>
+        </section>
+
+        <section class="page-section page-cta">
+            <div>
+                <h2>Остались вопросы?</h2>
+                <p>Напишите нам, поможем выбрать формат.</p>
+            </div>
+            <a class="btn btn--primary btn--lg" href="mailto:hello@citytur.md">hello@citytur.md</a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=7"></script>
+
+</body>
+
+</html>

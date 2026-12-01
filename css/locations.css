@@ -1,0 +1,182 @@
+.locations{
+    padding: 40px 0;
+    background: var(--white);
+}
+
+.locations__grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 40px;
+}
+
+@media (max-width: 767px){
+    .locations__grid{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (min-width: 768px){
+    .locations__grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1025px){
+    .locations__grid{
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* LOCATION CARD (extends .card) */
+.location-card{
+    position: relative;
+
+    box-shadow: var(--shadow-card);
+
+    transition: .25s;
+}
+
+.location-card:hover{
+    transform: translateY(-4px);
+
+    box-shadow: var(--shadow-card-hover);
+}
+
+.location-card__image{
+    position: relative;
+
+    aspect-ratio: 1.9 / 1;
+}
+
+.location-card__image img{
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.location-card__body{
+    display: flex;
+    flex-direction: column;
+
+    padding: 22px;
+}
+
+.location-card__tags{
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 22px;
+}
+
+.location-card__tags .tag{
+    margin-bottom: 0;
+}
+
+.location-card h3{
+    margin-bottom: 22px;
+
+    color: var(--text-strong);
+
+    font-size: 28px;
+    line-height: 1.05;
+}
+
+.location-card__meta{
+    margin-top: auto;
+
+    display: flex;
+    align-items: center;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.location-card__meta::before{
+    content: "";
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    background: url("../img/icons/distance-pin.svg?v=12") center / contain no-repeat;
+}
+
+/* Route cards (routs.html and "Другие маршруты"): route length icon */
+.location-card:is([href^="route-"], :has(> a[href^="route-"])) .location-card__meta::before{
+    background-image: url("../img/icons/route-length.svg");
+}
+
+/* CATEGORY LISTING (category-winerys.html) */
+.locations-toolbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line-warm);
+}
+
+.locations-toolbar__count{
+    color: var(--gray-650);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.locations-view-switch{
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-gray);
+}
+
+.locations-view-switch button{
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.locations-view-switch button:hover{
+    color: var(--text);
+}
+
+.locations-view-switch button.active{
+    background: var(--white);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+.locations-view-switch button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Listing pages: same 32px from the line to the toolbar content and to the cards */
+.page-hero .locations-toolbar{
+    padding-top: 32px;
+}
+
+.page-hero + .locations{
+    padding-top: 32px;
+}
+
+.page-hero + .locations .locations__grid{
+    margin-top: 0;
+}

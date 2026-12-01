@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Mare — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=24">
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu" aria-current="true">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="location-page location-page--panoramic">
+
+        <div class="location-crumbs container"><div class="breadcrumbs"><a href="home.html">Главная</a> / <a href="restaurants.html">Рестораны</a> / Casa Mare</div></div>
+        <section class="location-hero location-hero--contained">
+            <div class="location-hero__gallery"><img src="img/citytur/restaurant-02.jpg" alt="Casa Mare"></div>
+        </section>
+
+        <nav class="location-nav">
+            <div class="container">
+                <a href="#about" class="active">Описание</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#menu">Меню</a>
+                <a href="#services">Услуги</a>
+                <a href="#booking">Бронирование</a>
+                <a href="#nearby">Рядом</a>
+            </div>
+        </nav>
+
+        <div class="location-details container">
+            <div class="location-details__content">
+
+        <section class="location-about" id="about">
+            <div class="container">
+
+                <span class="location-about__category">Ресторан</span>
+                <h1 class="location-about__title">Casa Mare</h1>
+
+                <div class="location-inline-contacts" aria-label="Контакты">
+                    <div class="location-sidebar__item location-sidebar__item--compact location-sidebar__item--distance">
+                        <span class="location-sidebar__icon"><img src="img/icons/distance-pin.svg?v=12" alt=""></span>
+                        <div class="location-sidebar__value">350 м от вас</div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/phone-contact-orange.svg" alt="Телефон"></span>
+                        <div class="location-sidebar__value"><a href="tel:+37322000120">+373 22 000 120</a></div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/pin-contact-orange.svg" alt="Адрес"></span>
+                        <div class="location-sidebar__value">бул. Штефан чел Маре, 120, Кишинёв<a class="location-sidebar__map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chisinau%2C%20Stefan%20cel%20Mare%20120" target="_blank" rel="noopener noreferrer">(на карте)</a></div>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Casa Mare — ресторан в самом центре Кишинёва, где молдавская домашняя кухня встречается с европейскими блюдами. Большой светлый зал, деревянные столы и открытая кухня создают атмосферу семейного обеда.
+                </p>
+
+                <p class="section-description">
+                    В меню — плацинды, мамалыга с брынзой, зама, блюда на гриле и сезонные салаты. Винная карта собрана из вин небольших молдавских виноделен, а сомелье поможет подобрать вино к каждому блюду.
+                </p>
+
+                <p class="section-description">
+                    Днём сюда заходят на бизнес-ланч, по выходным — на бранч всей семьёй. Летом работает терраса с видом на бульвар, а по пятницам вечером играет живая музыка: джаз и акустические концерты.
+                </p>
+
+                <p class="section-description">
+                    Ресторан принимает банкеты и праздники до 60 гостей. Столик на вечер пятницы и выходных лучше забронировать заранее. Если у гостей есть пищевые ограничения, сообщите о них при бронировании.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="location-gallery location-gallery--carousel" id="gallery">
+            <div class="container">
+
+                <div class="location-gallery__heading">
+                    <h2>Галерея</h2>
+                    <div class="location-gallery__controls" aria-label="Управление галереей">
+                        <button type="button" class="location-gallery__prev" aria-label="Предыдущие фотографии" aria-controls="location-photo-strip" disabled>←</button>
+                        <button type="button" class="location-gallery__next" aria-label="Следующие фотографии" aria-controls="location-photo-strip" disabled>→</button>
+                    </div>
+                </div>
+
+                <div class="gallery-grid" id="location-photo-strip" tabindex="0" role="group" aria-label="Фотографии ресторана, прокручиваемая галерея">
+                    <img src="img/citytur/restaurant-02.jpg" alt="Casa Mare — фото 1">
+                    <img src="img/citytur/restaurant-05.jpg" alt="Casa Mare — фото 2">
+                    <img src="img/citytur/restaurant-04.jpg" alt="Casa Mare — фото 3">
+                    <img src="img/citytur/restaurant-09.jpg" alt="Casa Mare — фото 4">
+                    <img src="img/citytur/restaurant-06.jpg" alt="Casa Mare — фото 5">
+                </div>
+
+            </div>
+        </section>
+
+        <section class="pdf-menu" id="menu">
+            <div class="container">
+                <h2 class="section-title">Меню</h2>
+                <div class="pdf-menu__card">
+                    <a class="pdf-menu__preview" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener" aria-label="Открыть меню в PDF"><img src="img/citytur/menu-preview.jpg" alt="Первая страница меню Casa Mare" loading="lazy"></a>
+                    <div class="pdf-menu__body">
+                        <h3>Меню ресторана Casa Mare</h3>
+                        <p>Закуски, салаты, супы, горячее, паста, десерты, напитки и вино.</p>
+                        <p class="pdf-menu__meta">PDF, 122 КБ</p>
+                        <div class="pdf-menu__actions">
+                            <a class="btn btn--primary btn--lg" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Открыть меню</a>
+                            <a class="pdf-menu__download" href="files/menu-casa-mare.pdf" download>Скачать PDF</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="location-services" id="services">
+            <div class="container">
+
+                <h2 class="section-title">Услуги</h2>
+
+                <div class="services-grid">
+
+                    <div class="service-item">
+                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <span>Молдавская и европейская кухня</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <span>Летняя терраса</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <span>Винная карта молдавских вин</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <span>Детское меню</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <span>Живая музыка по пятницам</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <span>Банкеты до 60 гостей</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+            </div>
+            <div class="location-details__contacts">
+                <aside class="location-sidebar location-sidebar--contact" aria-label="Бронирование столика">
+                    <h3 class="location-sidebar__title">Забронировать столик</h3>
+                    <form class="location-sidebar__form">
+                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">Отправить заявку</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">Отправить заявку</span></button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+
+        <section class="booking-band" id="booking" aria-labelledby="booking-title"><div class="container booking-layout"><div class="booking-intro"><h2 id="booking-title">Забронировать столик</h2><p>Выберите дату, время и количество гостей. Ресторан подтвердит бронь по телефону.</p><p class="booking-availability">Тестовая страница: заявка никуда не отправляется.</p></div>
+            <form class="booking-form" aria-label="Форма бронирования столика">
+                <label>Ваше имя<input class="input" name="name" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться"></label>
+                <label>Телефон<input class="input" name="phone" type="tel" autocomplete="tel" required minlength="6" maxlength="30" placeholder="+373"></label>
+                <label>Дата<input class="input" name="date" type="date" required></label>
+                <label>Время<input class="input" name="time" type="time" required></label>
+                <label>Количество гостей<input class="input" name="guests" type="number" min="1" step="1" value="2" required></label>
+                <label class="booking-wide">Пожелания <span class="booking-optional">необязательно</span><textarea class="input" name="comment" rows="3" maxlength="1500" placeholder="Особый повод, столик на террасе, детский стул"></textarea></label>
+                <div class="booking-wide booking-submit"><button type="submit" class="btn btn--primary btn--lg">Проверить заявку <span aria-hidden="true">→</span></button><p class="booking-status" role="status" aria-live="polite"></p></div>
+            </form></div>
+        </section>
+
+        <section class="locations" id="nearby">
+            <div class="container">
+
+                <div class="section-head">
+                    <h2>Рядом с рестораном</h2>
+                </div>
+
+                <div class="locations__grid">
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-coffee.jpg" alt="Kofeinia Centru">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-brown">Кофейня</span>
+                            </div>
+
+                            <h3>Kofeinia Centru</h3>
+
+                            <div class="location-card__meta">
+                                <span>450 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Sky Bar 360">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-purple">Бар</span>
+                            </div>
+
+                            <h3>Sky Bar 360</h3>
+
+                            <div class="location-card__meta">
+                                <span>800 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-pastry.jpg" alt="Dolce Pâtisserie">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Кондитерская</span>
+                            </div>
+
+                            <h3>Dolce Pâtisserie</h3>
+
+                            <div class="location-card__meta">
+                                <span>1,2 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=7"></script>
+
+</body>
+
+</html>

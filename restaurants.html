@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рестораны Кишинёва — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=24">
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu" aria-current="true">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="locations-page">
+
+        <section class="page-hero">
+            <div class="container">
+
+                <div class="breadcrumbs">
+                    Главная / Кишинёв / Рестораны
+                </div>
+
+                <h1>Рестораны Кишинёва</h1>
+
+                <div class="page-tags page-tags--districts" role="group" aria-label="Районы">
+                    <a href="#" class="page-tag">Центр</a>
+                    <a href="#" class="page-tag">Ботаника</a>
+                    <a href="#" class="page-tag">Буюканы</a>
+                    <a href="#" class="page-tag">Рышкановка</a>
+                    <a href="#" class="page-tag">Чеканы</a>
+                    <a href="#" class="page-tag">Телецентр</a>
+                    <a href="#" class="page-tag">Старая Почта</a>
+                    <a href="#" class="page-tag">Скулянка</a>
+                    <a href="#" class="page-tag">Аэропорт</a>
+                </div>
+
+                <div class="page-tags">
+                    <a href="#" class="page-tag">Молдавская кухня</a>
+                    <a href="#" class="page-tag">Итальянская</a>
+                    <a href="#" class="page-tag">Грузинская</a>
+                    <a href="#" class="page-tag">Азиатская</a>
+                    <a href="#" class="page-tag">Кофейни</a>
+                    <a href="#" class="page-tag">Завтраки</a>
+                    <a href="#" class="page-tag">Бизнес-ланч</a>
+                    <a href="#" class="page-tag">Терраса</a>
+                    <a href="#" class="page-tag">С видом на город</a>
+                    <a href="#" class="page-tag">Винный бар</a>
+                    <a href="#" class="page-tag">Крафтовое пиво</a>
+                    <a href="#" class="page-tag">Коктейли</a>
+                    <a href="#" class="page-tag">Стейк-хаус</a>
+                    <a href="#" class="page-tag">Веганское меню</a>
+                    <a href="#" class="page-tag">Детское меню</a>
+                    <a href="#" class="page-tag">Живая музыка</a>
+                    <a href="#" class="page-tag">Романтический ужин</a>
+                    <a href="#" class="page-tag">Десерты</a>
+                    <a href="#" class="page-tag">Открыто сейчас</a>
+                    <a href="#" class="page-tag">Рядом со мной</a>
+                </div>
+
+                <div class="locations-toolbar">
+                    <div class="locations-toolbar__count">Найдено 9 ресторанов</div>
+
+                    <div class="locations-view-switch" role="group" aria-label="Вид списка">
+                        <button type="button" class="active" aria-pressed="true" aria-label="Список" title="Список"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+                        <button type="button" aria-pressed="false" aria-label="Карта" title="Карта"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg></button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="locations">
+            <div class="container">
+
+                <div class="locations__grid">
+
+                    <article class="card location-card">
+                        <a href="restaurant.html" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-01.jpg" alt="Casa Mare">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Casa Mare</h3>
+
+                            <div class="location-card__meta">
+                                <span>350 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-02.jpg" alt="Pasta & Vino">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Pasta & Vino</h3>
+
+                            <div class="location-card__meta">
+                                <span>600 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-03.jpg" alt="Kofeinia Centru">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Kofeinia Centru</h3>
+
+                            <div class="location-card__meta">
+                                <span>800 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-04.jpg" alt="Tbilisi Lounge">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Tbilisi Lounge</h3>
+
+                            <div class="location-card__meta">
+                                <span>1,2 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-05.jpg" alt="Grill House 21">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Grill House 21</h3>
+
+                            <div class="location-card__meta">
+                                <span>1,5 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-06.jpg" alt="Green Bowl">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Green Bowl</h3>
+
+                            <div class="location-card__meta">
+                                <span>1,9 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-07.jpg" alt="Sky Bar 360">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Sky Bar 360</h3>
+
+                            <div class="location-card__meta">
+                                <span>2,4 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-08.jpg" alt="Bistro Parcul">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Bistro Parcul</h3>
+
+                            <div class="location-card__meta">
+                                <span>3,1 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/restaurant-09.jpg" alt="Sakura Sushi">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Ресторан</span>
+                            </div>
+
+                            <h3>Sakura Sushi</h3>
+
+                            <div class="location-card__meta">
+                                <span>4,6 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=7"></script>
+
+</body>
+
+</html>

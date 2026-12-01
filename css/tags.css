@@ -1,0 +1,150 @@
+.tag{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    align-self:flex-start;
+
+    height:30px;
+    padding:0 14px;
+
+    border-radius:var(--radius-pill);
+
+    font-size:12px;
+    font-weight:600;
+
+    white-space:nowrap;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.tag-purple{
+    background:#EFE5FF;
+    color:#7A49B7;
+}
+
+.tag-green{
+    background:#DDF7DE;
+    color:#3F8D54;
+}
+
+.tag-orange{
+    background:#FFE8D5;
+    color:#D27A1E;
+}
+
+.tag-blue{
+    background:#DDEFFF;
+    color:#3376C6;
+}
+
+.tag-brown{
+    background:#F4E8D6;
+    color:#9B6B2F;
+}
+
+/* Filter tags under page titles (one neutral style) */
+.page-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:32px 0;
+}
+
+.page-tag{
+    display:inline-flex;
+    align-items:center;
+    min-height:34px;
+    padding:6px 14px;
+    border-radius:var(--radius-pill);
+    background:var(--surface-gray);
+    color:var(--gray-650);
+    font-size:13px;
+    font-weight:600;
+    line-height:1.3;
+    text-decoration:none;
+    transition:background-color var(--transition), color var(--transition);
+}
+
+.page-tag:hover{
+    background:#E4E6E4;
+    color:var(--text);
+}
+
+.page-tag:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+}
+
+/* District tags: a separate row above the other tags */
+.page-tags--districts{
+    margin-bottom:12px;
+}
+
+.page-tags--districts ~ .page-tags{
+    margin-top:12px;
+}
+
+/* All districts stay visible; only the other tags collapse */
+.page-tags.page-tags--districts:not(.is-expanded){
+    max-height:none;
+}
+
+/* "Показать все": text colour of the tags, in the right corner */
+.page-tags__more{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    width:fit-content;
+    margin:-12px 0 32px auto;
+    padding:0;
+    border:0;
+    background:none;
+    color:var(--gray-650);
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:color var(--transition);
+}
+
+.page-tags__more[hidden]{
+    display:none;
+}
+
+.page-tags__more:hover{
+    color:var(--text);
+}
+
+.page-tags__more::after{
+    content:"\2193";
+}
+
+.page-tags.is-expanded + .page-tags__more::after{
+    content:"\2191";
+}
+
+.page-tags__more:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:4px;
+}
+
+/* Collapsed: one row on desktop (34px tag) */
+.page-tags:not(.is-expanded){
+    max-height:34px;
+    overflow:hidden;
+}
+
+@media (max-width: 767px){
+    /* Two rows on phones: 2 × 34px tags + 8px gap */
+    .page-tags:not(.is-expanded){
+        max-height:76px;
+    }
+}
+
+/* Tags on cards (events, locations): smaller than standalone tags */
+.card .tag{
+    height:24px;
+    padding:0 10px;
+    font-size:10px;
+    letter-spacing:.03em;
+}

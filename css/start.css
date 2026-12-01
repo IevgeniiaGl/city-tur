@@ -1,0 +1,31 @@
+/* START PAGE (index.html): plain links to all project pages */
+.start{
+    padding-block: 48px 80px;
+}
+
+.start h2{
+    margin: 36px 0 12px;
+}
+
+.start__list{
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.start__list a{
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.start__list a:hover{
+    color: var(--accent);
+}
+
+.start__list a:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}

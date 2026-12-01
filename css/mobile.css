@@ -1,0 +1,131 @@
+/* MOBILE FIXES: loaded last, small screens only (except dialog and favourites) */
+
+/* The reset removes the auto margin that centres a dialog */
+.request-dialog{
+    margin: auto;
+}
+
+/* Favourite: 44px touch area around the heart, filled when pressed */
+.event-card__favorite::before{
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+}
+
+.event-card__favorite{
+    z-index: 3;
+}
+
+.event-card__favorite[aria-pressed="true"]{
+    color: var(--accent);
+}
+
+@media (max-width: 1024px){
+    .categories__grid{
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .category-card__content h3{ font-size: 20px; }
+
+    .category-card{ height: 210px; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px){
+    .events__grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px){
+    /* Home slider */
+    .heroSwiper,
+    .site--home .heroSwiper{ height: 560px; }
+
+    .site .hero-content h1{
+        margin-bottom: 16px;
+        font-size: clamp(36px, 11vw, 52px);
+    }
+
+    .hero-content p{
+        margin-bottom: 24px;
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+    /* Headings */
+    .page-hero h1,
+    .start h1,
+    .about h1,
+    .partners h1{ font-size: 40px; }
+
+    .section-head{ margin-bottom: 28px; }
+
+    /* Categories: two columns */
+    .categories{ padding: 40px 0 24px; }
+
+    .categories__grid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card{ height: 150px; }
+
+    .category-card__content{ left: 14px; right: 14px; bottom: 14px; }
+
+    .category-card__content h3{
+        margin-bottom: 0;
+        font-size: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .events{ padding: 40px 0; }
+
+    /* 16px keeps iPhone from zooming in when a field gets focus */
+    .site .input,
+    .site .qty__input{ font-size: 16px; }
+
+    .booking-form .input{ min-height: 48px; }
+
+    .room-card__bottom .event-card__button{ flex: 1 1 auto; height: 44px; }
+
+    .event-card__bottom .event-card__button{ height: 44px; }
+
+    .pdf-menu__actions .btn{ width: 100%; }
+
+    .pdf-menu__download{ padding-block: 8px; }
+
+    /* Touch areas of text links */
+    .footer__col a,
+    .footer__bottom a{ padding-block: 9px; }
+
+    .footer__col{ gap: 0; }
+
+    .footer__col .footer__title{ margin-bottom: 6px; }
+
+    .footer__col > span{ padding-block: 9px; }
+
+    .show-more a,
+    .page-tags__more,
+    .read-more,
+    .event-contact-actions .link{ padding-block: 13px; }
+
+    .page-tag{ min-height: 38px; }
+
+    .page-tags:not(.is-expanded){ max-height: 84px; }
+
+    .location-crumbs .breadcrumbs,
+    .page-hero .breadcrumbs{ font-size: 13px; }
+
+    .location-crumbs .breadcrumbs a,
+    .page-hero .breadcrumbs a{
+        display: inline-block;
+        padding-block: 6px;
+    }
+
+    .start__list a{
+        display: inline-block;
+        padding-block: 4px;
+    }
+}
