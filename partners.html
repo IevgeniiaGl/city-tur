@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Партнёрам — CityTur</title>
 
-    <link rel="stylesheet" href="css/style.css?v=24">
+    <link rel="stylesheet" href="css/style.css?v=181">
+    <script>document.documentElement.dataset.theme = localStorage.getItem("citytur-theme") || "light";</script>
 </head>
 
 <body class="site">
@@ -31,6 +32,7 @@
                         <a href="#">Бары</a>
                         <a href="hotel.html">Отели</a>
                         <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
                     </div></div>
                 </div>
                 <div class="nav__item">
@@ -70,43 +72,41 @@
         <p class="page-lead">Приглашаем рестораны, кафе, бары, отели, СПА и организаторов мероприятий Кишинёва. Выберите формат, который подходит вам.</p>
 
         <section class="page-section">
-            <h2>Предложения</h2>
+            <h2>Тарифы</h2>
             <div class="partners__grid">
-                <article class="card offer-card">
-                    <h3>Размещение</h3>
-                    <p>Страница вашего заведения в каталоге.</p>
+                <article class="tariff-card">
+                    <h3>Бюджет</h3>
+                    <div class="tariff-card__price"><b>Бесплатно</b></div>
                     <ul>
                         <li>Карточка в списке мест</li>
-                        <li>Отдельная страница с фото и описанием</li>
-                        <li>Меню в PDF или номера с ценами</li>
-                        <li>Адрес, телефон и ссылка на карту</li>
-                        <li>Форма бронирования</li>
+                        <li>Страница с фото и описанием</li>
+                        <li>Меню или номера с ценами</li>
+                        <li>Адрес, телефон, карта</li>
                     </ul>
-                    <a class="btn btn--primary btn--lg" href="mailto:hello@citytur.md?subject=CityTur:%20Размещение">Обсудить</a>
+                    <a class="btn tariff-card__btn btn--lg" href="mailto:hello@citytur.md?subject=CityTur:%20Тариф%20Бюджет">Выбрать</a>
                 </article>
-                <article class="card offer-card">
-                    <h3>Мероприятия</h3>
-                    <p>Для тех, кто проводит ужины, дегустации и мастер-классы.</p>
+                <article class="tariff-card tariff-card--accent">
+                    <span class="tariff-card__badge">Популярный</span>
+                    <h3>Стандарт</h3>
+                    <div class="tariff-card__price"><b>600</b><span>лей / мес</span></div>
                     <ul>
-                        <li>Всё из «Размещения»</li>
-                        <li>Отдельная страница мероприятия</li>
-                        <li>Дата, цена и что включено</li>
-                        <li>Карточка в разделе «Мероприятия»</li>
+                        <li>Всё из «Бюджета»</li>
+                        <li>Страницы мероприятий</li>
+                        <li>Форма бронирования</li>
                         <li>Заявки на участие</li>
                     </ul>
-                    <a class="btn btn--primary btn--lg" href="mailto:hello@citytur.md?subject=CityTur:%20Мероприятия">Обсудить</a>
+                    <a class="btn btn--primary btn--lg" href="mailto:hello@citytur.md?subject=CityTur:%20Тариф%20Стандарт">Выбрать</a>
                 </article>
-                <article class="card offer-card">
-                    <h3>Продвижение</h3>
-                    <p>Для тех, кто хочет быть на виду.</p>
+                <article class="tariff-card">
+                    <h3>Премиум</h3>
+                    <div class="tariff-card__price"><b>1 000</b><span>лей / мес</span></div>
                     <ul>
-                        <li>Всё из «Мероприятий»</li>
-                        <li>Место в слайдере на главной</li>
-                        <li>Блок «Популярные заведения»</li>
-                        <li>Место в предложениях недели</li>
-                        <li>Первые позиции в списке своей категории</li>
+                        <li>Всё из «Стандарта»</li>
+                        <li>Слайдер на главной</li>
+                        <li>Первые позиции в категории</li>
+                        <li>Горячие лиды и аналитика</li>
                     </ul>
-                    <a class="btn btn--primary btn--lg" href="mailto:hello@citytur.md?subject=CityTur:%20Продвижение">Обсудить</a>
+                    <a class="btn tariff-card__btn btn--lg" href="mailto:hello@citytur.md?subject=CityTur:%20Тариф%20Премиум">Выбрать</a>
                 </article>
             </div>
         </section>
@@ -114,9 +114,26 @@
         <section class="page-section">
             <h2>Как начать</h2>
             <ol class="partners__steps">
-                <li>Напишите нам и расскажите о своём заведении.</li>
-                <li>Пришлите фото, описание, контакты, меню или список номеров.</li>
-                <li>Мы подготовим страницу и согласуем её с вами перед публикацией.</li>
+                <li>
+                    <span class="partners__step-num" aria-hidden="true">1</span>
+                    <h3>Свяжитесь с нами</h3>
+                    <p>Напишите на <a href="mailto:hello@citytur.md">hello@citytur.md</a> или позвоните по номеру <a href="tel:+37300000000">+373 00 000 000</a>.</p>
+                </li>
+                <li>
+                    <span class="partners__step-num" aria-hidden="true">2</span>
+                    <h3>Пришлите материалы</h3>
+                    <p>Фото, описание, контакты, меню или номера: всё, что хотите видеть на своей странице.</p>
+                </li>
+                <li>
+                    <span class="partners__step-num" aria-hidden="true">3</span>
+                    <h3>Проверьте страницу</h3>
+                    <p>Покажем, как будет выглядеть ваша страница, ещё до публикации.</p>
+                </li>
+                <li>
+                    <span class="partners__step-num" aria-hidden="true">4</span>
+                    <h3>Получайте гостей</h3>
+                    <p>Горячие заявки от гостей и аналитика просмотров вашей страницы.</p>
+                </li>
             </ol>
         </section>
 
@@ -141,7 +158,10 @@
                         <span class="logo__text">CityTur</span>
                 </a>
                     <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
-                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                    <div class="theme-switch" role="group" aria-label="Тема сайта">
+                        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Тёмная</button>
+                        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Светлая</button>
+                    </div>
                 </div>
 
                 <nav class="footer__col" aria-label="Город">
@@ -152,6 +172,7 @@
                     <a href="#">Бары</a>
                     <a href="hotel.html">Отели</a>
                     <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
                 </nav>
 
                 <nav class="footer__col" aria-label="Проект">
@@ -176,7 +197,7 @@
         </div>
     </footer>
 
-    <script src="js/include.js?v=7"></script>
+    <script src="js/include.js?v=23"></script>
 
 </body>
 

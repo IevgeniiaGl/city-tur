@@ -308,8 +308,10 @@
     text-align: left;
 }
 
+/* Main description text: darker and a bit bolder */
 .location-page .location-about .section-description{
-    color: #444;
+    color: var(--text);
+    font-weight: 500;
 }
 
 .location-about .section-description.is-collapsed{
@@ -323,13 +325,13 @@
 .read-more{
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--accent);
-    font-size: 15px;
-    font-weight: 700;
+    color: var(--black); /* black text button (white in the dark theme) */
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
 }
 
@@ -340,8 +342,14 @@
     margin-left: auto;
 }
 
+/* Plain chevron down after the text */
 .read-more::after{
-    content: "\2193";
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8.5 7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8.5 7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .read-more:hover{
@@ -405,9 +413,34 @@
     transition: background-color var(--transition), border-color var(--transition);
 }
 
+/* Chevron icon instead of the ← → characters (the characters stay for screen readers' fallback, hidden visually) */
+.location-gallery__controls button{
+    position: relative;
+    font-size: 0;
+    line-height: 0;
+}
+
+/* Absolutely centered, so the hidden text character does not push it off center */
+.location-gallery__controls button::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8.5 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8.5 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.location-gallery__controls button:first-child::before{
+    transform: scaleX(-1);
+}
+
 .location-gallery__controls button:hover:not(:disabled){
     border-color: var(--accent);
     background: var(--accent);
+    color: var(--white);
 }
 
 .location-gallery__controls button:disabled{
@@ -513,10 +546,14 @@
     background: var(--white);
 }
 
+/* Icon in a soft rounded square, same as the contact icons under the title */
 .location-details__content .service-item img{
     flex: 0 0 36px;
     width: 36px;
     height: 36px;
+    padding: 7px;
+    border-radius: var(--radius-input);
+    background: var(--surface-soft);
     object-fit: contain;
 }
 
@@ -539,7 +576,6 @@
 
     .event-included{ padding: 16px; }
 
-    .event-page .location-services .service-item{ min-height: 0; padding: 8px 0; }
 }
 
 /* Event page: included items as a checklist in one thin frame */
@@ -551,31 +587,6 @@
 
 .event-included .event-subtitle{
     margin-bottom: 20px;
-}
-
-.event-page .location-services .services-grid{
-    max-width: none;
-    margin: 0;
-    gap: 8px 32px;
-}
-
-.event-page .location-services .service-item{
-    gap: 14px;
-    min-height: 0;
-    padding: 10px 0;
-    background: transparent;
-}
-
-.event-page .location-services .service-item img{
-    flex: 0 0 28px;
-    width: 28px;
-    height: 28px;
-}
-
-.event-page .location-services .service-item span{
-    color: var(--gray-850);
-    font-size: 16px;
-    line-height: 1.55;
 }
 
 /* DETAILS LAYOUT (panoramic template) */
@@ -682,8 +693,12 @@
     .location-page--panoramic .location-about__category + .location-about__title{ margin-top: 0; }
 }
 
+@media (max-width: 1024px){
+    .location-page--panoramic{ --section-spacing: 96px; }
+}
+
 @media (max-width: 600px){
-    .location-page--panoramic{ --section-spacing: 48px; }
+    .location-page--panoramic{ --section-spacing: 64px; }
 
     .location-page--panoramic > section.booking-band{ padding-block: 40px; }
 }
@@ -723,6 +738,7 @@
     color: var(--black);
     font-size: 24px;
     line-height: 1.15;
+    text-align: center;
 }
 
 .location-sidebar__form{
@@ -874,7 +890,7 @@
     min-height: 52px;
     margin: 8px 20px 20px;
     padding: 14px 16px;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-xs); /* 8px */
     font-size: 15px;
 }
 
@@ -889,8 +905,9 @@
         box-shadow: none;
     }
 
+    /* Closed card on mobile: only the button, no title */
     .location-sidebar--contact:has(> .location-sidebar__form):not(.is-open) > .location-sidebar__title{
-        margin: 0 0 12px;
+        display: none;
     }
 
     .location-sidebar--contact:not(.is-open) .location-sidebar__field,
@@ -1008,37 +1025,47 @@
 }
 
 /* INLINE CONTACTS (under the title) */
+/* Contacts row: items separated by thin lines */
 .location-inline-contacts{
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 16px 28px;
+    align-items: center;
+    gap: 10px;
     margin: 0 0 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line); /* thin line under the contacts */
 }
 
-.location-inline-contacts .location-sidebar__item{
+/* Each contact: icon + text, no background */
+.location-inline-contacts .location-sidebar__item,
+.location-inline-contacts .location-sidebar__item + .location-sidebar__item{
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin: 0;
+    gap: 6px;
+    margin: 0 18px 0 0;
     padding: 0;
     border: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
+/* Icon without a circle */
 .location-inline-contacts .location-sidebar__icon{
-    flex: 0 0 24px;
-    width: 24px;
-    height: 24px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    background: transparent;
 }
 
 .location-inline-contacts .location-sidebar__icon img{
     width: 24px;
     height: 24px;
-    filter: brightness(0) opacity(.72);
 }
 
 .location-inline-contacts .location-sidebar__value{
-    color: var(--gray-600);
+    color: var(--text);
     font-size: 14px;
     font-weight: 600;
     line-height: 1.4;
@@ -1047,14 +1074,6 @@
 
 .location-inline-contacts .location-sidebar__value a{
     color: inherit;
-}
-
-.location-inline-contacts .location-sidebar__value .location-sidebar__map-link{
-    display: inline;
-    margin-left: 8px;
-    color: var(--accent);
-    font-size: 12px;
-    white-space: nowrap;
 }
 
 /* BOOKING */
@@ -1159,17 +1178,106 @@
 }
 
 /* Program uses the route timeline (.route-points__list) */
-.event-contact-copy{
-    margin-bottom: 20px;
-    color: var(--gray-600);
-    line-height: 1.7;
-}
-
-.event-contact-actions{
+.event-contacts__head{
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin-bottom: 24px;
+}
+
+.event-contacts__label{
+    display: block;
+    margin-bottom: 4px;
+    color: var(--gray-550);
+    font-size: 14px;
+}
+
+.location-page .event-contacts__head h2,
+.event-page .event-contacts__head h2{
+    margin: 0;
+}
+
+.event-contacts__head h2 a{
+    color: inherit;
+}
+
+.event-contacts__grid{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 32px;
+    margin: 0;
+    padding: 28px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-lg);
+}
+
+.contact-item{
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+
+.contact-item > div{
+    min-width: 0;
+}
+
+.contact-item__icon{
+    flex: none;
+    color: var(--black);
+}
+
+.contact-item dt{
+    margin-bottom: 6px;
+    color: var(--gray-550);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.contact-item dd{
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.contact-item dd a{
+    color: inherit;
+}
+
+.contact-item dd .contact-item__map{
+    color: var(--accent);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#request{
+    scroll-margin-top: 24px;
+}
+
+@media (max-width: 1024px){
+    .event-contacts__grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px){
+    .event-contacts__head .btn{ width: 100%; }
+
+    .event-contacts__grid{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding: 20px 16px;
+    }
+
+    .contact-item dd a{
+        display: inline-block;
+        padding-block: 6px;
+        margin-block: -6px;
+    }
 }
 
 /* SHARED EVENTS (bottom of location pages) */
@@ -1268,4 +1376,423 @@
 /* Event page: plain-text sections below the columns start at the left edge */
 .event-page > section .section-description{
     text-align: left;
+}
+
+/* CONTACT BAND: dark strip with phone, call and route buttons */
+.contact-band{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+    padding: 36px 40px;
+    border-radius: var(--radius-xl);
+    background: var(--header-bg);
+    color: var(--white);
+}
+
+.contact-band__label{
+    display: block;
+    margin-bottom: 4px;
+    color: rgba(255,255,255,.6);
+    font-size: 14px;
+}
+
+.contact-band h2{
+    margin: 0;
+    color: var(--white);
+}
+
+.contact-band__main p{
+    margin-top: 8px;
+    color: rgba(255,255,255,.8);
+}
+
+/* More air between the place name and the address */
+.contact-band__main h2 + .contact-band__address{
+    margin-top: 16px;
+}
+
+.contact-band__main a{
+    color: var(--accent);
+}
+
+/* Address line with a map pin, same orange as the phone icon */
+.contact-band__pin{
+    display: inline-block;
+    margin-right: 6px;
+    color: var(--accent);
+    vertical-align: -3px;
+}
+
+/* Website line: globe icon + link, same look as the address line */
+.contact-band__main .contact-band__site a{
+    color: inherit;
+}
+
+.contact-band__main .contact-band__site a:hover{
+    color: var(--accent);
+}
+
+.contact-band h2 a{
+    color: inherit;
+}
+
+.contact-band h2 a:hover{
+    color: var(--accent);
+}
+
+.contact-band__main .contact-band__extra{
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.contact-band__main .contact-band__extra a{
+    color: rgba(255,255,255,.8);
+}
+
+.contact-band__main .contact-band__extra a:hover{
+    color: var(--white);
+}
+
+.contact-band__side{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.contact-band__phone{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.contact-band__phone svg{
+    color: var(--accent);
+}
+
+.contact-band__actions{
+    display: flex;
+    gap: 10px;
+}
+
+.contact-band__btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-xs); /* 8px, same as the "Забронировать" button */
+    background: var(--accent);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color var(--transition);
+}
+
+.contact-band__btn span{
+    transition: transform var(--transition);
+}
+
+.contact-band__btn:hover{
+    background: var(--accent-hover);
+}
+
+.contact-band__btn:hover span{
+    transform: translateX(3px);
+}
+
+.contact-band__btn--light{
+    background: rgba(255,255,255,.12);
+}
+
+.contact-band__btn--light:hover{
+    background: rgba(255,255,255,.2);
+}
+
+@media (max-width: 767px){
+    .contact-band{ padding: 28px 20px; }
+
+    .contact-band__side{ align-items: stretch; width: 100%; }
+
+    .contact-band__actions .contact-band__btn{ flex: 1; justify-content: center; }
+}
+
+@media (max-width: 767px){
+    .location-inline-contacts{ flex-direction: column; align-items: flex-start; }
+}
+
+/* Services: icon + text without background, the same style as the contacts under the title */
+.location-page .location-details__content .services-grid{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.location-page .location-details__content .service-item{
+    gap: 6px;
+    min-height: 0;
+    margin-right: 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent; /* no background, like the contacts */
+    box-shadow: none;
+}
+
+@media (max-width: 767px){
+    /* Phones: services one under another */
+    .location-page .location-details__content .services-grid{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .location-page .location-details__content .service-item{ margin-right: 0; }
+}
+
+.location-page .location-details__content .service-item img{
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    padding: 2px; /* bigger check mark in the same 30px box */
+    border-radius: 50%;
+    background: transparent;
+}
+
+.location-page .location-details__content .service-item span{
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+
+@media (max-width: 767px){
+    /* Closed card on mobile: no gray plate, just the (price and) button */
+    .location-details__contacts .location-sidebar--contact:has(> .location-sidebar__form):not(.is-open){
+        overflow: visible; /* the card's 18px corners must not clip the button's 8px corners */
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    /* The booking button sits close under the contacts */
+    .location-inline-contacts:has(+ .location-details__contacts){
+        margin-bottom: 16px;
+    }
+}
+
+/* BOOKING FORM in the style of moldtur.com: rounded white card, uppercase title on the left,
+   a small uppercase label above every field, warm gray fields, square − / + buttons */
+.location-details__contacts .location-sidebar--contact{
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,.05);
+}
+
+.location-sidebar--contact .location-sidebar__title{
+    margin: 24px 22px 0;
+    font-size: 26px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.location-sidebar--contact .location-sidebar__title + .location-sidebar__form::before,
+.location-sidebar--contact .event-sidebar-price + .location-sidebar__form::before{
+    margin: 14px 22px 2px;
+}
+
+.location-sidebar--contact .event-sidebar-price{
+    margin-inline: 22px;
+}
+
+.location-sidebar--contact .location-sidebar__form{
+    gap: 18px;
+}
+
+.location-sidebar--contact .location-sidebar__field{
+    gap: 8px;
+    margin-inline: 22px;
+}
+
+.location-sidebar--contact .location-sidebar__field-label{
+    color: var(--gray-550);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.location-sidebar__req{
+    color: var(--accent);
+}
+
+.location-sidebar--contact .location-sidebar__form .input{
+    min-height: 52px;
+    border-radius: var(--radius-sm);
+    background: var(--form-field, #F4F3F0);
+}
+
+.location-sidebar--contact .location-sidebar__form textarea.input{
+    min-height: 96px;
+    line-height: 1.45;
+    resize: vertical;
+}
+
+.location-sidebar--contact .qty{
+    min-height: 48px;
+    padding: 0;
+}
+
+.location-sidebar--contact .qty__btn{
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-sm);
+    background: var(--form-field, #F4F3F0);
+    color: var(--text);
+}
+
+.location-details .location-sidebar--contact .location-sidebar__form .location-sidebar__button{
+    min-height: 56px;
+    margin: 6px 22px 22px;
+    font-size: 15px;
+}
+
+/* "Иду" pop-up on event cards: the same request card as on the event page */
+.booking-dialog{
+    width: min(440px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+}
+
+.booking-dialog::backdrop{
+    background: rgba(20,20,20,.55);
+}
+
+.booking-dialog .booking-dialog__inner{
+    display: block;
+    padding: 0;
+}
+
+.booking-dialog .location-sidebar--contact{
+    position: relative;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px rgba(0,0,0,.2);
+}
+
+.booking-dialog .location-sidebar__title{
+    padding-right: 44px;
+}
+
+.booking-dialog__close{
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2; /* above the title, which is position: relative and covered the button */
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--form-field, #F4F3F0);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.booking-dialog__close:hover{
+    background: var(--accent);
+    color: var(--white);
+}
+
+.booking-dialog__close:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.booking-dialog__event{
+    margin: 8px 22px 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.booking-dialog__event strong{
+    color: var(--text);
+    font-weight: 700;
+}
+
+@media (max-width: 767px){
+    .booking-dialog__event{ margin-inline: 16px; }
+}
+
+/* Date and time side by side in the "Иду" pop-up */
+.booking-dialog__row{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    margin-inline: 22px;
+}
+
+.booking-dialog__row .location-sidebar__field{
+    margin-inline: 0;
+}
+
+@media (max-width: 767px){
+    .booking-dialog__row{ margin-inline: 16px; }
+}
+
+/* Location and event pages: thin full-screen-width line under "Услуги" / "Включено в стоимость".
+   It sits halfway between this block and the next one. */
+.location-page--panoramic .location-details__content > section.location-services{
+    position: relative;
+    margin-bottom: calc(var(--section-spacing) / -2);
+    padding-bottom: calc(var(--section-spacing) / 2);
+}
+
+.location-page--panoramic .location-details__content > section.location-services::after{
+    content: "";
+    position: absolute;
+    right: -100vmax;
+    bottom: 0;
+    left: -100vmax;
+    height: 1px;
+    background: var(--line);
+}
+
+/* The line is wider than the screen: cut it at the page edges without a horizontal scroll
+   (overflow: clip keeps the sticky booking card working) */
+.location-page--panoramic{
+    overflow-x: clip;
+}
+
+/* Restaurant page: the only divider is the line above "Мероприятия", none under "Услуги" */
+.location-page--restaurant .location-details__content > section.location-services{
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.location-page--restaurant .location-details__content > section.location-services::after{
+    content: none;
 }

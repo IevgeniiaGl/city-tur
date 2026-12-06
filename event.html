@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Иммерсивный ужин «Пять чувств» — CityTur</title>
 
-    <link rel="stylesheet" href="css/style.css?v=24">
+    <link rel="stylesheet" href="css/style.css?v=181">
+    <script>document.documentElement.dataset.theme = localStorage.getItem("citytur-theme") || "light";</script>
 </head>
 
 <body class="site">
@@ -31,6 +32,7 @@
                         <a href="#">Бары</a>
                         <a href="hotel.html">Отели</a>
                         <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
                     </div></div>
                 </div>
                 <div class="nav__item">
@@ -90,12 +92,12 @@
 
                 <div class="location-inline-contacts" aria-label="Контакты">
                     <div class="location-sidebar__item location-sidebar__item--compact">
-                        <span class="location-sidebar__icon"><img src="img/icons/calendar-contact-orange.svg" alt="Дата"></span>
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-calendar.svg?v=o2" alt="Дата"></span>
                         <div class="location-sidebar__value">24 октября 2026, 19:30</div>
                     </div>
                     <div class="location-sidebar__item location-sidebar__item--compact">
-                        <span class="location-sidebar__icon"><img src="img/icons/pin-contact-orange.svg" alt="Адрес"></span>
-                        <div class="location-sidebar__value">Ресторан Casa Mare, бул. Штефан чел Маре, 120<a class="location-sidebar__map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chisinau%2C%20Stefan%20cel%20Mare%20120" target="_blank" rel="noopener noreferrer">(на карте)</a></div>
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-address.svg?v=o2" alt="Адрес"></span>
+                        <div class="location-sidebar__value">Ресторан Casa Mare, бул. Штефан чел Маре, 120</div>
                     </div>
                 </div>
 
@@ -146,60 +148,70 @@
             </div>
         </section>
 
+        <section class="location-services" id="services">
+            <div class="container">
+
+                <h2 class="section-title">Включено в стоимость</h2>
+
+                <div class="services-grid">
+
+                    <div class="service-item">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
+                        <span>Сет из 7 блюд от шефа</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
+                        <span>Винное сопровождение: 4 бокала</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
+                        <span>Шоу со светом, звуком и проекциями</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
+                        <span>Приветственный коктейль</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
             </div>
             <div class="location-details__contacts">
-                <aside class="location-sidebar location-sidebar--contact" aria-label="Заявка на участие">
+                <aside class="location-sidebar location-sidebar--contact" id="request" aria-label="Заявка на участие">
                     <h3 class="location-sidebar__title">Принять участие</h3>
                     <div class="event-sidebar-price" data-unit-price="1450" aria-live="polite"><span class="event-sidebar-price__value">1450</span> <span>MDL</span></div>
                     <form class="location-sidebar__form">
-                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
-                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
-                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество человек</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше человек">−</button><input class="qty__input" type="number" name="guests" value="1" min="1" max="24" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше человек">+</button></div></div>
-                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">Отправить заявку</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">Отправить заявку</span></button>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Имя <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Телефон <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">E-mail <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="email" name="email" placeholder="Для подтверждения заявки" autocomplete="email" required></label>
+                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество гостей</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше гостей">−</button><input class="qty__input" type="number" name="guests" value="1" min="1" max="24" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше гостей">+</button></div></div>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Пожелания</span><textarea class="input" name="message" rows="3" placeholder="Особый повод или пожелания"></textarea></label>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">Принять участие</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">Принять участие</span></button>
                     </form>
                 </aside>
             </div>
         </div>
 
-        <section class="location-services" id="services">
+        <section class="contact-band-section" id="contacts" aria-label="Контакты">
             <div class="container">
-                <h2>Включено в стоимость</h2>
-
-                <div class="event-included">
-                    <div class="services-grid">
-
-                        <div class="service-item">
-                            <img src="img/icons/service-dot.svg" alt="" width="36" height="36">
-                            <span>Сет из 7 блюд от шефа</span>
-                        </div>
-
-                        <div class="service-item">
-                            <img src="img/icons/service-dot.svg" alt="" width="36" height="36">
-                            <span>Винное сопровождение: 4 бокала</span>
-                        </div>
-
-                        <div class="service-item">
-                            <img src="img/icons/service-dot.svg" alt="" width="36" height="36">
-                            <span>Шоу со светом, звуком и проекциями</span>
-                        </div>
-
-                        <div class="service-item">
-                            <img src="img/icons/service-dot.svg" alt="" width="36" height="36">
-                            <span>Приветственный коктейль</span>
-                        </div>
-
+                <div class="contact-band">
+                    <div class="contact-band__main">
+                        <h2><a href="restaurant.html">Casa Mare</a></h2>
+                        <p class="contact-band__address"><svg class="contact-band__pin" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>бул. Штефан чел Маре, 120, Кишинёв</p>
+                        <p class="contact-band__address contact-band__site"><svg class="contact-band__pin" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><a href="https://casamare.md" target="_blank" rel="noopener noreferrer">casamare.md</a></p>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contacts">
-            <div class="container">
-                <h2>Контакты организатора</h2>
-                <p class="event-contact-copy">Ресторан Casa Mare · бул. Штефан чел Маре, 120, Кишинёв</p>
-                <div class="event-contact-actions">
-                    <a class="btn btn--primary btn--lg" href="tel:+37322000120">+373 22 000 120</a>
-                    <a class="link" href="restaurant.html">Страница ресторана →</a>
+                    <div class="contact-band__side">
+                        <a class="contact-band__phone" href="tel:+37322000120"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.9.7 2.8a1.5 1.5 0 0 1-.4 1.6L8 10a14 14 0 0 0 6 6l1.3-1.3a1.5 1.5 0 0 1 1.6-.4c.9.3 1.8.6 2.8.7a1.5 1.5 0 0 1 1.3 1.5z"/></svg>+373 22 000 120</a>
+                        <div class="contact-band__actions">
+                            <a class="contact-band__btn" href="tel:+37322000120">Позвонить <span aria-hidden="true">→</span></a>
+                            <a class="contact-band__btn contact-band__btn--light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chisinau%2C%20Stefan%20cel%20Mare%20120" target="_blank" rel="noopener noreferrer">Маршрут</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -217,7 +229,10 @@
                         <span class="logo__text">CityTur</span>
                 </a>
                     <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
-                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                    <div class="theme-switch" role="group" aria-label="Тема сайта">
+                        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Тёмная</button>
+                        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Светлая</button>
+                    </div>
                 </div>
 
                 <nav class="footer__col" aria-label="Город">
@@ -228,6 +243,7 @@
                     <a href="#">Бары</a>
                     <a href="hotel.html">Отели</a>
                     <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
                 </nav>
 
                 <nav class="footer__col" aria-label="Проект">
@@ -252,7 +268,7 @@
         </div>
     </footer>
 
-    <script src="js/include.js?v=7"></script>
+    <script src="js/include.js?v=23"></script>
 
 </body>
 

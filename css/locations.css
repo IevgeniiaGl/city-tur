@@ -105,12 +105,16 @@
     width: 18px;
     height: 18px;
     margin-right: 8px;
-    background: url("../img/icons/distance-pin.svg?v=12") center / contain no-repeat;
+    /* same color as the house icon on event cards */
+    background: #342D27;
+    -webkit-mask: url("../img/icons/distance-pin.svg?v=17") center / contain no-repeat;
+    mask: url("../img/icons/distance-pin.svg?v=17") center / contain no-repeat;
 }
 
 /* Route cards (routs.html and "Другие маршруты"): route length icon */
 .location-card:is([href^="route-"], :has(> a[href^="route-"])) .location-card__meta::before{
-    background-image: url("../img/icons/route-length.svg");
+    -webkit-mask-image: url("../img/icons/route-length.svg?v=2");
+    mask-image: url("../img/icons/route-length.svg?v=2");
 }
 
 /* CATEGORY LISTING (category-winerys.html) */
@@ -179,4 +183,85 @@
 
 .page-hero + .locations .locations__grid{
     margin-top: 0;
+}
+
+/* "Рядом" carousel: 3 cards visible, the rest scroll with the arrows */
+.nearby__heading{
+    margin-bottom: 28px;
+}
+
+.locations__grid--carousel{
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 64px) / 3);
+    margin-top: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.locations__grid--carousel::-webkit-scrollbar{
+    display: none;
+}
+
+.locations__grid--carousel > .location-card{
+    scroll-snap-align: start;
+}
+
+.locations__grid--carousel:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 1024px){
+    .locations__grid--carousel{ grid-template-columns: none; grid-auto-columns: calc((100% - 32px) / 2); }
+}
+
+@media (max-width: 767px){
+    .locations__grid--carousel{ grid-template-columns: none; grid-auto-columns: 85%; gap: 16px; }
+}
+
+/* Light shadow under the "Рядом" cards; the strip gets room so the shadow is not clipped */
+.locations__grid--carousel{
+    margin: 0 -10px -24px;
+    padding: 0 10px 24px;
+    scroll-padding-inline: 10px;
+}
+
+.location-page--panoramic > section.locations .locations__grid--carousel .card{
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+}
+
+/* "← Назад" under the "Рядом" cards, like moldtur.com */
+.back-link{
+    margin-top: 48px;
+    text-align: center;
+}
+
+.back-link a{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.back-link a:hover{
+    color: var(--accent-bright, var(--accent));
+}
+
+/* Long arrow, the same character and size as in the PDF menu bar */
+.back-link__arrow{
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform var(--transition);
+}
+
+.back-link a:hover .back-link__arrow{
+    transform: translateX(-3px);
 }

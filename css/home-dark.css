@@ -1,0 +1,29 @@
+/* DARK HOME PREVIEW (home-dark.html): same page as home.html on a dark background,
+   in the style of the "Тёмный вечер" event page. */
+html body.dark{ --header-bg: #0E1013; background: #14161A; color: #E9E9E9; }
+html body.dark .header{ border-bottom: 1px solid rgba(255,255,255,.06); }
+html body.dark .categories,
+html body.dark .events,
+html body.dark .locations{ background: transparent; }
+html body.dark h2,
+html body.dark h3{ color: var(--white); }
+html body.dark .section-head p{ color: rgba(255,255,255,.55); }
+html body.dark .card{ background: #1E2127; box-shadow: none; }
+html body.dark .card:hover{ box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+html body.dark .event-card__body h3,
+html body.dark .event-card__body h3 a,
+html body.dark .location-card h3{ color: var(--white); }
+html body.dark .event-card__company,
+html body.dark .location-card__meta{ color: rgba(255,255,255,.6); }
+html body.dark .event-card__price{ color: var(--white); }
+html body.dark .event-card__date{ background: rgba(20,22,26,.85); color: var(--white); }
+html body.dark .show-more a{ color: rgba(255,255,255,.8); }
+html body.dark .show-more a:hover{ color: var(--accent); }
+html body.dark .tag-orange{ background: rgba(248,139,66,.16); color: var(--accent); }
+html body.dark .tag-purple{ background: rgba(170,130,230,.16); color: #C8A8F5; }
+html body.dark .tag-green{ background: rgba(90,190,110,.16); color: #8FD9A0; }
+html body.dark .tag-blue{ background: rgba(80,150,230,.16); color: #8CC0F5; }
+html body.dark .tag-brown{ background: rgba(200,150,90,.16); color: #E0B988; }
+html body.dark .footer{ border-top: 1px solid rgba(255,255,255,.08); background: #0E1013; }
+html body.dark .event-card__company::before,
+html body.dark .location-card__meta::before{ background: var(--accent); }

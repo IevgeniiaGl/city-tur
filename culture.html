@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Театры и культура Кишинёва — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=181">
+    <script>document.documentElement.dataset.theme = localStorage.getItem("citytur-theme") || "light";</script>
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu" aria-current="true">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                        <a href="culture.html" aria-current="page">Театры и культура</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="locations-page">
+
+        <section class="page-hero">
+            <div class="container">
+
+                <div class="breadcrumbs">
+                    <a href="home.html">Главная</a> / Театры и культура
+                </div>
+
+                <h1>Театры и культура Кишинёва</h1>
+
+                <div class="page-tags">
+                    <a href="#" class="page-tag">Центр</a>
+                    <a href="#" class="page-tag">Ботаника</a>
+                    <a href="#" class="page-tag">Буюканы</a>
+                    <a href="#" class="page-tag">Рышкановка</a>
+                    <a href="#" class="page-tag">Чеканы</a>
+                    <a href="#" class="page-tag">Телецентр</a>
+                    <a href="#" class="page-tag">Старая Почта</a>
+                    <a href="#" class="page-tag">Скулянка</a>
+                    <a href="#" class="page-tag">Аэропорт</a>
+                    <a href="#" class="page-tag">Театр</a>
+                    <a href="#" class="page-tag">Опера и балет</a>
+                    <a href="#" class="page-tag">Концертный зал</a>
+                    <a href="#" class="page-tag">Филармония</a>
+                    <a href="#" class="page-tag">Музей</a>
+                    <a href="#" class="page-tag">Галерея</a>
+                    <a href="#" class="page-tag">Классика</a>
+                    <a href="#" class="page-tag">Современное искусство</a>
+                    <a href="#" class="page-tag">Рядом со мной</a>
+                </div>
+
+                <div class="locations-toolbar">
+                    <div class="locations-toolbar__count">Найдено 6 мест</div>
+
+                    <div class="locations-view-switch" role="group" aria-label="Вид списка">
+                        <button type="button" class="active" aria-pressed="true" aria-label="Список" title="Список"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+                        <button type="button" aria-pressed="false" aria-label="Карта" title="Карта"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg></button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="locations">
+            <div class="container">
+
+                <div class="locations__grid">
+
+                    <article class="card location-card">
+                        <a href="theatre.html" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/theatre-hall.jpg" alt="Аркада" loading="lazy">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-purple">Драматический театр</span>
+                            </div>
+
+                            <h3>Аркада</h3>
+
+                            <p class="location-card__text">Классика и современные пьесы на большой сцене и камерные спектакли в малом зале.</p>
+
+                            <div class="location-card__meta">
+                                <span>900 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/theatre-balcony.jpg" alt="Лира" loading="lazy">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Опера и балет</span>
+                            </div>
+
+                            <h3>Лира</h3>
+
+                            <p class="location-card__text">Опера, балет и гала-концерты в сопровождении живого оркестра.</p>
+
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>1,2 км до центра</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/culture-organ.jpg" alt="Кантата" loading="lazy">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-brown">Концертный зал</span>
+                            </div>
+
+                            <h3>Кантата</h3>
+
+                            <p class="location-card__text">Вечера органной и камерной музыки в зале с тёплой акустикой.</p>
+
+                            <div class="location-card__meta">
+                                <span>700 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/culture-philharmonic.jpg" alt="Симфония" loading="lazy">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-blue">Филармония</span>
+                            </div>
+
+                            <h3>Симфония</h3>
+
+                            <p class="location-card__text">Симфонические концерты и программы для первого знакомства с классикой.</p>
+
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>1,5 км до центра</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/culture-museum.jpg" alt="Старый дом" loading="lazy">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-green">Музей</span>
+                            </div>
+
+                            <h3>Старый дом</h3>
+
+                            <p class="location-card__text">Комнаты с мебелью, портретами и предметами быта старого города.</p>
+
+                            <div class="location-card__meta">
+                                <span>1,1 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/culture-gallery.jpg" alt="Светлый зал" loading="lazy">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Галерея</span>
+                            </div>
+
+                            <h3>Светлый зал</h3>
+
+                            <p class="location-card__text">Живопись в просторных залах и сменные выставки современных художников.</p>
+
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>800 м до центра</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                    <div class="theme-switch" role="group" aria-label="Тема сайта">
+                        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Тёмная</button>
+                        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Светлая</button>
+                    </div>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=23"></script>
+
+</body>
+
+</html>

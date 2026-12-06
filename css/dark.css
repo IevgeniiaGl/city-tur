@@ -1,0 +1,167 @@
+/* DARK THEME
+   Turned on by <html data-theme="dark"> (light by default; set by the inline script in <head>,
+   switched by the theme toggle in the footer, see js/include.js).
+   Colours follow the "Тёмный вечер" design: softened: page #1A1D22, cards #262A31, header/footer #121418. */
+
+:root[data-theme="dark"]{
+    --form-field: var(--dark-raised);
+    color-scheme: dark;
+
+    --dark-page: #1A1D22;
+    --dark-card: #262A31;
+    --dark-raised: #31363E;
+    --dark-hover: #3A4049;
+
+    --green: #2B3038;
+    --green-dark: #353A43;
+    --header-bg: #121418;
+    --accent: #C96421;
+    --accent-hover: #B5571A;
+    --accent-soft: rgba(201,100,33,.18);
+    --accent-ink: #E08A4F;
+    --accent-deep: #F88B42;
+    --accent-bright: #F88B42; /* text accents: hero words, logo, links on hover */
+
+    --black: #FFFFFF;
+    --text: #E6E6E6;
+    --text-strong: #F2F2F2;
+    --gray-900: #EDEDED;
+    --gray-850: #EAEAEA;
+    --gray-800: #D6D6D6;
+    --gray-700: #C4C4C4;
+    --gray-650: #BDBDBD;
+    --gray-600: #ABABAB;
+    --gray-550: #9A9A9A;
+    --muted: #9A9A9A;
+    --gray-500: #8E8E8E;
+
+    --line: rgba(255,255,255,.10);
+    --line-soft: rgba(255,255,255,.10);
+    --line-warm: rgba(255,255,255,.10);
+    --line-cool: rgba(255,255,255,.10);
+    --line-contact: rgba(255,255,255,.10);
+    --surface-gray: var(--dark-raised);
+    --surface-soft: var(--dark-raised);
+    --line-input: rgba(255,255,255,.14);
+    --placeholder: #2B3038;
+
+    --shadow-card: none;
+    --shadow-card-strong: none;
+    --shadow-card-hover: 0 18px 40px rgba(0,0,0,.45);
+    --shadow-soft: none;
+}
+
+/* Page and section backgrounds */
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .categories,
+:root[data-theme="dark"] .events,
+:root[data-theme="dark"] .locations,
+:root[data-theme="dark"] .rooms{ background: var(--dark-page); color: var(--text); }
+
+:root[data-theme="dark"] .header{ border-bottom: 1px solid rgba(255,255,255,.06); }
+:root[data-theme="dark"] .footer{ border-top: 1px solid rgba(255,255,255,.08); }
+
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3{ color: var(--white); }
+:root[data-theme="dark"] .section-head p{ color: rgba(255,255,255,.55); }
+
+/* Cards and white surfaces */
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .location-sidebar,
+:root[data-theme="dark"] .location-details__contacts .location-sidebar--contact,
+:root[data-theme="dark"] .location-details__content .service-item,
+:root[data-theme="dark"] .event-facts > div,
+:root[data-theme="dark"] .event-included,
+:root[data-theme="dark"] .request-dialog,
+:root[data-theme="dark"] .tariff-card,
+:root[data-theme="dark"] .room-card{ background: var(--dark-card); }
+:root[data-theme="dark"] .card{ box-shadow: none; }
+
+:root[data-theme="dark"] .event-card__company::before,
+:root[data-theme="dark"] .location-card__meta::before{ background: var(--accent); }
+:root[data-theme="dark"] .event-card__price{ color: var(--white); }
+:root[data-theme="dark"] .event-card__date{ background: rgba(26,29,34,.85); color: var(--white); }
+:root[data-theme="dark"] .show-more a{ color: rgba(255,255,255,.8); }
+:root[data-theme="dark"] .show-more a:hover{ color: var(--accent); }
+
+/* Tags */
+:root[data-theme="dark"] .tag-purple{ background: rgba(170,130,230,.16); color: #C8A8F5; }
+:root[data-theme="dark"] .tag-green{ background: rgba(90,190,110,.16); color: #8FD9A0; }
+:root[data-theme="dark"] .tag-orange{ background: rgba(201,100,33,.18); color: #E08A4F; }
+:root[data-theme="dark"] .tag-blue{ background: rgba(80,150,230,.16); color: #8CC0F5; }
+:root[data-theme="dark"] .tag-brown{ background: rgba(200,150,90,.16); color: #E0B988; }
+:root[data-theme="dark"] .page-tag:hover{ background: var(--dark-hover); }
+:root[data-theme="dark"] .page-tags__more{ background: transparent; }
+
+/* Form fields and controls */
+:root[data-theme="dark"] .input,
+:root[data-theme="dark"] .location-sidebar__form .input:focus{ background: var(--dark-raised); color: var(--white); }
+:root[data-theme="dark"] .location-sidebar__form .input::placeholder{ color: rgba(255,255,255,.4); }
+:root[data-theme="dark"] .location-sidebar__form .input:user-invalid{ background: rgba(217,83,79,.12); }
+:root[data-theme="dark"] .qty__btn{ border-color: rgba(255,255,255,.15); color: var(--white); }
+:root[data-theme="dark"] .qty__input{ color: var(--white); }
+
+:root[data-theme="dark"] .locations-view-switch button.active,
+:root[data-theme="dark"] .date-filter__clear:hover{ background: var(--dark-hover); color: var(--white); }
+:root[data-theme="dark"] .date-filter__icon{ background-color: var(--dark-hover); }
+
+:root[data-theme="dark"] .location-gallery__controls button{ border-color: rgba(255,255,255,.18); background: var(--dark-card); color: var(--white); }
+
+/* Location pages */
+:root[data-theme="dark"] .breadcrumbs,
+:root[data-theme="dark"] .breadcrumbs a{ color: rgba(255,255,255,.5); }
+:root[data-theme="dark"] .location-nav{ border-color: rgba(255,255,255,.08); background: var(--dark-card); }
+:root[data-theme="dark"] .location-nav a{ color: rgba(255,255,255,.75); }
+:root[data-theme="dark"] .location-nav a:hover{ border-color: rgba(255,255,255,.14); background: var(--dark-hover); }
+:root[data-theme="dark"] .location-page--panoramic > .location-nav{ background: transparent; }
+:root[data-theme="dark"] .location-page--panoramic > .location-nav a:hover{ background: transparent; }
+:root[data-theme="dark"] .location-page--panoramic > .location-nav a.active{ color: var(--accent); }
+:root[data-theme="dark"] .location-page .location-about .section-description{ color: rgba(255,255,255,.85); }
+:root[data-theme="dark"] .event-sidebar-price{ color: var(--white); }
+:root[data-theme="dark"] .contact-band{ border: 1px solid rgba(255,255,255,.1); background: var(--dark-card); }
+:root[data-theme="dark"] .pdf-menu__bar-icon{ background: var(--dark-card); }
+:root[data-theme="dark"] .pdf-menu__bar:hover{ background: var(--dark-hover, #3A4049); } /* stays dark on hover */
+
+/* About / partners */
+:root[data-theme="dark"] .tariff-card--accent{ border-color: var(--accent); }
+:root[data-theme="dark"] .tariff-card__btn{ border-color: rgba(255,255,255,.35); color: var(--white); }
+:root[data-theme="dark"] .tariff-card__btn:hover{ border-color: var(--white); background: var(--white); color: var(--dark-page); }
+
+/* Bright orange for text accents (hero words, logo, links); buttons and icons keep the darker --accent */
+:root[data-theme="dark"] .site .hero-content h1 .hero-accent,
+:root[data-theme="dark"] .nav a:hover,
+:root[data-theme="dark"] .nav a[aria-current],
+:root[data-theme="dark"] .nav__toggle:hover,
+:root[data-theme="dark"] .nav__toggle[aria-current],
+:root[data-theme="dark"] .nav__toggle[aria-expanded="true"],
+:root[data-theme="dark"] .header__lang:hover span:not(.header__icon),
+:root[data-theme="dark"] .link:hover,
+:root[data-theme="dark"] .footer a:hover,
+:root[data-theme="dark"] .show-more a:hover,
+:root[data-theme="dark"] .about__list a:hover,
+:root[data-theme="dark"] .partners__steps a:hover,
+:root[data-theme="dark"] .start__list a:hover,
+:root[data-theme="dark"] .pdf-menu__download:hover,
+:root[data-theme="dark"] .contact-item dd .contact-item__map,
+:root[data-theme="dark"] .contact-band__main a,
+:root[data-theme="dark"] .contact-band h2 a:hover,
+:root[data-theme="dark"] .location-page--panoramic > .location-nav a.active,
+:root[data-theme="dark"] .location-page--panoramic > .location-nav a:hover,
+:root[data-theme="dark"] .breadcrumbs a:hover,
+:root[data-theme="dark"] .card h3 a:hover,
+:root[data-theme="dark"] .site .event-facts dd a:hover{ color: var(--terracotta); }
+:root[data-theme="dark"] .location-page--panoramic > .location-nav a.active{ border-bottom-color: var(--accent-bright); }
+:root[data-theme="dark"] .logo__mark path{ fill: var(--accent-bright); }
+:root[data-theme="dark"] .header__icon{ background: var(--accent-bright); }
+:root[data-theme="dark"] .contact-band h2 a{ color: var(--white); }
+:root[data-theme="dark"] .contact-band h2 a:hover{ color: var(--accent-bright); }
+:root[data-theme="dark"] .contact-band__main .contact-band__extra a{ color: inherit; }
+:root[data-theme="dark"] .contact-band__main .contact-band__extra a:hover{ color: var(--accent-bright); }
+:root[data-theme="dark"] .location-page .location-details__content .service-item{ background: transparent; border: 0; box-shadow: none; }
+:root[data-theme="dark"] .location-inline-contacts .location-sidebar__item{ background: transparent; }
+@media (max-width: 767px){ :root[data-theme="dark"] .location-details__contacts .location-sidebar--contact:has(> .location-sidebar__form):not(.is-open){ background: transparent; } }
+:root[data-theme="dark"] .location-page .location-details__contacts .location-sidebar--contact{ border-color: transparent; } /* no outline around the form in the dark theme */
+:root[data-theme="dark"] .location-page--panoramic > section.rooms{ background: none; }
+:root[data-theme="dark"] .rooms .room-card{ background: var(--dark-raised); }
+:root[data-theme="dark"] .location-page--panoramic > section.locations{ background: var(--dark-card); }
+:root[data-theme="dark"] .location-page--panoramic > section.locations .card{ background: var(--dark-raised); }

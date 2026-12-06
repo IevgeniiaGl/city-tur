@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hotel Central — CityTur</title>
 
-    <link rel="stylesheet" href="css/style.css?v=24">
+    <link rel="stylesheet" href="css/style.css?v=181">
+    <script>document.documentElement.dataset.theme = localStorage.getItem("citytur-theme") || "light";</script>
 </head>
 
 <body class="site">
@@ -31,6 +32,7 @@
                         <a href="#">Бары</a>
                         <a href="hotel.html">Отели</a>
                         <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
                     </div></div>
                 </div>
                 <div class="nav__item">
@@ -75,7 +77,7 @@
                 <a href="#gallery">Галерея</a>
                 <a href="#services">Услуги</a>
                 <a href="#rooms">Номера</a>
-                <a href="#booking">Бронирование</a>
+                <a href="#contacts">Контакты</a>
                 <a href="#nearby">Рядом</a>
             </div>
         </nav>
@@ -91,16 +93,16 @@
 
                 <div class="location-inline-contacts" aria-label="Контакты">
                     <div class="location-sidebar__item location-sidebar__item--compact location-sidebar__item--distance">
-                        <span class="location-sidebar__icon"><img src="img/icons/distance-pin.svg?v=12" alt=""></span>
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-distance.svg?v=o2" alt=""></span>
                         <div class="location-sidebar__value">1,4 км от вас</div>
                     </div>
                     <div class="location-sidebar__item location-sidebar__item--compact">
-                        <span class="location-sidebar__icon"><img src="img/icons/phone-contact-orange.svg" alt="Телефон"></span>
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-phone.svg?v=o2" alt="Телефон"></span>
                         <div class="location-sidebar__value"><a href="tel:+37322000140">+373 22 000 140</a></div>
                     </div>
                     <div class="location-sidebar__item location-sidebar__item--compact">
-                        <span class="location-sidebar__icon"><img src="img/icons/pin-contact-orange.svg" alt="Адрес"></span>
-                        <div class="location-sidebar__value">ул. Пушкина, 14, Кишинёв<a class="location-sidebar__map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chisinau%2C%20Pushkin%2014" target="_blank" rel="noopener noreferrer">(на карте)</a></div>
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-address.svg?v=o2" alt="Адрес"></span>
+                        <div class="location-sidebar__value">ул. Пушкина, 14, Кишинёв</div>
                     </div>
                 </div>
 
@@ -153,32 +155,32 @@
                 <div class="services-grid">
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Завтрак включён</span>
                     </div>
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Бесплатный Wi-Fi</span>
                     </div>
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Стойка регистрации 24/7</span>
                     </div>
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Парковка</span>
                     </div>
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Трансфер из аэропорта</span>
                     </div>
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>СПА и бассейн</span>
                     </div>
 
@@ -189,12 +191,17 @@
 
             </div>
             <div class="location-details__contacts">
-                <aside class="location-sidebar location-sidebar--contact" aria-label="Бронирование номера">
+                <aside class="location-sidebar location-sidebar--contact" id="booking" aria-label="Бронирование номера">
                     <h3 class="location-sidebar__title">Забронировать номер</h3>
                     <form class="location-sidebar__form">
-                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
-                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
-                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">Отправить заявку</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">Отправить заявку</span></button>
+                        <input type="hidden" name="room" value="">
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Имя <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Телефон <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">E-mail <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="email" name="email" placeholder="Для подтверждения заявки" autocomplete="email" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Дата заезда <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="date" name="date" required></label>
+                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество гостей</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше гостей">−</button><input class="qty__input" type="number" name="guests" value="2" min="1" max="6" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше гостей">+</button></div></div>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Пожелания</span><textarea class="input" name="message" rows="3" placeholder="Особый повод или пожелания"></textarea></label>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">Забронировать номер</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">Забронировать номер</span></button>
                     </form>
                 </aside>
             </div>
@@ -203,19 +210,28 @@
         <section class="rooms" id="rooms">
             <div class="container">
 
-                <div class="section-head"><h2>Номера</h2><p>Цена за номер за ночь, завтрак включён.</p></div>
+                <div class="location-gallery__heading rooms__heading">
+                    <h2>Номера</h2>
+                    <div class="location-gallery__controls" aria-label="Листать номера">
+                        <button type="button" class="rooms__prev" aria-label="Предыдущие номера" aria-controls="rooms-strip" disabled>←</button>
+                        <button type="button" class="rooms__next" aria-label="Следующие номера" aria-controls="rooms-strip">→</button>
+                    </div>
+                </div>
 
-                <div class="rooms__grid">
+                <div class="rooms__grid" id="rooms-strip" tabindex="0" role="group" aria-label="Номера, прокручиваемый список">
 
                     <article class="card room-card">
                         <div class="room-card__image"><img src="img/citytur/room-standard.jpg" alt="Номер «Стандарт»" loading="lazy"></div>
                         <div class="room-card__body">
                             <h3>Стандарт</h3>
-                            <ul class="room-card__facts"><li>22 м²</li><li>2 гостя</li><li>Кровать king-size</li></ul>
-                            <p>Рабочий стол, кондиционер, сейф</p>
+                            <ul class="room-card__facts">
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20v-1.500A4.500 4.500 0 0 1 7 14h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4.700a3.500 3.500 0 0 1 0 6.600M21.500 20v-1.500a4.500 4.500 0 0 0-3.200-4.300"/></svg><span>2 гостя</span></li>
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>22 м²</span></li>
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v15M3 8h15a3 3 0 0 1 3 3v9M3 16h18M8 8v8"/></svg><span>Кровать king-size</span></li>
+                            </ul>
                             <div class="room-card__bottom">
-                                <div class="event-card__price">1400 <small>MDL / ночь</small></div>
-                                <a class="btn btn--primary event-card__button" href="#booking" data-book-room="standard">Забронировать</a>
+                                <div class="event-card__price">1&nbsp;400 <small>MDL</small></div>
+                                <a class="room-card__book" href="#booking" data-open-request data-book-room="standard" aria-label="Забронировать номер «Стандарт»">Бронь</a>
                             </div>
                         </div>
                     </article>
@@ -224,11 +240,14 @@
                         <div class="room-card__image"><img src="img/citytur/room-twin.jpg" alt="Номер «Твин»" loading="lazy"></div>
                         <div class="room-card__body">
                             <h3>Твин</h3>
-                            <ul class="room-card__facts"><li>24 м²</li><li>2 гостя</li><li>Две отдельные кровати</li></ul>
-                            <p>Рабочий стол, кресло, вид на парк</p>
+                            <ul class="room-card__facts">
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20v-1.500A4.500 4.500 0 0 1 7 14h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4.700a3.500 3.500 0 0 1 0 6.600M21.500 20v-1.500a4.500 4.500 0 0 0-3.200-4.300"/></svg><span>2 гостя</span></li>
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>24 м²</span></li>
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v15M3 8h15a3 3 0 0 1 3 3v9M3 16h18M8 8v8"/></svg><span>Две отдельные кровати</span></li>
+                            </ul>
                             <div class="room-card__bottom">
-                                <div class="event-card__price">1500 <small>MDL / ночь</small></div>
-                                <a class="btn btn--primary event-card__button" href="#booking" data-book-room="twin">Забронировать</a>
+                                <div class="event-card__price">1&nbsp;500 <small>MDL</small></div>
+                                <a class="room-card__book" href="#booking" data-open-request data-book-room="twin" aria-label="Забронировать номер «Твин»">Бронь</a>
                             </div>
                         </div>
                     </article>
@@ -237,11 +256,14 @@
                         <div class="room-card__image"><img src="img/citytur/room-family.jpg" alt="Номер «Семейный»" loading="lazy"></div>
                         <div class="room-card__body">
                             <h3>Семейный</h3>
-                            <ul class="room-card__facts"><li>36 м²</li><li>4 гостя</li><li>Четыре отдельные кровати</li></ul>
-                            <p>Зона отдыха, телевизор, детская кроватка по запросу</p>
+                            <ul class="room-card__facts">
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20v-1.500A4.500 4.500 0 0 1 7 14h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4.700a3.500 3.500 0 0 1 0 6.600M21.500 20v-1.500a4.500 4.500 0 0 0-3.200-4.300"/></svg><span>4 гостя</span></li>
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>36 м²</span></li>
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v15M3 8h15a3 3 0 0 1 3 3v9M3 16h18M8 8v8"/></svg><span>Четыре отдельные кровати</span></li>
+                            </ul>
                             <div class="room-card__bottom">
-                                <div class="event-card__price">2300 <small>MDL / ночь</small></div>
-                                <a class="btn btn--primary event-card__button" href="#booking" data-book-room="family">Забронировать</a>
+                                <div class="event-card__price">2&nbsp;300 <small>MDL</small></div>
+                                <a class="room-card__book" href="#booking" data-open-request data-book-room="family" aria-label="Забронировать номер «Семейный»">Бронь</a>
                             </div>
                         </div>
                     </article>
@@ -250,11 +272,14 @@
                         <div class="room-card__image"><img src="img/citytur/room-suite.jpg" alt="Номер «Люкс»" loading="lazy"></div>
                         <div class="room-card__body">
                             <h3>Люкс</h3>
-                            <ul class="room-card__facts"><li>58 м²</li><li>3 гостя</li><li>Кровать king-size и диван</li></ul>
-                            <p>Отдельная гостиная, ванна, мини-бар</p>
+                            <ul class="room-card__facts">
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20v-1.500A4.500 4.500 0 0 1 7 14h4a4.500 4.500 0 0 1 4.500 4.500V20M16 4.700a3.500 3.500 0 0 1 0 6.600M21.500 20v-1.500a4.500 4.500 0 0 0-3.200-4.300"/></svg><span>3 гостя</span></li>
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>58 м²</span></li>
+                                <li><svg class="room-card__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v15M3 8h15a3 3 0 0 1 3 3v9M3 16h18M8 8v8"/></svg><span>Кровать king-size и диван</span></li>
+                            </ul>
                             <div class="room-card__bottom">
-                                <div class="event-card__price">3900 <small>MDL / ночь</small></div>
-                                <a class="btn btn--primary event-card__button" href="#booking" data-book-room="suite">Забронировать</a>
+                                <div class="event-card__price">3&nbsp;900 <small>MDL</small></div>
+                                <a class="room-card__book" href="#booking" data-open-request data-book-room="suite" aria-label="Забронировать номер «Люкс»">Бронь</a>
                             </div>
                         </div>
                     </article>
@@ -264,27 +289,37 @@
             </div>
         </section>
 
-        <section class="booking-band" id="booking" aria-labelledby="booking-title"><div class="container booking-layout"><div class="booking-intro"><h2 id="booking-title">Забронировать номер</h2><p>Выберите номер, даты и количество гостей. Отель подтвердит бронь по телефону.</p><p class="booking-availability">Тестовая страница: заявка никуда не отправляется.</p></div>
-            <form class="booking-form" aria-label="Форма бронирования номера" data-status="Данные заполнены. Заявка не отправлена: для подтверждения бронирования позвоните в отель.">
-                <label>Ваше имя<input class="input" name="name" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться"></label>
-                <label>Телефон<input class="input" name="phone" type="tel" autocomplete="tel" required minlength="6" maxlength="30" placeholder="+373"></label>
-                <label>Заезд<input class="input" name="date" type="date" required></label>
-                <label>Выезд<input class="input" name="checkout" type="date" required></label>
-                <label>Номер<select class="input" name="room" required><option value="standard">Стандарт, 1400 MDL</option><option value="twin">Твин, 1500 MDL</option><option value="family">Семейный, 2300 MDL</option><option value="suite">Люкс, 3900 MDL</option></select></label>
-                <label>Количество гостей<input class="input" name="guests" type="number" min="1" max="4" step="1" value="2" required></label>
-                <label class="booking-wide">Пожелания <span class="booking-optional">необязательно</span><textarea class="input" name="comment" rows="3" maxlength="1500" placeholder="Ранний заезд, детская кроватка, трансфер"></textarea></label>
-                <div class="booking-wide booking-submit"><button type="submit" class="btn btn--primary btn--lg">Проверить заявку <span aria-hidden="true">→</span></button><p class="booking-status" role="status" aria-live="polite"></p></div>
-            </form></div>
+        <section class="contact-band-section" id="contacts" aria-label="Контакты">
+            <div class="container">
+                <div class="contact-band">
+                    <div class="contact-band__main">
+                        <h2>Hotel Central</h2>
+                        <p class="contact-band__address"><svg class="contact-band__pin" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>ул. Пушкина, 14, Кишинёв</p>
+                        <p class="contact-band__address contact-band__site"><svg class="contact-band__pin" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><a href="https://hotelcentral.md" target="_blank" rel="noopener noreferrer">hotelcentral.md</a></p>
+                    </div>
+                    <div class="contact-band__side">
+                        <a class="contact-band__phone" href="tel:+37322000140"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.9.7 2.8a1.5 1.5 0 0 1-.4 1.6L8 10a14 14 0 0 0 6 6l1.3-1.3a1.5 1.5 0 0 1 1.6-.4c.9.3 1.8.6 2.8.7a1.5 1.5 0 0 1 1.3 1.5z"/></svg>+373 22 000 140</a>
+                        <div class="contact-band__actions">
+                            <a class="contact-band__btn" href="tel:+37322000140">Позвонить <span aria-hidden="true">→</span></a>
+                            <a class="contact-band__btn contact-band__btn--light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chisinau%2C%20Pushkin%2014" target="_blank" rel="noopener noreferrer">Маршрут</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section class="locations" id="nearby">
             <div class="container">
 
-                <div class="section-head">
+                <div class="location-gallery__heading nearby__heading">
                     <h2>Рядом с отелем</h2>
+                    <div class="location-gallery__controls" aria-label="Листать места рядом">
+                        <button type="button" class="nearby__prev" aria-label="Предыдущие места" aria-controls="nearby-strip" disabled>←</button>
+                        <button type="button" class="nearby__next" aria-label="Следующие места" aria-controls="nearby-strip">→</button>
+                    </div>
                 </div>
 
-                <div class="locations__grid">
+                <div class="locations__grid locations__grid--carousel" id="nearby-strip" tabindex="0" role="group" aria-label="Места рядом, прокручиваемый список">
 
                     <article class="card location-card">
                         <a href="restaurant.html" class="location-card__link">
@@ -321,8 +356,8 @@
 
                             <h3>Sky Bar 360</h3>
 
-                            <div class="location-card__meta">
-                                <span>800 м от вас</span>
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>800 м до центра</span>
                             </div>
                         </div>
                         </a>
@@ -349,6 +384,51 @@
                         </a>
                     </article>
 
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-coffee.jpg" alt="Kofeinia Centru">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-brown">Кофейня</span>
+                            </div>
+
+                            <h3>Kofeinia Centru</h3>
+
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>800 м до центра</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-spa.jpg" alt="Aqua SPA">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-green">СПА</span>
+                            </div>
+
+                            <h3>Aqua SPA</h3>
+
+                            <div class="location-card__meta">
+                                <span>2,2 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="back-link">
+                    <a href="home.html" data-back><span class="back-link__arrow" aria-hidden="true">←</span>Назад</a>
                 </div>
 
             </div>
@@ -367,7 +447,10 @@
                         <span class="logo__text">CityTur</span>
                 </a>
                     <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
-                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                    <div class="theme-switch" role="group" aria-label="Тема сайта">
+                        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Тёмная</button>
+                        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Светлая</button>
+                    </div>
                 </div>
 
                 <nav class="footer__col" aria-label="Город">
@@ -378,6 +461,7 @@
                     <a href="#">Бары</a>
                     <a href="hotel.html">Отели</a>
                     <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
                 </nav>
 
                 <nav class="footer__col" aria-label="Проект">
@@ -402,7 +486,7 @@
         </div>
     </footer>
 
-    <script src="js/include.js?v=7"></script>
+    <script src="js/include.js?v=23"></script>
 
 </body>
 

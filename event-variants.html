@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Варианты дизайна страницы мероприятия — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=181">
+    <style>
+    .edv-page{padding-block:24px 80px}
+    .edv-page .breadcrumbs{margin-bottom:14px}
+    .edv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px;margin-top:48px}
+    .edv-card{display:flex;flex-direction:column}
+    .edv-shot{display:block;height:560px;overflow-y:auto;border:1px solid var(--line-soft);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);scrollbar-width:thin}
+    .edv-shot img{display:block;width:100%}
+    .edv-body{padding-top:18px}
+    .edv-page .edv-body h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:26px}
+    .edv-body p{min-height:3em;color:var(--gray-600);font-size:14px;line-height:1.5}
+    .edv-num{flex:0 0 32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--header-bg);color:var(--white);font-family:var(--font-body);font-size:14px}
+    .edv-link{display:inline-flex;gap:6px;margin-top:12px;color:var(--accent-deep);font-weight:700;text-decoration:none}
+    .edv-link:hover{text-decoration:underline;text-underline-offset:4px}
+    @media (max-width:1024px){.edv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:767px){.edv-grid{grid-template-columns:minmax(0,1fr)}.edv-shot{height:460px}}
+    </style>
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container edv-page">
+
+        <div class="breadcrumbs"><a href="home.html">Главная</a> / <a href="event.html">Иммерсивный ужин</a> / Варианты дизайна</div>
+
+        <h1>Страница мероприятия: варианты дизайна</h1>
+        <p class="page-lead">Страница «Иммерсивный ужин „Пять чувств“» в пяти оформлениях. Расположение блоков везде одинаковое, меняются цвета, шрифты, рамки и кнопки. Превью прокручивается, по клику открывается живая страница.</p>
+
+        <div class="edv-grid">
+            <article class="edv-card">
+                <a class="edv-shot" href="event.html" target="_blank" rel="noopener"><img src="img/variants/event-design-0.jpg" alt="Вариант 0: Сейчас на сайте" loading="lazy"></a>
+                <div class="edv-body">
+                    <h2><span class="edv-num">0</span>Сейчас на сайте</h2>
+                    <p>Белый фон, оранжевые акценты, заголовки разделов заглавными.</p>
+                    <a class="edv-link" href="event.html" target="_blank" rel="noopener">Открыть страницу <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+            <article class="edv-card">
+                <a class="edv-shot" href="event-design-1.html" target="_blank" rel="noopener"><img src="img/variants/event-design-1.jpg" alt="Вариант 1: Тёмный вечер" loading="lazy"></a>
+                <div class="edv-body">
+                    <h2><span class="edv-num">1</span>Тёмный вечер</h2>
+                    <p>Тёмная страница под вечерний формат: карточки и форма на тёмно-сером, оранжевые акценты.</p>
+                    <a class="edv-link" href="event-design-1.html" target="_blank" rel="noopener">Открыть страницу <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+            <article class="edv-card">
+                <a class="edv-shot" href="event-design-2.html" target="_blank" rel="noopener"><img src="img/variants/event-design-2.jpg" alt="Вариант 2: Тёплый ресторанный" loading="lazy"></a>
+                <div class="edv-body">
+                    <h2><span class="edv-num">2</span>Тёплый ресторанный</h2>
+                    <p>Кремовый фон, заголовки с засечками, терракотовые акценты, плашка контактов терракотовая.</p>
+                    <a class="edv-link" href="event-design-2.html" target="_blank" rel="noopener">Открыть страницу <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+            <article class="edv-card">
+                <a class="edv-shot" href="event-design-3.html" target="_blank" rel="noopener"><img src="img/variants/event-design-3.jpg" alt="Вариант 3: Минимализм" loading="lazy"></a>
+                <div class="edv-body">
+                    <h2><span class="edv-num">3</span>Минимализм</h2>
+                    <p>Чёрно-белый, без заливок и скруглений, тонкие линии, чёрные кнопки.</p>
+                    <a class="edv-link" href="event-design-3.html" target="_blank" rel="noopener">Открыть страницу <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+            <article class="edv-card">
+                <a class="edv-shot" href="event-design-4.html" target="_blank" rel="noopener"><img src="img/variants/event-design-4.jpg" alt="Вариант 4: Яркий акцент" loading="lazy"></a>
+                <div class="edv-body">
+                    <h2><span class="edv-num">4</span>Яркий акцент</h2>
+                    <p>Меню-таблетки, персиковые плитки деталей и «включено», оранжевая плашка контактов.</p>
+                    <a class="edv-link" href="event-design-4.html" target="_blank" rel="noopener">Открыть страницу <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+            <article class="edv-card">
+                <a class="edv-shot" href="event-design-5.html" target="_blank" rel="noopener"><img src="img/variants/event-design-5.jpg" alt="Вариант 5: Журнальный" loading="lazy"></a>
+                <div class="edv-body">
+                    <h2><span class="edv-num">5</span>Журнальный</h2>
+                    <p>Крупный заголовок, нумерованные разделы с линиями, форма в чёрной рамке.</p>
+                    <a class="edv-link" href="event-design-5.html" target="_blank" rel="noopener">Открыть страницу <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=23"></script>
+
+</body>
+
+</html>

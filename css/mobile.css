@@ -39,9 +39,11 @@
 }
 
 @media (max-width: 767px){
-    /* Home slider */
-    .heroSwiper,
-    .site--home .heroSwiper{ height: 560px; }
+    /* Home video: square, headline and button only */
+    .hero-video,
+    .site--home .hero-video{ height: auto; aspect-ratio: 1 / 1; }
+
+    .hero-video .hero-content p{ display: none; }
 
     .site .hero-content h1{
         margin-bottom: 16px;
@@ -70,7 +72,7 @@
         gap: 12px;
     }
 
-    .category-card{ height: 150px; }
+    .category-card{ height: auto; aspect-ratio: 1 / 1; }
 
     .category-card__content{ left: 14px; right: 14px; bottom: 14px; }
 
@@ -88,9 +90,8 @@
 
     .booking-form .input{ min-height: 48px; }
 
-    .room-card__bottom .event-card__button{ flex: 1 1 auto; height: 44px; }
-
-    .event-card__bottom .event-card__button{ height: 44px; }
+    .event-card__bottom .event-card__button,
+    .room-card__book{ height: 44px; }
 
     .pdf-menu__actions .btn{ width: 100%; }
 
@@ -107,9 +108,7 @@
     .footer__col > span{ padding-block: 9px; }
 
     .show-more a,
-    .page-tags__more,
-    .read-more,
-    .event-contact-actions .link{ padding-block: 13px; }
+    .read-more{ padding-block: 13px; }
 
     .page-tag{ min-height: 38px; }
 

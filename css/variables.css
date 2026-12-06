@@ -3,10 +3,14 @@
     --green: #262A31;
     --green-dark: #16191E;
     --header-bg: #262A31;
-    --accent: #F88B42;
+    --accent: #F88B42;        /* buttons and icons (dark theme: #C96421, see dark.css) */
     --accent-hover: #E67A31;
+    --accent-bright: #F88B42; /* text accents: hero words, logo, header icons, links on hover */
     --accent-soft: #FCE4D6;
     --accent-ink: #924216;
+    --accent-deep: #BF5710; /* rgb(191, 87, 16): between --accent and --accent-ink */
+    --terracotta: #C2552C;    /* event details */
+    --terracotta-hover: #A84522;
 
     /* Text */
     --black: #000;
@@ -29,8 +33,8 @@
     --line-warm: #E7E1D8;
     --line-cool: #E5E7EB;
     --line-contact: #E3DFD9;
-    --surface-gray: #F2F3F2;
-    --surface-soft: #F6F5F2;
+    --surface-gray: #FAF9F7; /* one light gray everywhere */
+    --surface-soft: #FAF9F7;
     --line-input: #DCDEDE;
     --placeholder: #DDD;
 
@@ -40,7 +44,7 @@
 
     /* Layout */
     --container: 1180px;
-    --section-spacing: 80px;
+    --section-spacing: 120px;
 
     /* Radii */
     --radius-xs: 8px;

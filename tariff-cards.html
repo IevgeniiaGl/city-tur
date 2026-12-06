@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Варианты карточек тарифов — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=181">
+    <style>
+    .tc-page{padding-block:24px 80px}
+    .tc-page .breadcrumbs{margin-bottom:14px}
+    .tc-variant{margin-top:72px}
+    .tc-variant__head{display:flex;gap:16px;align-items:flex-start;margin-bottom:28px}
+    .tc-variant__head h2{margin-bottom:6px}
+    .tc-variant__head p{color:var(--gray-600);line-height:1.6}
+    .tc-variant__num{flex:0 0 40px;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--header-bg);color:var(--white);font-family:var(--font-heading);font-size:20px;font-weight:700}
+    .tc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+    .tc-grid article{display:flex;flex-direction:column}
+    .tc-grid h3{color:var(--text-strong);font-size:28px}
+    .tc-grid .btn{width:100%;margin-top:auto}
+    .tc-price{display:flex;align-items:baseline;gap:8px;margin:18px 0 22px}
+    .tc-price b{font-family:var(--font-heading);font-size:44px;line-height:1;color:var(--text-strong)}
+    .tc-price span{color:var(--gray-500);font-size:14px;font-weight:500}
+    .tc-price--big b{font-size:56px}
+    .tc-list{display:grid;gap:12px;margin:0 0 28px;padding:0;list-style:none}
+    .tc-list li{padding-left:30px;background:url("img/icons/service-check.svg") 0 2px/18px no-repeat;color:var(--gray-850);font-size:15px;font-weight:500;line-height:1.5}
+
+    /* 1 */
+    .v1{position:relative;padding:32px 28px;border:1px solid var(--line-warm);border-radius:var(--radius-card)}
+    .v1__btn{background:transparent;border:1.5px solid var(--header-bg);color:var(--header-bg)}
+    .v1__btn:hover{background:var(--header-bg);color:var(--white)}
+    .v1--accent{border:2px solid var(--accent)}
+    .v1__badge{position:absolute;top:-14px;left:28px;padding:5px 14px;border-radius:var(--radius-pill);background:var(--accent);color:var(--white);font-size:13px;font-weight:700}
+
+    /* 2 */
+    .v2{padding:32px 28px;border-radius:var(--radius-card);background:var(--surface-soft)}
+    .v2__icon{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin-bottom:18px;border-radius:var(--radius-md);background:var(--white);color:var(--accent-ink)}
+    .v2--dark{background:var(--header-bg)}
+    .v2--dark h3,.v2--dark .tc-price b{color:var(--white)}
+    .v2--dark .tc-price span{color:rgba(255,255,255,.6)}
+    .v2--dark .tc-list li{color:rgba(255,255,255,.88)}
+    .v2--dark .v2__icon{background:var(--accent);color:var(--white)}
+
+    /* 3 */
+    .v3{overflow:hidden;border:1px solid var(--line-warm);border-radius:var(--radius-card)}
+    .v3__top{padding:26px 28px 4px}
+    .v3__body{display:flex;flex:1;flex-direction:column;padding:26px 28px 28px}
+    .v3--1 .v3__top{background:var(--surface-soft)}
+    .v3--2 .v3__top{background:var(--accent-soft)}
+    .v3--3 .v3__top{background:var(--accent)}
+    .v3--3 .v3__top h3,.v3--3 .v3__top .tc-price b,.v3--3 .v3__top .tc-price span{color:var(--white)}
+
+    /* 4 */
+    .v4{padding:32px 28px;border:1px solid var(--line-warm);border-radius:var(--radius-card)}
+    .v4--accent{background:var(--accent-soft);border-color:var(--accent-soft)}
+    .v4__list{display:grid;gap:0;margin:0 0 28px;padding:0;list-style:none;border-top:1px solid var(--line-warm)}
+    .v4__list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-warm);font-size:15px;font-weight:500}
+    .v4__list li::before{content:"";flex:0 0 20px;height:20px;border-radius:50%}
+    .v4__list .on{color:var(--gray-850)}
+    .v4__list .on::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.2 2.6 2.6L14 7.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+    .v4__list .off{color:var(--gray-500);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.2)}
+    .v4__list .off::before{border:1.5px solid var(--line-input)}
+    .v4--accent .v4__list,.v4--accent .v4__list li{border-color:rgba(146,66,22,.15)}
+
+    /* 5 */
+    .v5{padding:32px 28px;border:1px solid var(--line-warm);border-radius:var(--radius-card)}
+    .v5__level{display:flex;gap:5px;margin-bottom:20px}
+    .v5__level i{width:28px;height:6px;border-radius:3px;background:var(--line-soft)}
+    .v5__level[data-level="1"] i:nth-child(-n+1),
+    .v5__level[data-level="2"] i:nth-child(-n+2),
+    .v5__level[data-level="3"] i{background:var(--accent)}
+    .v5 .tc-price{margin-bottom:20px}
+    .v5 .btn{margin-top:0;margin-bottom:24px}
+    .v5 .tc-list{margin-bottom:0;padding-top:24px;border-top:1px solid var(--line-warm)}
+
+    @media (max-width:1024px){.tc-grid{grid-template-columns:minmax(0,1fr);max-width:520px}}
+    @media (max-width:767px){.tc-variant{margin-top:52px}.v1,.v2,.v4,.v5{padding:26px 20px}.v3__top,.v3__body{padding-inline:20px}}
+    </style>
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container tc-page">
+
+        <div class="breadcrumbs"><a href="home.html">Главная</a> / <a href="partners.html">Партнёрам</a> / Варианты карточек тарифов</div>
+
+        <h1>Карточки тарифов: варианты</h1>
+        <p class="page-lead">Пять вариантов оформления тарифов «Бюджет», «Стандарт» и «Премиум». Цены: бесплатно, 600 и 1 000 лей в месяц.</p>
+
+        <!-- ВАРИАНТ 1 -->
+        <section class="tc-variant">
+            <div class="tc-variant__head"><span class="tc-variant__num">1</span><div><h2>Классика с выделенным средним</h2><p>Тонкая рамка, как в блоках «О проекте». «Стандарт» выделен оранжевой рамкой и плашкой.</p></div></div>
+            <div class="tc-grid">
+                <article class="v1">
+                    <h3>Бюджет</h3>
+                    <div class="tc-price"><b>Бесплатно</b></div>
+                    <ul class="tc-list">
+                        <li>Карточка в списке мест</li>
+                        <li>Страница с фото и описанием</li>
+                        <li>Меню или номера с ценами</li>
+                        <li>Адрес, телефон, карта</li>
+                    </ul>
+                    <a class="btn btn--lg v1__btn" href="#">Выбрать</a>
+                </article>
+                <article class="v1 v1--accent">
+                    <span class="v1__badge">Популярный</span>
+                    <h3>Стандарт</h3>
+                    <div class="tc-price"><b>600</b><span>лей / мес</span></div>
+                    <ul class="tc-list">
+                        <li>Всё из «Бюджета»</li>
+                        <li>Страницы мероприятий</li>
+                        <li>Форма бронирования</li>
+                        <li>Заявки на участие</li>
+                    </ul>
+                    <a class="btn btn--primary btn--lg" href="#">Выбрать</a>
+                </article>
+                <article class="v1">
+                    <h3>Премиум</h3>
+                    <div class="tc-price"><b>1 000</b><span>лей / мес</span></div>
+                    <ul class="tc-list">
+                        <li>Всё из «Стандарта»</li>
+                        <li>Слайдер на главной</li>
+                        <li>Первые позиции в категории</li>
+                        <li>Горячие лиды и аналитика</li>
+                    </ul>
+                    <a class="btn btn--lg v1__btn" href="#">Выбрать</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ВАРИАНТ 2 -->
+        <section class="tc-variant">
+            <div class="tc-variant__head"><span class="tc-variant__num">2</span><div><h2>Тёмный премиум</h2><p>Светлые «Бюджет» и «Стандарт», «Премиум» в тёмном цвете шапки сайта.</p></div></div>
+            <div class="tc-grid">
+                <article class="v2">
+                    <span class="v2__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+                    <h3>Бюджет</h3>
+                    <div class="tc-price"><b>Бесплатно</b></div>
+                    <ul class="tc-list">
+                        <li>Карточка в списке мест</li>
+                        <li>Страница с фото и описанием</li>
+                        <li>Меню или номера с ценами</li>
+                        <li>Адрес, телефон, карта</li>
+                    </ul>
+                    <a class="btn btn--green btn--lg" href="#">Выбрать</a>
+                </article>
+                <article class="v2">
+                    <span class="v2__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+                    <h3>Стандарт</h3>
+                    <div class="tc-price"><b>600</b><span>лей / мес</span></div>
+                    <ul class="tc-list">
+                        <li>Всё из «Бюджета»</li>
+                        <li>Страницы мероприятий</li>
+                        <li>Форма бронирования</li>
+                        <li>Заявки на участие</li>
+                    </ul>
+                    <a class="btn btn--green btn--lg" href="#">Выбрать</a>
+                </article>
+                <article class="v2 v2--dark">
+                    <span class="v2__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span>
+                    <h3>Премиум</h3>
+                    <div class="tc-price"><b>1 000</b><span>лей / мес</span></div>
+                    <ul class="tc-list">
+                        <li>Всё из «Стандарта»</li>
+                        <li>Слайдер на главной</li>
+                        <li>Первые позиции в категории</li>
+                        <li>Горячие лиды и аналитика</li>
+                    </ul>
+                    <a class="btn btn--primary btn--lg" href="#">Выбрать</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ВАРИАНТ 3 -->
+        <section class="tc-variant">
+            <div class="tc-variant__head"><span class="tc-variant__num">3</span><div><h2>Цветная шапка</h2><p>Название и цена на цветной плашке, насыщенность растёт от «Бюджета» к «Премиуму».</p></div></div>
+            <div class="tc-grid">
+                <article class="v3 v3--1">
+                    <div class="v3__top"><h3>Бюджет</h3><div class="tc-price"><b>Бесплатно</b></div></div>
+                    <div class="v3__body">
+                        <ul class="tc-list">
+                            <li>Карточка в списке мест</li>
+                            <li>Страница с фото и описанием</li>
+                            <li>Меню или номера с ценами</li>
+                            <li>Адрес, телефон, карта</li>
+                        </ul>
+                        <a class="btn btn--primary btn--lg" href="#">Выбрать</a>
+                    </div>
+                </article>
+                <article class="v3 v3--2">
+                    <div class="v3__top"><h3>Стандарт</h3><div class="tc-price"><b>600</b><span>лей / мес</span></div></div>
+                    <div class="v3__body">
+                        <ul class="tc-list">
+                            <li>Всё из «Бюджета»</li>
+                            <li>Страницы мероприятий</li>
+                            <li>Форма бронирования</li>
+                            <li>Заявки на участие</li>
+                        </ul>
+                        <a class="btn btn--primary btn--lg" href="#">Выбрать</a>
+                    </div>
+                </article>
+                <article class="v3 v3--3">
+                    <div class="v3__top"><h3>Премиум</h3><div class="tc-price"><b>1 000</b><span>лей / мес</span></div></div>
+                    <div class="v3__body">
+                        <ul class="tc-list">
+                            <li>Всё из «Стандарта»</li>
+                            <li>Слайдер на главной</li>
+                            <li>Первые позиции в категории</li>
+                            <li>Горячие лиды и аналитика</li>
+                        </ul>
+                        <a class="btn btn--primary btn--lg" href="#">Выбрать</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ВАРИАНТ 4 -->
+        <section class="tc-variant">
+            <div class="tc-variant__head"><span class="tc-variant__num">4</span><div><h2>Сравнение по пунктам</h2><p>Одинаковый список во всех карточках: включено отмечено галочкой, недоступное приглушено.</p></div></div>
+            <div class="tc-grid">
+                <article class="v4">
+                    <h3>Бюджет</h3>
+                    <div class="tc-price"><b>Бесплатно</b></div>
+                    <ul class="v4__list">
+                        <li class="on">Страница заведения</li>
+                        <li class="on">Меню или номера</li>
+                        <li class="off">Форма бронирования</li>
+                        <li class="off">Страницы мероприятий</li>
+                        <li class="off">Слайдер на главной</li>
+                        <li class="off">Лиды и аналитика</li>
+                    </ul>
+                    <a class="btn btn--lg v1__btn" href="#">Выбрать</a>
+                </article>
+                <article class="v4 v4--accent">
+                    <h3>Стандарт</h3>
+                    <div class="tc-price"><b>600</b><span>лей / мес</span></div>
+                    <ul class="v4__list">
+                        <li class="on">Страница заведения</li>
+                        <li class="on">Меню или номера</li>
+                        <li class="on">Форма бронирования</li>
+                        <li class="on">Страницы мероприятий</li>
+                        <li class="off">Слайдер на главной</li>
+                        <li class="off">Лиды и аналитика</li>
+                    </ul>
+                    <a class="btn btn--primary btn--lg" href="#">Выбрать</a>
+                </article>
+                <article class="v4">
+                    <h3>Премиум</h3>
+                    <div class="tc-price"><b>1 000</b><span>лей / мес</span></div>
+                    <ul class="v4__list">
+                        <li class="on">Страница заведения</li>
+                        <li class="on">Меню или номера</li>
+                        <li class="on">Форма бронирования</li>
+                        <li class="on">Страницы мероприятий</li>
+                        <li class="on">Слайдер на главной</li>
+                        <li class="on">Лиды и аналитика</li>
+                    </ul>
+                    <a class="btn btn--lg v1__btn" href="#">Выбрать</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ВАРИАНТ 5 -->
+        <section class="tc-variant">
+            <div class="tc-variant__head"><span class="tc-variant__num">5</span><div><h2>Уровни</h2><p>Тонкая рамка, крупная цена и индикатор уровня из трёх полосок.</p></div></div>
+            <div class="tc-grid">
+                <article class="v5">
+                    <div class="v5__level" data-level="1"><i></i><i></i><i></i></div>
+                    <h3>Бюджет</h3>
+                    <div class="tc-price tc-price--big"><b>Бесплатно</b></div>
+                    <a class="btn btn--lg v1__btn" href="#">Выбрать</a>
+                    <ul class="tc-list">
+                        <li>Карточка в списке мест</li>
+                        <li>Страница с фото и описанием</li>
+                        <li>Меню или номера с ценами</li>
+                        <li>Адрес, телефон, карта</li>
+                    </ul>
+                </article>
+                <article class="v5">
+                    <div class="v5__level" data-level="2"><i></i><i></i><i></i></div>
+                    <h3>Стандарт</h3>
+                    <div class="tc-price tc-price--big"><b>600</b><span>лей / мес</span></div>
+                    <a class="btn btn--primary btn--lg" href="#">Выбрать</a>
+                    <ul class="tc-list">
+                        <li>Всё из «Бюджета»</li>
+                        <li>Страницы мероприятий</li>
+                        <li>Форма бронирования</li>
+                        <li>Заявки на участие</li>
+                    </ul>
+                </article>
+                <article class="v5">
+                    <div class="v5__level" data-level="3"><i></i><i></i><i></i></div>
+                    <h3>Премиум</h3>
+                    <div class="tc-price tc-price--big"><b>1 000</b><span>лей / мес</span></div>
+                    <a class="btn btn--lg v1__btn" href="#">Выбрать</a>
+                    <ul class="tc-list">
+                        <li>Всё из «Стандарта»</li>
+                        <li>Слайдер на главной</li>
+                        <li>Первые позиции в категории</li>
+                        <li>Горячие лиды и аналитика</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=23"></script>
+
+</body>
+
+</html>

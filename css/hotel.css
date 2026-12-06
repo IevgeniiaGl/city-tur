@@ -8,10 +8,34 @@
     margin-bottom: 28px;
 }
 
+/* Rooms carousel: 3 cards visible, the rest scroll with the arrows */
+.rooms__heading{
+    margin-bottom: 28px;
+}
+
 .rooms__grid{
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 48px) / 3);
+    gap: 24px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.rooms__grid::-webkit-scrollbar{
+    display: none;
+}
+
+.rooms__grid > .room-card{
+    scroll-snap-align: start;
+}
+
+.rooms__grid:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 .room-card{
@@ -23,7 +47,7 @@
 .room-card__image{
     position: relative;
     flex: none;
-    aspect-ratio: 1.9 / 1;
+    aspect-ratio: 1.6 / 1;
 }
 
 .room-card__image img{
@@ -38,50 +62,91 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: 24px 28px;
+    padding: 22px 20px 20px;
     color: var(--muted);
     font-size: 14px;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.4;
 }
 
 .room-card h3{
-    margin-bottom: 14px;
+    margin-bottom: 18px;
     color: var(--text-strong);
-    font-size: 28px;
+    font-size: 26px;
 }
 
 .room-card__facts{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 14px;
+    display: grid;
+    gap: 12px;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .room-card__facts li{
-    padding: 5px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--surface-gray);
-    color: var(--gray-650);
-    font-size: 13px;
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Icon in a soft rounded square with a bold orange line, like the service and contact icons */
+.room-card__icon{
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    border-radius: var(--radius-input);
+    background: var(--surface-soft);
+    color: var(--black); /* black icons (white in the dark theme) */
+    stroke-width: 2.6;
 }
 
 .room-card__bottom{
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     margin-top: auto;
-    padding-top: 20px;
+    padding-top: 22px;
 }
 
-.room-card .event-card__button{
-    width: auto;
-    padding-inline: 18px;
+/* «Бронь»: filled orange, like «Иду» on event cards */
+.room-card__book{
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--radius-xs); /* 8px, same as "Забронировать" */
+    background: var(--accent);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color var(--transition);
+}
+
+.room-card__book span{
+    transition: transform var(--transition);
+}
+
+.room-card__book:hover,
+.room-card__book.is-selected{
+    background: var(--accent-hover);
+}
+
+.room-card__book:hover span{
+    transform: translateX(3px);
+}
+
+.room-card__book:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 1100px){
+    .rooms__grid{ grid-auto-columns: calc((100% - 24px) / 2); }
 }
 
 .booking-form select.input{
@@ -92,7 +157,7 @@
 @media (max-width: 767px){
     .rooms{ padding: 48px 0; }
 
-    .rooms__grid{ grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .rooms__grid{ grid-auto-columns: 85%; gap: 16px; }
 
     .room-card__body{ padding: 20px; }
 }
@@ -100,6 +165,62 @@
 /* RESTAURANT: PDF menu */
 .pdf-menu{
     padding: 40px 0;
+}
+
+/* Menu: a wide clickable bar that opens the PDF */
+.pdf-menu__bar{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px 14px 14px;
+    border-radius: var(--radius-lg);
+    background: var(--surface-soft);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color var(--transition);
+}
+
+.pdf-menu__bar:hover{
+    background: #ECEAE4;
+}
+
+.pdf-menu__bar-icon{
+    display: grid;
+    flex: 0 0 48px;
+    place-items: center;
+    height: 48px;
+    border-radius: var(--radius-input);
+    background: var(--white);
+    color: var(--accent);
+}
+
+.pdf-menu__bar-text{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pdf-menu__bar-text b{
+    font-size: 16px;
+}
+
+.pdf-menu__bar-text small{
+    color: var(--gray-550);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pdf-menu__bar-arrow{
+    color: var(--accent-deep);
+    font-size: 22px;
+    font-weight: 700;
+    transition: transform var(--transition);
+}
+
+.pdf-menu__bar:hover .pdf-menu__bar-arrow{
+    transform: translateX(3px);
 }
 
 .pdf-menu__card{
@@ -165,4 +286,40 @@
     .pdf-menu__card{ flex-direction: column; align-items: flex-start; gap: 20px; padding: 16px; }
 
     .pdf-menu__preview{ flex: none; width: 170px; }
+}
+
+/* Rooms: no background band, plain white like the rest of the page */
+.location-page--panoramic > section.rooms{
+    padding-block: 0;
+    background: none;
+}
+
+/* Light shadow under the cards; the strip gets room so the shadow is not clipped (as in "Рядом") */
+.location-page--panoramic > section.rooms .rooms__grid{
+    margin: 0 -10px -24px;
+    padding: 0 10px 24px;
+    scroll-padding-inline: 10px;
+}
+
+.location-page--panoramic > section.rooms .room-card{
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+}
+
+/* "Рядом" on a full-width light gray band (restaurant, hotel, theatre) */
+.location-page--panoramic > section.locations{
+    padding-block: 80px;
+    background: var(--surface-soft);
+}
+
+.location-page--panoramic > section.locations .card{
+    box-shadow: none;
+}
+
+/* The band runs straight into the footer */
+.location-page--panoramic:has(> section.locations:last-child){
+    padding-bottom: 0;
+}
+
+@media (max-width: 767px){
+    .location-page--panoramic > section.locations{ padding-block: 48px; }
 }
