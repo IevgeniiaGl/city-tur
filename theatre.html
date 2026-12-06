@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Театр «Аркада» — CityTur</title>
 
-    <link rel="stylesheet" href="css/style.css?v=181">
+    <link rel="stylesheet" href="css/style.css?v=186">
     <script>document.documentElement.dataset.theme = localStorage.getItem("citytur-theme") || "light";</script>
 </head>
 
@@ -75,9 +75,8 @@
             <div class="container">
                 <a href="#about" class="active">Описание</a>
                 <a href="#gallery">Галерея</a>
-                <a href="#services">Услуги</a>
                 <a href="#contacts">Контакты</a>
-                <a href="#nearby">Другие места</a>
+                <a href="#nearby">Рядом</a>
             </div>
         </nav>
 
@@ -145,49 +144,8 @@
             </div>
         </section>
 
-        <section class="location-services" id="services">
-            <div class="container">
-
-                <h2 class="section-title">Услуги</h2>
-
-                <div class="services-grid">
-
-                    <div class="service-item">
-                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
-                        <span>Большая сцена</span>
-                    </div>
-
-                    <div class="service-item">
-                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
-                        <span>Малый зал</span>
-                    </div>
-
-                    <div class="service-item">
-                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
-                        <span>Гардероб</span>
-                    </div>
-
-                    <div class="service-item">
-                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
-                        <span>Театральный буфет</span>
-                    </div>
-
-                    <div class="service-item">
-                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
-                        <span>Заказ билетов по телефону</span>
-                    </div>
-
-                    <div class="service-item">
-                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
-                        <span>Коллективные заявки</span>
-                    </div>
-
-                </div>
-
             </div>
-        </section>
-
-            </div>
+            <!-- Форма заказа билетов временно скрыта: чтобы вернуть, уберите комментарий
             <div class="location-details__contacts">
                 <aside class="location-sidebar location-sidebar--contact" id="request" aria-label="Заявка на билеты">
                     <h3 class="location-sidebar__title">Заказать билеты</h3>
@@ -202,6 +160,7 @@
                     </form>
                 </aside>
             </div>
+            -->
         </div>
 
         <section class="contact-band-section" id="contacts" aria-label="Контакты">
@@ -227,7 +186,7 @@
             <div class="container">
 
                 <div class="location-gallery__heading nearby__heading">
-                    <h2>Другие места культуры</h2>
+                    <h2>Рядом с театром</h2>
                     <div class="location-gallery__controls" aria-label="Листать места рядом">
                         <button type="button" class="nearby__prev" aria-label="Предыдущие места" aria-controls="nearby-strip" disabled>←</button>
                         <button type="button" class="nearby__next" aria-label="Следующие места" aria-controls="nearby-strip">→</button>
@@ -237,18 +196,81 @@
                 <div class="locations__grid locations__grid--carousel" id="nearby-strip" tabindex="0" role="group" aria-label="Места рядом, прокручиваемый список">
 
                     <article class="card location-card">
-                        <a href="#" class="location-card__link">
+                        <a href="restaurant.html" class="location-card__link">
                         <div class="location-card__image">
-                            <img src="img/citytur/theatre-balcony.jpg" alt="Лира" loading="lazy">
+                            <img src="img/citytur/restaurant-02.jpg" alt="Casa Mare">
                             <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
                         </div>
 
                         <div class="location-card__body">
                             <div class="location-card__tags">
-                                <span class="tag tag-orange">Опера и балет</span>
+                                <span class="tag tag-orange">Ресторан</span>
                             </div>
 
-                            <h3>Лира</h3>
+                            <h3>Casa Mare</h3>
+
+                            <div class="location-card__meta">
+                                <span>350 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-coffee.jpg" alt="Kofeinia Centru">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-brown">Кофейня</span>
+                            </div>
+
+                            <h3>Kofeinia Centru</h3>
+
+                            <div class="location-card__meta">
+                                <span>450 м от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Sky Bar 360">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-purple">Бар</span>
+                            </div>
+
+                            <h3>Sky Bar 360</h3>
+
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>800 м до центра</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-pastry.jpg" alt="Dolce Pâtisserie">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-orange">Кондитерская</span>
+                            </div>
+
+                            <h3>Dolce Pâtisserie</h3>
 
                             <div class="location-card__meta">
                                 <span>1,2 км от вас</span>
@@ -258,21 +280,21 @@
                     </article>
 
                     <article class="card location-card">
-                        <a href="#" class="location-card__link">
+                        <a href="hotel.html" class="location-card__link">
                         <div class="location-card__image">
-                            <img src="img/citytur/culture-organ.jpg" alt="Кантата" loading="lazy">
+                            <img src="img/citytur/cat-hotel.jpg" alt="Hotel Central">
                             <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
                         </div>
 
                         <div class="location-card__body">
                             <div class="location-card__tags">
-                                <span class="tag tag-brown">Концертный зал</span>
+                                <span class="tag tag-blue">Отель</span>
                             </div>
 
-                            <h3>Кантата</h3>
+                            <h3>Hotel Central</h3>
 
                             <div class="location-card__meta location-card__meta--center">
-                                <span>700 м до центра</span>
+                                <span>1,4 км до центра</span>
                             </div>
                         </div>
                         </a>
@@ -281,65 +303,19 @@
                     <article class="card location-card">
                         <a href="#" class="location-card__link">
                         <div class="location-card__image">
-                            <img src="img/citytur/culture-philharmonic.jpg" alt="Симфония" loading="lazy">
+                            <img src="img/citytur/cat-spa.jpg" alt="Aqua SPA">
                             <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
                         </div>
 
                         <div class="location-card__body">
                             <div class="location-card__tags">
-                                <span class="tag tag-blue">Филармония</span>
+                                <span class="tag tag-green">СПА</span>
                             </div>
 
-                            <h3>Симфония</h3>
+                            <h3>Aqua SPA</h3>
 
                             <div class="location-card__meta">
-                                <span>1,5 км от вас</span>
-                            </div>
-                        </div>
-                        </a>
-                    </article>
-
-                    <article class="card location-card">
-                        <a href="#" class="location-card__link">
-                        <div class="location-card__image">
-                            <img src="img/citytur/culture-museum.jpg" alt="Старый дом" loading="lazy">
-                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
-                        </div>
-
-                        <div class="location-card__body">
-                            <div class="location-card__tags">
-                                <span class="tag tag-green">Музей</span>
-                            </div>
-
-                            <h3>Старый дом</h3>
-
-                            <p class="location-card__text">Комнаты с мебелью, портретами и предметами быта старого города.</p>
-
-                            <div class="location-card__meta location-card__meta--center">
-                                <span>1,1 км до центра</span>
-                            </div>
-                        </div>
-                        </a>
-                    </article>
-
-                    <article class="card location-card">
-                        <a href="#" class="location-card__link">
-                        <div class="location-card__image">
-                            <img src="img/citytur/culture-gallery.jpg" alt="Светлый зал" loading="lazy">
-                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
-                        </div>
-
-                        <div class="location-card__body">
-                            <div class="location-card__tags">
-                                <span class="tag tag-orange">Галерея</span>
-                            </div>
-
-                            <h3>Светлый зал</h3>
-
-                            <p class="location-card__text">Живопись в просторных залах и сменные выставки современных художников.</p>
-
-                            <div class="location-card__meta">
-                                <span>800 м от вас</span>
+                                <span>2,2 км от вас</span>
                             </div>
                         </div>
                         </a>

@@ -35,7 +35,7 @@
 
 /* Event details (event.html): accent label and a strong value */
 .site .event-facts dt{
-    color: var(--terracotta);
+    color: var(--accent);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: .08em;
@@ -57,20 +57,20 @@
     text-decoration: none;
 }
 
-/* Terracotta "go to page" arrow after the organiser name (SVG mask) */
+/* Orange "go to page" arrow after the organiser name (SVG mask) */
 .site .event-facts dd a::after{
     content: "";
     flex: 0 0 14px;
     width: 14px;
     height: 14px;
-    background: var(--terracotta);
+    background: var(--accent);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M9 7h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M9 7h8v8'/%3E%3C/svg%3E") center / contain no-repeat;
     transition: transform var(--transition), background-color var(--transition);
 }
 
 .site .event-facts dd a:hover::after{
-    background: var(--terracotta-hover);
+    background: var(--accent-hover);
     transform: translate(2px, -2px);
 }
 
@@ -122,7 +122,7 @@
 .location-page--panoramic > .location-nav a:hover,
 .breadcrumbs a:hover,
 .card h3 a:hover{ color: var(--accent-bright); }
-.site .event-facts dd a:hover{ color: var(--terracotta); }
+.site .event-facts dd a:hover{ color: var(--accent-bright); }
 .location-page--panoramic > .location-nav a.active{ border-bottom-color: var(--accent-bright); }
 .logo__mark path{ fill: var(--accent-bright); }
 .header__icon{ background: var(--accent-bright); }

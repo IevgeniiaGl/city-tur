@@ -149,7 +149,7 @@
 :root[data-theme="dark"] .location-page--panoramic > .location-nav a:hover,
 :root[data-theme="dark"] .breadcrumbs a:hover,
 :root[data-theme="dark"] .card h3 a:hover,
-:root[data-theme="dark"] .site .event-facts dd a:hover{ color: var(--terracotta); }
+:root[data-theme="dark"] .site .event-facts dd a:hover{ color: var(--accent-bright); }
 :root[data-theme="dark"] .location-page--panoramic > .location-nav a.active{ border-bottom-color: var(--accent-bright); }
 :root[data-theme="dark"] .logo__mark path{ fill: var(--accent-bright); }
 :root[data-theme="dark"] .header__icon{ background: var(--accent-bright); }

@@ -49,12 +49,13 @@
     height: 52px;
     margin-bottom: 16px;
     border-radius: var(--radius-md);
-    background: var(--accent-soft);
-    color: var(--accent-ink);
+    background: var(--surface-soft); /* light gray square, orange icon: site colours */
+    color: var(--accent);
 }
 
 .about__icon svg{
     display: block;
+    stroke-width: 2.2;
 }
 
 .about__list h3{
@@ -260,10 +261,3 @@
     .tariff-card{ padding: 28px 20px; }
 }
 
-/* Culture listing: short description on the card */
-.location-card__text{
-    margin: -12px 0 14px;
-    color: var(--gray-600);
-    font-size: 14px;
-    line-height: 1.55;
-}
