@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Варианты кнопки меню — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=186">
+    <style>
+    .pb-page{padding-block:24px 80px}
+    .pb-page .breadcrumbs{margin-bottom:14px}
+    .pb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;margin-top:48px}
+    .pb-variant{display:flex;flex-direction:column}
+    .pb-variant__head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+    .pb-page .pb-title{font-size:24px;margin:0 0 4px}
+    .pb-variant__head p{color:var(--gray-600);font-size:14px;line-height:1.5}
+    .pb-num{flex:0 0 32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--header-bg);color:var(--white);font-weight:700;font-size:14px}
+    .pb-frame{flex:1;padding:28px;border:1px dashed var(--line-input);border-radius:var(--radius-xl)}
+    .pb-page .pb-h{margin:0 0 18px;font-size:36px}
+    .pb-page .pb-h--inline{margin:0}
+
+    .pb-pill{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border:0;border-radius:var(--radius-pill);background:var(--accent);color:var(--white);font:700 15px var(--font-body);text-decoration:none;transition:background-color var(--transition),color var(--transition),box-shadow var(--transition)}
+    .pb-pill:hover{background:var(--accent-hover)}
+    .pb-pill span{transition:transform var(--transition)}.pb-pill:hover span{transform:translateX(3px)}
+    .pb-pill--outline{background:transparent;box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent-deep)}
+    .pb-pill--outline:hover{background:var(--accent);color:var(--white)}
+    .pb-pill--ghost{background:var(--surface-soft);color:var(--text)}
+    .pb-pill--ghost:hover{background:#ECEAE4}
+    .pb-pill--dark{background:var(--header-bg)}
+    .pb-pill--dark svg{color:var(--accent)}
+    .pb-pill--dark:hover{background:var(--green-dark)}
+    .pb-btns{display:flex;flex-wrap:wrap;gap:10px}
+
+    .pb-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+
+    .pb-bar{display:flex;align-items:center;gap:16px;padding:14px 20px 14px 14px;border-radius:var(--radius-lg);background:var(--surface-soft);color:var(--text);text-decoration:none;transition:background-color var(--transition)}
+    .pb-bar:hover{background:#ECEAE4}
+    .pb-bar__icon{flex:0 0 48px;height:48px;display:grid;place-items:center;border-radius:var(--radius-input);background:var(--white);color:var(--accent)}
+    .pb-bar__text{flex:1;display:flex;flex-direction:column;gap:2px}
+    .pb-bar__text b{font-size:16px}
+    .pb-bar__text small{color:var(--gray-550);font-size:13px;font-weight:500}
+    .pb-bar__arrow{color:var(--accent-deep);font-size:22px;font-weight:700;transition:transform var(--transition)}
+    .pb-bar:hover .pb-bar__arrow{transform:translateX(3px)}
+
+    .pb-note{margin-top:12px;color:var(--gray-550);font-size:13px}
+
+    .pb-link{display:inline-flex;align-items:center;gap:8px;color:var(--accent-deep);font-size:16px;font-weight:700;text-decoration:none}
+    .pb-link span{transition:transform var(--transition)}
+    .pb-link:hover{text-decoration:underline;text-underline-offset:4px}
+    .pb-link:hover span{transform:translateX(3px)}
+
+    @media (max-width:900px){.pb-grid{grid-template-columns:minmax(0,1fr)}}
+    @media (max-width:767px){.pb-frame{padding:20px 16px}}
+    </style>
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container pb-page">
+
+        <div class="breadcrumbs"><a href="home.html">Главная</a> / <a href="restaurant.html">Casa Mare</a> / Варианты кнопки меню</div>
+
+        <h1>Кнопка «Меню в PDF»: варианты</h1>
+        <p class="page-lead">Девять вариантов блока «Меню» на странице ресторана. Все кнопки открывают настоящий PDF Casa Mare.</p>
+
+        <div class="pb-grid">
+        <div class="pb-variant">
+            <div class="pb-variant__head"><span class="pb-num">1</span><div><h3 class="pb-title">Сейчас на сайте</h3><p>Заголовок и оранжевая кнопка-таблетка со стрелкой.</p></div></div>
+            <div class="pb-frame"><h2 class="pb-h">Меню</h2><a class="pb-pill" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Открыть меню в PDF <span aria-hidden="true">→</span></a></div>
+        </div>
+
+        <div class="pb-variant">
+            <div class="pb-variant__head"><span class="pb-num">2</span><div><h3 class="pb-title">С иконкой документа</h3><p>Та же кнопка, слева иконка PDF вместо стрелки.</p></div></div>
+            <div class="pb-frame"><h2 class="pb-h">Меню</h2><a class="pb-pill" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Открыть меню в PDF</a></div>
+        </div>
+
+        <div class="pb-variant">
+            <div class="pb-variant__head"><span class="pb-num">3</span><div><h3 class="pb-title">Обводка</h3><p>Кнопка без заливки: оранжевая обводка и текст.</p></div></div>
+            <div class="pb-frame"><h2 class="pb-h">Меню</h2><a class="pb-pill pb-pill--outline" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Открыть меню в PDF</a></div>
+        </div>
+
+        <div class="pb-variant">
+            <div class="pb-variant__head"><span class="pb-num">4</span><div><h3 class="pb-title">Заголовок и кнопка в одну строку</h3><p>«Меню» слева, кнопка справа. Экономит место по высоте.</p></div></div>
+            <div class="pb-frame"><div class="pb-row"><h2 class="pb-h pb-h--inline">Меню</h2><a class="pb-pill" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Открыть PDF <span aria-hidden="true">→</span></a></div></div>
+        </div>
+
+        <div class="pb-variant">
+            <div class="pb-variant__head"><span class="pb-num">5</span><div><h3 class="pb-title">Широкая плашка</h3><p>Вся строка кликабельна: иконка, название, размер файла и стрелка.</p></div></div>
+            <div class="pb-frame"><h2 class="pb-h">Меню</h2><a class="pb-bar" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener"><span class="pb-bar__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="pb-bar__text"><b>Меню ресторана Casa Mare</b><small>PDF, 122 КБ</small></span><span class="pb-bar__arrow" aria-hidden="true">→</span></a></div>
+        </div>
+
+        <div class="pb-variant">
+            <div class="pb-variant__head"><span class="pb-num">6</span><div><h3 class="pb-title">Кнопка и подпись</h3><p>Под кнопкой — что внутри и размер файла.</p></div></div>
+            <div class="pb-frame"><h2 class="pb-h">Меню</h2><a class="pb-pill" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Открыть меню в PDF <span aria-hidden="true">→</span></a><p class="pb-note">Закуски, супы, горячее, десерты, напитки и вино · PDF, 122 КБ</p></div>
+        </div>
+
+        <div class="pb-variant">
+            <div class="pb-variant__head"><span class="pb-num">7</span><div><h3 class="pb-title">Открыть и скачать</h3><p>Две кнопки рядом: открыть в браузере и скачать файл.</p></div></div>
+            <div class="pb-frame"><h2 class="pb-h">Меню</h2><div class="pb-btns"><a class="pb-pill" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Открыть меню <span aria-hidden="true">→</span></a><a class="pb-pill pb-pill--ghost" href="files/menu-casa-mare.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Скачать PDF</a></div></div>
+        </div>
+
+        <div class="pb-variant">
+            <div class="pb-variant__head"><span class="pb-num">8</span><div><h3 class="pb-title">Тёмная кнопка</h3><p>Кнопка в цвет шапки сайта, иконка оранжевая.</p></div></div>
+            <div class="pb-frame"><h2 class="pb-h">Меню</h2><a class="pb-pill pb-pill--dark" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Открыть меню в PDF</a></div>
+        </div>
+
+        <div class="pb-variant">
+            <div class="pb-variant__head"><span class="pb-num">9</span><div><h3 class="pb-title">Ссылка без кнопки</h3><p>Только текст-ссылка с иконкой, самый спокойный вариант.</p></div></div>
+            <div class="pb-frame"><h2 class="pb-h">Меню</h2><a class="pb-link" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Открыть меню в PDF <span aria-hidden="true">→</span></a></div>
+        </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=23"></script>
+
+</body>
+
+</html>

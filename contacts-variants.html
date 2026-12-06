@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Варианты блока контактов — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=186">
+    <style>
+    .cv-page{padding-block:24px 80px}
+    .cv-page .breadcrumbs{margin-bottom:14px}
+    .cv-variant{margin-top:72px}
+    .cv-variant__head{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+    .cv-page .cv-title{font-size:28px;margin:0 0 4px}
+    .cv-variant__head p{color:var(--gray-600);line-height:1.5}
+    .cv-num{flex:0 0 36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--header-bg);color:var(--white);font-weight:700}
+    .cv-frame{padding:40px;border:1px dashed var(--line-input);border-radius:var(--radius-xl)}
+    .cv-ic{flex:none;color:var(--accent)}
+    .cv-muted{color:var(--gray-550);font-weight:500}
+    .cv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+    .cv-page .cv-head h2,.cv-page .cv3 h2,.cv-page .cv5 h2,.cv-page .cv6 h2{margin:0}
+    .cv-pill{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 20px;border-radius:var(--radius-pill);background:var(--accent);color:var(--white);font-size:14px;font-weight:700;text-decoration:none;transition:background-color var(--transition)}
+    .cv-pill span{transition:transform var(--transition)}
+    .cv-pill:hover{background:var(--accent-hover)}
+    .cv-pill:hover span{transform:translateX(3px)}
+    .cv-pill--ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-input);color:var(--text)}
+    .cv-pill--ghost:hover{background:var(--surface-gray)}
+    .cv-pill--light{background:rgba(255,255,255,.12);color:var(--white)}
+    .cv-pill--light:hover{background:rgba(255,255,255,.2)}
+    .cv-link{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-size:14px;font-weight:700;text-decoration:none}
+    .cv-link:hover{color:var(--accent)}
+    .cv-link .cv-ic{width:18px;height:18px}
+
+    .cv2__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin:0 0 28px}
+    .cv2__grid dt{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--gray-550);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    .cv2__grid dd{margin:0 0 0 32px;font-size:15px;font-weight:600;line-height:1.5}
+    .cv2__grid dd a{color:inherit}
+    .cv2__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:24px;border-top:1px solid var(--line-soft)}
+
+    .cv3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+    .cv3__list{display:grid;gap:18px;margin:24px 0 28px;padding:0;list-style:none}
+    .cv3__list li{display:flex;gap:14px}
+    .cv3__list b{display:block;font-size:15px;font-weight:600;line-height:1.4}
+    .cv3__list b a{color:inherit}
+    .cv3__list span{color:var(--gray-550);font-size:13px}
+    .cv3__actions{display:flex;flex-wrap:wrap;gap:12px}
+    .cv3__map{width:100%;min-height:340px;border:0;border-radius:var(--radius-lg);background:var(--surface-gray)}
+
+    .cv4__tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .cv4__tile{display:flex;flex-direction:column;gap:4px;padding:22px;border:1px solid var(--line-soft);border-radius:var(--radius-lg);color:var(--text);text-decoration:none;transition:border-color var(--transition),background-color var(--transition)}
+    .cv4__tile:hover{border-color:var(--accent);background:#FFF8F3}
+    .cv4__tile b{font-size:17px}
+    .cv4__tile > span:last-child{color:var(--gray-550);font-size:14px}
+    .cv4__icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-bottom:12px;border-radius:var(--radius-sm);background:var(--accent-soft)}
+
+    .cv5{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding:36px 40px;border-radius:var(--radius-xl);background:var(--header-bg);color:var(--white)}
+    .cv-page .cv5 h2{color:var(--white)}
+    .cv5__label{display:block;margin-bottom:4px;color:rgba(255,255,255,.6);font-size:14px}
+    .cv5__main p{margin-top:8px;color:rgba(255,255,255,.8)}
+    .cv5__main a{color:var(--accent)}
+    .cv5__side{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+    .cv5__phone{display:inline-flex;align-items:center;gap:10px;color:var(--white);font-size:24px;font-weight:700;text-decoration:none}
+    .cv5__actions{display:flex;gap:10px}
+
+    .cv6__rows{margin-top:20px;border-top:1px solid var(--line-soft)}
+    .cv6__row{display:grid;grid-template-columns:22px 180px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+    .cv6__k{color:var(--gray-550);font-size:14px;font-weight:600}
+    .cv6__v{font-size:15px;font-weight:600}
+    .cv6__a{color:var(--accent);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+    .cv6__a:hover{color:var(--accent-hover)}
+
+    @media (max-width:1024px){.cv3{grid-template-columns:minmax(0,1fr)}.cv4__tiles,.cv2__grid{grid-template-columns:minmax(0,1fr)}}
+    @media (max-width:767px){.cv-frame{padding:20px 16px}.cv5{padding:28px 20px}.cv5__side{align-items:flex-start}.cv6__row{grid-template-columns:22px minmax(0,1fr) auto;row-gap:2px}.cv6__k{grid-column:2/4}.cv6__v{grid-column:2}}
+    </style>
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container cv-page location-page">
+
+        <div class="breadcrumbs"><a href="home.html">Главная</a> / <a href="hotel.html">Hotel Central</a> / Варианты блока контактов</div>
+
+        <h1>Блок «Контакты»: варианты</h1>
+        <p class="page-lead">Шесть вариантов блока контактов внизу страницы места. Время заезда, почта и «Ресепшен, круглосуточно» — примеры, их нужно уточнить у отеля.</p>
+
+        <div class="cv-variant">
+            <div class="cv-variant__head"><span class="cv-num">1</span><div><h2 class="cv-title">Сейчас на сайте</h2><p>Название, кнопка «Связаться с нами» и три пункта в рамке.</p></div></div>
+            <div class="cv-frame">
+                <section class="event-contacts">
+            <div class="container">
+                <div class="event-contacts__head">
+                    <div>
+                        <span class="event-contacts__label">Контакты</span>
+                        <h2>Hotel Central</h2>
+                    </div>
+                    <a class="btn btn--primary btn--lg" href="#">Связаться с нами</a>
+                </div>
+
+                <dl class="event-contacts__grid">
+
+                    <div class="contact-item">
+                        <svg class="contact-item__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>
+                        <div>
+                            <dt>Как добраться</dt>
+                            <dd>1,4 км от вас</dd>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <svg class="contact-item__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10.5c0 4.2-3.3 7.6-6 10a2.2 2.2 0 0 1-3 0c-2.7-2.4-6-5.8-6-10a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.6" r="2.1" fill="currentColor" stroke="none"/></svg>
+                        <div>
+                            <dt>Адрес</dt>
+                            <dd>ул. Пушкина, 14, Кишинёв <a class="contact-item__map" href="https://www.google.com/maps/search/?api=1&amp;query=Chisinau%2C%20Pushkin%2014" target="_blank" rel="noopener noreferrer">(на карте)</a></dd>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <svg class="contact-item__icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.500 5.200 2 2 0 0 1 4.500 3h3a1.500 1.500 0 0 1 1.500 1.300c.1 1 .4 1.900.7 2.800a1.500 1.500 0 0 1-.4 1.600L8 10a14 14 0 0 0 6 6l1.300-1.300a1.500 1.500 0 0 1 1.600-.4c.9.3 1.800.6 2.800.7a1.500 1.500 0 0 1 1.300 1.500z"/></svg>
+                        <div>
+                            <dt>Телефон</dt>
+                            <dd><a href="tel:+37322000140">+373 22 000 140</a></dd>
+                        </div>
+                    </div>
+
+                </dl>
+            </div>
+        </section>
+            </div>
+        </div>
+
+        <div class="cv-variant">
+            <div class="cv-variant__head"><span class="cv-num">2</span><div><h2 class="cv-title">Компактный с действиями</h2><p>Оранжевые иконки, время заезда, кнопка «Позвонить» и ссылка «Проложить маршрут» прямо в блоке.</p></div></div>
+            <div class="cv-frame">
+        <section class="cv2">
+            <div class="cv-head"><div><span class="event-contacts__label">Контакты</span><h2>Hotel Central</h2></div></div>
+            <dl class="cv2__grid">
+                <div><dt><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10.5c0 4.2-3.3 7.6-6 10a2.2 2.2 0 0 1-3 0c-2.7-2.4-6-5.8-6-10a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.6" r="2.1" fill="currentColor" stroke="none"/></svg>Адрес</dt><dd>ул. Пушкина, 14, Кишинёв<br><span class="cv-muted">1,4 км от вас</span></dd></div>
+                <div><dt><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.9.7 2.8a1.5 1.5 0 0 1-.4 1.6L8 10a14 14 0 0 0 6 6l1.3-1.3a1.5 1.5 0 0 1 1.6-.4c.9.3 1.8.6 2.8.7a1.5 1.5 0 0 1 1.3 1.5z"/></svg>Телефон</dt><dd><a href="tel:+37322000140">+373 22 000 140</a></dd></div>
+                <div><dt><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Заезд и выезд</dt><dd>Заезд с 14:00<br>Выезд до 12:00</dd></div>
+            </dl>
+            <div class="cv2__actions">
+                <a class="cv-pill" href="tel:+37322000140">Позвонить <span aria-hidden="true">→</span></a>
+                <a class="cv-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chisinau%2C%20Pushkin%2014" target="_blank" rel="noopener noreferrer"><svg class="cv-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h4"/><path d="M19 11s-3-2.8-3-5.2a3 3 0 0 1 6 0C22 8.2 19 11 19 11z"/></svg>Проложить маршрут</a>
+            </div>
+        </section>
+            </div>
+        </div>
+
+        <div class="cv-variant">
+            <div class="cv-variant__head"><span class="cv-num">3</span><div><h2 class="cv-title">С картой</h2><p>Слева контакты и кнопки, справа карта Google. Добавлены время заезда и почта.</p></div></div>
+            <div class="cv-frame">
+        <section class="cv3">
+            <div class="cv3__info">
+                <span class="event-contacts__label">Контакты</span>
+                <h2>Hotel Central</h2>
+                <ul class="cv3__list">
+                    <li><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10.5c0 4.2-3.3 7.6-6 10a2.2 2.2 0 0 1-3 0c-2.7-2.4-6-5.8-6-10a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.6" r="2.1" fill="currentColor" stroke="none"/></svg><div><b>ул. Пушкина, 14, Кишинёв</b><span>1,4 км от вас</span></div></li>
+                    <li><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.9.7 2.8a1.5 1.5 0 0 1-.4 1.6L8 10a14 14 0 0 0 6 6l1.3-1.3a1.5 1.5 0 0 1 1.6-.4c.9.3 1.8.6 2.8.7a1.5 1.5 0 0 1 1.3 1.5z"/></svg><div><b><a href="tel:+37322000140">+373 22 000 140</a></b><span>Ресепшен, круглосуточно</span></div></li>
+                    <li><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Заезд с 14:00, выезд до 12:00</b><span>Ранний заезд по запросу</span></div></li>
+                    <li><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><b>info@hotel-central.md</b><span>Ответ в течение дня</span></div></li>
+                </ul>
+                <div class="cv3__actions">
+                    <a class="cv-pill" href="tel:+37322000140">Позвонить <span aria-hidden="true">→</span></a>
+                    <a class="cv-pill cv-pill--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chisinau%2C%20Pushkin%2014" target="_blank" rel="noopener noreferrer">Маршрут</a>
+                </div>
+            </div>
+            <iframe class="cv3__map" src="https://www.google.com/maps?q=Chisinau%2C%20Pushkin%2014&amp;output=embed" title="Hotel Central на карте" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+            </div>
+        </div>
+
+        <div class="cv-variant">
+            <div class="cv-variant__head"><span class="cv-num">4</span><div><h2 class="cv-title">Плитки-действия</h2><p>Три большие кнопки: позвонить, маршрут, написать. Адрес строкой под названием.</p></div></div>
+            <div class="cv-frame">
+        <section class="cv4">
+            <div class="cv-head"><div><span class="event-contacts__label">Контакты</span><h2>Hotel Central</h2></div><p class="cv-muted">ул. Пушкина, 14, Кишинёв · 1,4 км от вас</p></div>
+            <div class="cv4__tiles">
+                <a class="cv4__tile" href="tel:+37322000140"><span class="cv4__icon"><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.9.7 2.8a1.5 1.5 0 0 1-.4 1.6L8 10a14 14 0 0 0 6 6l1.3-1.3a1.5 1.5 0 0 1 1.6-.4c.9.3 1.8.6 2.8.7a1.5 1.5 0 0 1 1.3 1.5z"/></svg></span><b>Позвонить</b><span>+373 22 000 140</span></a>
+                <a class="cv4__tile" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chisinau%2C%20Pushkin%2014" target="_blank" rel="noopener noreferrer"><span class="cv4__icon"><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h4"/><path d="M19 11s-3-2.8-3-5.2a3 3 0 0 1 6 0C22 8.2 19 11 19 11z"/></svg></span><b>Проложить маршрут</b><span>Google Maps</span></a>
+                <a class="cv4__tile" href="mailto:info@hotel-central.md"><span class="cv4__icon"><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b>Написать</b><span>info@hotel-central.md</span></a>
+            </div>
+        </section>
+            </div>
+        </div>
+
+        <div class="cv-variant">
+            <div class="cv-variant__head"><span class="cv-num">5</span><div><h2 class="cv-title">Тёмная полоса</h2><p>Тёмный блок в цвет шапки: крупный телефон и две кнопки.</p></div></div>
+            <div class="cv-frame">
+        <section class="cv5">
+            <div class="cv5__main">
+                <span class="cv5__label">Контакты</span>
+                <h2>Hotel Central</h2>
+                <p>ул. Пушкина, 14, Кишинёв</p>
+            </div>
+            <div class="cv5__side">
+                <a class="cv5__phone" href="tel:+37322000140"><svg class="cv-ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.9.7 2.8a1.5 1.5 0 0 1-.4 1.6L8 10a14 14 0 0 0 6 6l1.3-1.3a1.5 1.5 0 0 1 1.6-.4c.9.3 1.8.6 2.8.7a1.5 1.5 0 0 1 1.3 1.5z"/></svg>+373 22 000 140</a>
+                <div class="cv5__actions">
+                    <a class="cv-pill" href="tel:+37322000140">Позвонить <span aria-hidden="true">→</span></a>
+                    <a class="cv-pill cv-pill--light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chisinau%2C%20Pushkin%2014" target="_blank" rel="noopener noreferrer">Маршрут</a>
+                </div>
+            </div>
+        </section>
+            </div>
+        </div>
+
+        <div class="cv-variant">
+            <div class="cv-variant__head"><span class="cv-num">6</span><div><h2 class="cv-title">Список строк</h2><p>Таблица: что, значение, действие справа. Ничего лишнего.</p></div></div>
+            <div class="cv-frame">
+        <section class="cv6">
+            <h2>Контакты</h2>
+            <div class="cv6__rows">
+                <div class="cv6__row"><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 10.5c0 4.2-3.3 7.6-6 10a2.2 2.2 0 0 1-3 0c-2.7-2.4-6-5.8-6-10a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.6" r="2.1" fill="currentColor" stroke="none"/></svg><span class="cv6__k">Адрес</span><span class="cv6__v">ул. Пушкина, 14, Кишинёв</span><a class="cv6__a" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chisinau%2C%20Pushkin%2014" target="_blank" rel="noopener noreferrer">Маршрут →</a></div>
+                <div class="cv6__row"><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.9.7 2.8a1.5 1.5 0 0 1-.4 1.6L8 10a14 14 0 0 0 6 6l1.3-1.3a1.5 1.5 0 0 1 1.6-.4c.9.3 1.8.6 2.8.7a1.5 1.5 0 0 1 1.3 1.5z"/></svg><span class="cv6__k">Телефон</span><span class="cv6__v">+373 22 000 140</span><a class="cv6__a" href="tel:+37322000140">Позвонить →</a></div>
+                <div class="cv6__row"><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cv6__k">Заезд и выезд</span><span class="cv6__v">с 14:00 · до 12:00</span><span class="cv6__a"></span></div>
+                <div class="cv6__row"><svg class="cv-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg><span class="cv6__k">От вас</span><span class="cv6__v">1,4 км</span><span class="cv6__a"></span></div>
+            </div>
+        </section>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=23"></script>
+
+</body>
+
+</html>

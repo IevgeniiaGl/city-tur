@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Варианты кнопки на карточке мероприятия — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=186">
+    <style>
+    .ecb-page{padding-block:24px 80px}
+    .ecb-page .breadcrumbs{margin-bottom:14px}
+    .ecb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px;margin-top:48px}
+    .ecb-item{display:flex;flex-direction:column}
+    .ecb-item h2{display:flex;align-items:center;gap:10px;font-size:24px;margin-bottom:6px}
+    .ecb-item > p{min-height:3em;margin-bottom:16px;color:var(--gray-600);font-size:14px;line-height:1.5}
+    .ecb-item .card{flex:1}
+    .ecb-num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;height:30px;border-radius:50%;background:var(--header-bg);color:var(--white);font-size:15px}
+
+    /* reset of the site-wide button style, then each variant */
+    .site .ecb-item .event-card__button{width:70px;gap:0;padding:0;border-radius:var(--radius-xs);border:0;background:none;color:inherit;font-weight:700;letter-spacing:0;text-transform:none;transition:background-color var(--transition),color var(--transition),border-color var(--transition)}
+
+    .site .v-now .event-card__button{border:3px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .site .v-now .event-card__button:hover{background:var(--accent);color:var(--white)}
+
+    .site .v-solid .event-card__button{background:var(--accent);color:var(--white);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .site .v-solid .event-card__button:hover{background:var(--accent-hover)}
+
+    .site .v-outline .event-card__button{border:2px solid var(--accent);color:var(--accent);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .site .v-outline .event-card__button:hover{background:var(--accent);color:var(--white)}
+
+    .site .v-soft .event-card__button{background:var(--accent-soft);color:var(--accent-ink);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .site .v-soft .event-card__button:hover{background:#F9D3BB}
+
+    .site .v-terra .event-card__button{background:var(--accent-ink);color:var(--white);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .site .v-terra .event-card__button:hover{background:#7A3511}
+
+    .site .v-dark .event-card__button{background:var(--header-bg);color:var(--white);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .site .v-dark .event-card__button:hover{background:var(--green-dark)}
+
+    .site .v-pill .event-card__button{width:auto;gap:6px;padding:0 16px;border-radius:var(--radius-pill);background:var(--accent);color:var(--white);font-weight:700}
+    .site .v-pill .event-card__button span{transition:transform var(--transition)}
+    .site .v-pill .event-card__button:hover span{transform:translateX(3px)}
+
+    .site .v-link .event-card__button{width:auto;gap:6px;height:auto;padding:0;color:var(--accent);font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .site .v-link .event-card__button span{transition:transform var(--transition)}
+    .site .v-link .event-card__button:hover{color:var(--accent-ink)}
+    .site .v-link .event-card__button:hover span{transform:translateX(3px)}
+
+    .site .v-round .event-card__button{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--white);font-size:20px}
+    .site .v-round .event-card__button:hover{background:var(--accent-hover)}
+
+    .site .v-wide .event-card__bottom{flex-direction:column;align-items:stretch;gap:16px}
+    .site .v-wide .event-card__button{width:100%;height:46px;border-radius:var(--radius-sm);background:var(--accent);color:var(--white);font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    .site .v-wide .event-card__button:hover{background:var(--accent-hover)}
+
+    @media (max-width:1024px){.ecb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:767px){.ecb-grid{grid-template-columns:minmax(0,1fr);gap:44px}}
+    </style>
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container ecb-page">
+
+        <div class="breadcrumbs"><a href="home.html">Главная</a> / <a href="events.html">Мероприятия</a> / Варианты кнопки</div>
+
+        <h1>Карточка мероприятия: варианты кнопки</h1>
+        <p class="page-lead">Одна и та же карточка с разными кнопками «Иду». Наведите курсор на кнопку, чтобы увидеть, как она меняется.</p>
+
+        <div class="ecb-grid">
+                <div class="ecb-item v-now">
+                    <h2><span class="ecb-num">1</span>Было на сайте</h2>
+                    <p>Персиковая заливка, оранжевая обводка 3px, оранжевый текст заглавными.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="ecb-item v-solid">
+                    <h2><span class="ecb-num">2</span>Оранжевая заливка</h2>
+                    <p>Сплошная оранжевая кнопка, белый текст.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="ecb-item v-outline">
+                    <h2><span class="ecb-num">3</span>Только обводка</h2>
+                    <p>Обводка 2px без заливки, оранжевый текст.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="ecb-item v-soft">
+                    <h2><span class="ecb-num">4</span>Мягкая без обводки</h2>
+                    <p>Только персиковая заливка, терракотовый текст.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="ecb-item v-terra">
+                    <h2><span class="ecb-num">5</span>Терракотовая</h2>
+                    <p>Сплошная терракотовая кнопка, белый текст.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="ecb-item v-dark">
+                    <h2><span class="ecb-num">6</span>Тёмная</h2>
+                    <p>Цвет шапки сайта, белый текст.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="ecb-item v-pill">
+                    <h2><span class="ecb-num">7</span>Таблетка со стрелкой (сейчас на сайте)</h2>
+                    <p>Скруглённая кнопка, текст «Иду» и стрелка.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="ecb-item v-link">
+                    <h2><span class="ecb-num">8</span>Ссылка со стрелкой</h2>
+                    <p>Без кнопки: оранжевый текст и стрелка.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="ecb-item v-round">
+                    <h2><span class="ecb-num">9</span>Круглая со стрелкой</h2>
+                    <p>Только круг со стрелкой, без текста.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button" aria-label="Иду"><span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="ecb-item v-wide">
+                    <h2><span class="ecb-num">10</span>Кнопка во всю ширину</h2>
+                    <p>Цена сверху, широкая кнопка снизу.</p>
+                    <article class="card event-card">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Бар</span>
+                            <h3>Вечер авторских коктейлей</h3>
+                            <div class="event-card__company">Sky Bar 360</div>
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=23"></script>
+
+</body>
+
+</html>

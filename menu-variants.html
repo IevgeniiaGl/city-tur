@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Варианты меню ресторана — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=186">
+    <style>
+    .mv-page{padding-block:24px 80px}
+    .mv-page .breadcrumbs{margin-bottom:14px}
+    .mv-variant{margin-top:72px;max-width:860px}
+    .mv-variant__head{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+    .mv-page .mv-title{font-size:28px;margin:0 0 4px}
+    .mv-variant__head p{color:var(--gray-600);line-height:1.5}
+    .mv-num{flex:0 0 36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--header-bg);color:var(--white);font-weight:700}
+    .mv-frame{padding:32px;border:1px dashed var(--line-input);border-radius:var(--radius-xl)}
+    .mv-page .mv-section{margin:0 0 20px}
+    .mv-pill{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 20px;border-radius:var(--radius-pill);background:var(--accent);color:var(--white);font-size:14px;font-weight:700;text-decoration:none;transition:background-color var(--transition)}
+    .mv-pill:hover{background:var(--accent-hover)}
+    .mv-pill span{transition:transform var(--transition)}.mv-pill:hover span{transform:translateX(3px)}
+    .mv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
+    .mv-foot{margin-top:20px;color:var(--gray-550);font-size:14px}
+    .mv-foot a{color:var(--accent-deep);font-weight:600}
+
+    /* dish list with dotted leaders */
+    .mv-list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+    .mv-list li{display:flex;align-items:baseline;gap:10px}
+    .mv-name{font-weight:600;font-size:15px;color:var(--text)}
+    .mv-name small{display:block;margin-top:2px;color:var(--gray-550);font-size:13px;font-weight:500}
+    .mv-dots{flex:1;min-width:20px;border-bottom:1.5px dotted var(--line-input);transform:translateY(-4px)}
+    .mv-price{font-size:15px;white-space:nowrap}
+
+    /* 2 tabs */
+    .mv-tabs{display:flex;gap:8px;margin-bottom:24px;overflow-x:auto;scrollbar-width:none}
+    .mv-tab{flex:none;height:36px;padding:0 16px;border:0;border-radius:var(--radius-pill);background:var(--surface-soft);color:var(--gray-650);font:600 13px var(--font-body);cursor:pointer;transition:background-color var(--transition),color var(--transition)}
+    .mv-tab:hover{color:var(--text)}
+    .mv-tab.is-active{background:var(--header-bg);color:var(--white)}
+
+    /* 3 two columns */
+    .mv-full{position:relative;max-height:520px;overflow:hidden;transition:max-height .4s ease}
+    .mv-full.is-open{max-height:4000px}
+    .mv-full__cols{columns:2;column-gap:48px}
+    .mv-cat{break-inside:avoid;margin-bottom:28px}
+    .mv-cat h4{margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--accent);font-family:var(--font-heading);font-size:22px;text-transform:uppercase}
+    .mv-full__fade{position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+    .mv-full.is-open .mv-full__fade{display:none}
+    .mv-full__more{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+    .mv-more{padding:0;border:0;background:none;color:var(--accent-deep);font:600 14px var(--font-body);cursor:pointer}
+
+    /* 4 accordion */
+    .mv-accs{border-top:1px solid var(--line-soft)}
+    .mv-acc{border-bottom:1px solid var(--line-soft)}
+    .mv-acc summary{display:flex;align-items:center;gap:12px;padding:18px 0;cursor:pointer;list-style:none}
+    .mv-acc summary::-webkit-details-marker{display:none}
+    .mv-acc summary span{font-family:var(--font-heading);font-size:24px;font-weight:700;text-transform:uppercase}
+    .mv-acc summary em{margin-left:auto;color:var(--gray-550);font-size:13px;font-style:normal;font-weight:600}
+    .mv-acc summary::after{content:"+";flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:var(--radius-input);background:var(--surface-soft);color:var(--accent-deep);font-size:20px;font-weight:600}
+    .mv-acc[open] summary::after{content:"−"}
+    .mv-acc .mv-list{padding:0 0 22px}
+
+    /* 5 hits */
+    .mv-sub{margin:-8px 0 18px;color:var(--gray-600)}
+    .mv-hits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .mv-hit{display:flex;flex-direction:column;gap:4px;padding:20px;border:1px solid var(--line-soft);border-radius:var(--radius-lg)}
+    .mv-hit__cat{color:var(--accent-deep);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    .mv-hit b{font-size:17px}
+    .mv-hit__desc{color:var(--gray-550);font-size:14px}
+    .mv-hit__price{margin-top:10px;font-size:20px;font-weight:700}
+    .mv-hit__price small{font-size:13px}
+
+    /* 6 compact */
+    .mv-compact{display:flex;gap:24px;align-items:center}
+    .mv-compact__thumb{flex:0 0 96px;border:1px solid var(--line-soft);border-radius:var(--radius-xs);overflow:hidden}
+    .mv-compact__thumb img{display:block;width:100%}
+    .mv-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .mv-chips em{margin-left:4px;color:var(--gray-500);font-style:normal}
+    .mv-compact .mv-actions{margin-top:18px}
+    .mv-meta{color:var(--gray-550);font-size:13px}
+
+    @media (max-width:767px){.mv-frame{padding:20px 16px}.mv-full__cols{columns:1}.mv-hits{grid-template-columns:minmax(0,1fr)}.mv-compact{flex-direction:column;align-items:flex-start}}
+    </style>
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mv-page">
+
+        <div class="breadcrumbs"><a href="home.html">Главная</a> / <a href="restaurant.html">Casa Mare</a> / Варианты меню</div>
+
+        <h1>Меню ресторана: варианты</h1>
+        <p class="page-lead">Шесть вариантов блока «Меню» на странице ресторана. Блюда и цены взяты из PDF-меню Casa Mare. Ширина блоков как у колонки с описанием на странице ресторана.</p>
+
+        <div class="mv-variant">
+            <div class="mv-variant__head"><span class="mv-num">1</span><div><h2 class="mv-title">Сейчас на сайте</h2><p>Карточка с превью PDF и кнопками «Открыть меню» и «Скачать PDF».</p></div></div>
+            <div class="mv-frame"><h2 class="mv-section">Меню</h2>
+<div class="pdf-menu__card">
+    <a class="pdf-menu__preview" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener" aria-label="Открыть меню в PDF"><img src="img/citytur/menu-preview.jpg" alt="Первая страница меню Casa Mare" loading="lazy"></a>
+    <div class="pdf-menu__body">
+        <h3>Меню ресторана Casa Mare</h3>
+        <p>Закуски, салаты, супы, горячее, паста, десерты, напитки и вино.</p>
+        <p class="pdf-menu__meta">PDF, 122 КБ</p>
+        <div class="pdf-menu__actions"><a class="btn btn--primary btn--lg" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Открыть меню</a><a class="pdf-menu__download" href="files/menu-casa-mare.pdf" download>Скачать PDF</a></div>
+    </div>
+</div>
+            </div>
+        </div>
+
+        <div class="mv-variant">
+            <div class="mv-variant__head"><span class="mv-num">2</span><div><h2 class="mv-title">Вкладки по разделам</h2><p>Меню прямо на странице: переключатель разделов и список блюд с ценами.</p></div></div>
+            <div class="mv-frame"><h2 class="mv-section">Меню</h2>
+<div class="mv-tabs-wrap" data-tabs>
+    <div class="mv-tabs" role="tablist"><button type="button" class="mv-tab is-active" data-tab="0">Закуски</button><button type="button" class="mv-tab" data-tab="1">Салаты</button><button type="button" class="mv-tab" data-tab="2">Супы</button><button type="button" class="mv-tab" data-tab="3">Горячее</button><button type="button" class="mv-tab" data-tab="4">Паста</button><button type="button" class="mv-tab" data-tab="5">Десерты</button><button type="button" class="mv-tab" data-tab="6">Напитки</button><button type="button" class="mv-tab" data-tab="7">Вино</button></div>
+    <div class="mv-pane" data-pane="0"><ul class="mv-list"><li><span class="mv-name">Плацинда с брынзой<small>тонкое тесто, овечья брынза, укроп</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">75</b></li><li><span class="mv-name">Плацинда с картофелем<small>картофель, жареный лук</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">70</b></li><li><span class="mv-name">Ассорти молдавских сыров<small>брынза, козий сыр, орехи, мёд</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">190</b></li><li><span class="mv-name">Икра из баклажанов<small>на углях, с гренками</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li></ul></div><div class="mv-pane" data-pane="1" hidden><ul class="mv-list"><li><span class="mv-name">Салат с печёным перцем<small>перец, брынза, зелень</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">95</b></li><li><span class="mv-name">Деревенский салат<small>томаты, огурцы, красный лук</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li><li><span class="mv-name">Салат с уткой и сливой<small>утка, слива, руккола</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">165</b></li></ul></div><div class="mv-pane" data-pane="2" hidden><ul class="mv-list"><li><span class="mv-name">Зама<small>куриный суп с домашней лапшой</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">80</b></li><li><span class="mv-name">Чорба из фасоли<small>фасоль, копчёная грудинка</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li></ul></div><div class="mv-pane" data-pane="3" hidden><ul class="mv-list"><li><span class="mv-name">Мамалыга с брынзой и сметаной<small>шкварки по желанию</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">120</b></li><li><span class="mv-name">Сармале<small>голубцы в виноградных листьях</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">140</b></li><li><span class="mv-name">Токана из свинины<small>с мамалыгой</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">175</b></li><li><span class="mv-name">Форель на гриле<small>с лимоном и травами</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">220</b></li><li><span class="mv-name">Стейк из говядины<small>овощи гриль</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">340</b></li></ul></div><div class="mv-pane" data-pane="4" hidden><ul class="mv-list"><li><span class="mv-name">Тальятелле с белыми грибами<small>сливки, пармезан</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">165</b></li><li><span class="mv-name">Паста с морепродуктами<small>креветки, мидии, томаты</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">230</b></li></ul></div><div class="mv-pane" data-pane="5" hidden><ul class="mv-list"><li><span class="mv-name">Плацинда с вишней<small>с ванильным мороженым</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li><li><span class="mv-name">Кушма лу Гугуцэ<small>вишня, сметанный крем</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">95</b></li><li><span class="mv-name">Сырники<small>сметана, варенье</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">90</b></li></ul></div><div class="mv-pane" data-pane="6" hidden><ul class="mv-list"><li><span class="mv-name">Домашний лимонад<small>0,5 л</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">60</b></li><li><span class="mv-name">Компот<small>0,5 л</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">40</b></li><li><span class="mv-name">Эспрессо<small>30 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">30</b></li><li><span class="mv-name">Капучино<small>200 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">45</b></li></ul></div><div class="mv-pane" data-pane="7" hidden><ul class="mv-list"><li><span class="mv-name">Белое, бокал<small>150 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">70</b></li><li><span class="mv-name">Розовое, бокал<small>150 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">70</b></li><li><span class="mv-name">Красное, бокал<small>150 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">80</b></li></ul></div>
+    <p class="mv-foot">Цены в MDL · <a href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Полное меню в PDF</a></p>
+</div>
+            </div>
+        </div>
+
+        <div class="mv-variant">
+            <div class="mv-variant__head"><span class="mv-num">3</span><div><h2 class="mv-title">Всё меню в две колонки</h2><p>Как в PDF, но на странице. Свёрнуто, по кнопке раскрывается полностью.</p></div></div>
+            <div class="mv-frame"><h2 class="mv-section">Меню</h2>
+<div class="mv-full" data-collapse>
+    <div class="mv-full__cols"><div class="mv-cat"><h4>Закуски</h4><ul class="mv-list"><li><span class="mv-name">Плацинда с брынзой<small>тонкое тесто, овечья брынза, укроп</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">75</b></li><li><span class="mv-name">Плацинда с картофелем<small>картофель, жареный лук</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">70</b></li><li><span class="mv-name">Ассорти молдавских сыров<small>брынза, козий сыр, орехи, мёд</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">190</b></li><li><span class="mv-name">Икра из баклажанов<small>на углях, с гренками</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li></ul></div><div class="mv-cat"><h4>Салаты</h4><ul class="mv-list"><li><span class="mv-name">Салат с печёным перцем<small>перец, брынза, зелень</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">95</b></li><li><span class="mv-name">Деревенский салат<small>томаты, огурцы, красный лук</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li><li><span class="mv-name">Салат с уткой и сливой<small>утка, слива, руккола</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">165</b></li></ul></div><div class="mv-cat"><h4>Супы</h4><ul class="mv-list"><li><span class="mv-name">Зама<small>куриный суп с домашней лапшой</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">80</b></li><li><span class="mv-name">Чорба из фасоли<small>фасоль, копчёная грудинка</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li></ul></div><div class="mv-cat"><h4>Горячее</h4><ul class="mv-list"><li><span class="mv-name">Мамалыга с брынзой и сметаной<small>шкварки по желанию</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">120</b></li><li><span class="mv-name">Сармале<small>голубцы в виноградных листьях</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">140</b></li><li><span class="mv-name">Токана из свинины<small>с мамалыгой</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">175</b></li><li><span class="mv-name">Форель на гриле<small>с лимоном и травами</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">220</b></li><li><span class="mv-name">Стейк из говядины<small>овощи гриль</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">340</b></li></ul></div><div class="mv-cat"><h4>Паста</h4><ul class="mv-list"><li><span class="mv-name">Тальятелле с белыми грибами<small>сливки, пармезан</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">165</b></li><li><span class="mv-name">Паста с морепродуктами<small>креветки, мидии, томаты</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">230</b></li></ul></div><div class="mv-cat"><h4>Десерты</h4><ul class="mv-list"><li><span class="mv-name">Плацинда с вишней<small>с ванильным мороженым</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li><li><span class="mv-name">Кушма лу Гугуцэ<small>вишня, сметанный крем</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">95</b></li><li><span class="mv-name">Сырники<small>сметана, варенье</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">90</b></li></ul></div><div class="mv-cat"><h4>Напитки</h4><ul class="mv-list"><li><span class="mv-name">Домашний лимонад<small>0,5 л</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">60</b></li><li><span class="mv-name">Компот<small>0,5 л</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">40</b></li><li><span class="mv-name">Эспрессо<small>30 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">30</b></li><li><span class="mv-name">Капучино<small>200 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">45</b></li></ul></div><div class="mv-cat"><h4>Вино</h4><ul class="mv-list"><li><span class="mv-name">Белое, бокал<small>150 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">70</b></li><li><span class="mv-name">Розовое, бокал<small>150 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">70</b></li><li><span class="mv-name">Красное, бокал<small>150 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">80</b></li></ul></div></div>
+    <div class="mv-full__fade"></div>
+</div>
+<div class="mv-full__more"><button type="button" class="mv-more" data-collapse-btn>Показать всё меню ↓</button><a class="pdf-menu__download" href="files/menu-casa-mare.pdf" download>Скачать PDF</a></div>
+            </div>
+        </div>
+
+        <div class="mv-variant">
+            <div class="mv-variant__head"><span class="mv-num">4</span><div><h2 class="mv-title">Разделы-аккордеон</h2><p>Каждый раздел раскрывается отдельно, видно сколько в нём позиций.</p></div></div>
+            <div class="mv-frame"><h2 class="mv-section">Меню</h2>
+<div class="mv-accs"><details class="mv-acc" open><summary><span>Закуски</span><em>4 позиций</em></summary><ul class="mv-list"><li><span class="mv-name">Плацинда с брынзой<small>тонкое тесто, овечья брынза, укроп</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">75</b></li><li><span class="mv-name">Плацинда с картофелем<small>картофель, жареный лук</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">70</b></li><li><span class="mv-name">Ассорти молдавских сыров<small>брынза, козий сыр, орехи, мёд</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">190</b></li><li><span class="mv-name">Икра из баклажанов<small>на углях, с гренками</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li></ul></details><details class="mv-acc"><summary><span>Салаты</span><em>3 позиций</em></summary><ul class="mv-list"><li><span class="mv-name">Салат с печёным перцем<small>перец, брынза, зелень</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">95</b></li><li><span class="mv-name">Деревенский салат<small>томаты, огурцы, красный лук</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li><li><span class="mv-name">Салат с уткой и сливой<small>утка, слива, руккола</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">165</b></li></ul></details><details class="mv-acc"><summary><span>Супы</span><em>2 позиций</em></summary><ul class="mv-list"><li><span class="mv-name">Зама<small>куриный суп с домашней лапшой</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">80</b></li><li><span class="mv-name">Чорба из фасоли<small>фасоль, копчёная грудинка</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li></ul></details><details class="mv-acc"><summary><span>Горячее</span><em>5 позиций</em></summary><ul class="mv-list"><li><span class="mv-name">Мамалыга с брынзой и сметаной<small>шкварки по желанию</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">120</b></li><li><span class="mv-name">Сармале<small>голубцы в виноградных листьях</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">140</b></li><li><span class="mv-name">Токана из свинины<small>с мамалыгой</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">175</b></li><li><span class="mv-name">Форель на гриле<small>с лимоном и травами</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">220</b></li><li><span class="mv-name">Стейк из говядины<small>овощи гриль</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">340</b></li></ul></details><details class="mv-acc"><summary><span>Паста</span><em>2 позиций</em></summary><ul class="mv-list"><li><span class="mv-name">Тальятелле с белыми грибами<small>сливки, пармезан</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">165</b></li><li><span class="mv-name">Паста с морепродуктами<small>креветки, мидии, томаты</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">230</b></li></ul></details><details class="mv-acc"><summary><span>Десерты</span><em>3 позиций</em></summary><ul class="mv-list"><li><span class="mv-name">Плацинда с вишней<small>с ванильным мороженым</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">85</b></li><li><span class="mv-name">Кушма лу Гугуцэ<small>вишня, сметанный крем</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">95</b></li><li><span class="mv-name">Сырники<small>сметана, варенье</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">90</b></li></ul></details><details class="mv-acc"><summary><span>Напитки</span><em>4 позиций</em></summary><ul class="mv-list"><li><span class="mv-name">Домашний лимонад<small>0,5 л</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">60</b></li><li><span class="mv-name">Компот<small>0,5 л</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">40</b></li><li><span class="mv-name">Эспрессо<small>30 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">30</b></li><li><span class="mv-name">Капучино<small>200 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">45</b></li></ul></details><details class="mv-acc"><summary><span>Вино</span><em>3 позиций</em></summary><ul class="mv-list"><li><span class="mv-name">Белое, бокал<small>150 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">70</b></li><li><span class="mv-name">Розовое, бокал<small>150 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">70</b></li><li><span class="mv-name">Красное, бокал<small>150 мл</small></span><span class="mv-dots" aria-hidden="true"></span><b class="mv-price">80</b></li></ul></details></div>
+<p class="mv-foot">Цены в MDL · <a href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Полное меню в PDF</a></p>
+            </div>
+        </div>
+
+        <div class="mv-variant">
+            <div class="mv-variant__head"><span class="mv-num">5</span><div><h2 class="mv-title">Хиты + PDF</h2><p>Четыре фирменных блюда карточками, полное меню — в PDF.</p></div></div>
+            <div class="mv-frame"><h2 class="mv-section">Меню</h2>
+<p class="mv-sub">Что заказать в первый раз</p>
+<div class="mv-hits"><div class="mv-hit"><span class="mv-hit__cat">Закуски</span><b>Плацинда с брынзой</b><span class="mv-hit__desc">тонкое тесто, овечья брынза, укроп</span><span class="mv-hit__price">75 <small>MDL</small></span></div><div class="mv-hit"><span class="mv-hit__cat">Супы</span><b>Зама</b><span class="mv-hit__desc">куриный суп с домашней лапшой</span><span class="mv-hit__price">80 <small>MDL</small></span></div><div class="mv-hit"><span class="mv-hit__cat">Горячее</span><b>Мамалыга с брынзой и сметаной</b><span class="mv-hit__desc">шкварки по желанию</span><span class="mv-hit__price">120 <small>MDL</small></span></div><div class="mv-hit"><span class="mv-hit__cat">Десерты</span><b>Кушма лу Гугуцэ</b><span class="mv-hit__desc">вишня, сметанный крем</span><span class="mv-hit__price">95 <small>MDL</small></span></div></div>
+<div class="mv-actions"><a class="mv-pill" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Открыть меню <span aria-hidden="true">→</span></a><a class="pdf-menu__download" href="files/menu-casa-mare.pdf" download>Скачать PDF</a></div>
+            </div>
+        </div>
+
+        <div class="mv-variant">
+            <div class="mv-variant__head"><span class="mv-num">6</span><div><h2 class="mv-title">Компактная строка</h2><p>Маленькое превью, разделы меню тегами и кнопки. Занимает мало места.</p></div></div>
+            <div class="mv-frame"><h2 class="mv-section">Меню</h2>
+<div class="mv-compact">
+    <a class="mv-compact__thumb" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener" aria-label="Открыть меню в PDF"><img src="img/citytur/menu-preview.jpg" alt="" loading="lazy"></a>
+    <div class="mv-compact__body">
+        <div class="mv-chips"><span class="page-tag">Закуски <em>4</em></span><span class="page-tag">Салаты <em>3</em></span><span class="page-tag">Супы <em>2</em></span><span class="page-tag">Горячее <em>5</em></span><span class="page-tag">Паста <em>2</em></span><span class="page-tag">Десерты <em>3</em></span><span class="page-tag">Напитки <em>4</em></span><span class="page-tag">Вино <em>3</em></span></div>
+        <div class="mv-actions"><a class="mv-pill" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Открыть меню <span aria-hidden="true">→</span></a><a class="pdf-menu__download" href="files/menu-casa-mare.pdf" download>Скачать PDF</a><span class="mv-meta">PDF, 122 КБ · цены в MDL</span></div>
+    </div>
+</div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=23"></script>
+
+
+    <script>
+    document.querySelectorAll('[data-tabs]').forEach(box => {
+        const tabs = box.querySelectorAll('.mv-tab'), panes = box.querySelectorAll('.mv-pane');
+        tabs.forEach(tab => tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.toggle('is-active', t === tab));
+            panes.forEach(p => p.hidden = p.dataset.pane !== tab.dataset.tab);
+        }));
+    });
+    document.querySelectorAll('[data-collapse-btn]').forEach(btn => btn.addEventListener('click', () => {
+        const box = btn.closest('.mv-frame').querySelector('[data-collapse]');
+        const open = box.classList.toggle('is-open');
+        btn.textContent = open ? 'Свернуть ↑' : 'Показать всё меню ↓';
+    }));
+    </script>
+</body>
+
+</html>

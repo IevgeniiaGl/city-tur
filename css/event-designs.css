@@ -1,0 +1,178 @@
+/* EVENT PAGE DESIGN VARIANTS (event-design-1…5.html)
+   Same markup and layout as event.html; only the look changes.
+   Every rule starts with "html body.ed-N" so it wins over the base styles. */
+
+/* ============ 1. ТЁМНЫЙ ВЕЧЕР ============ */
+html body.ed-1{ background: #14161A; color: #E9E9E9; }
+html body.ed-1 .breadcrumbs,
+html body.ed-1 .breadcrumbs a{ color: rgba(255,255,255,.5); }
+html body.ed-1 h1,
+html body.ed-1 h2,
+html body.ed-1 h3{ color: var(--white); }
+html body.ed-1 .location-page--panoramic > .location-nav .container{ border-bottom-color: rgba(255,255,255,.12); }
+html body.ed-1 .location-page--panoramic > .location-nav a{ color: rgba(255,255,255,.75); }
+html body.ed-1 .location-page--panoramic > .location-nav a.active{ color: var(--accent); }
+html body.ed-1 .location-about__category{ background: rgba(248,139,66,.16); color: var(--accent); }
+html body.ed-1 .location-page .location-about .section-description{ color: rgba(255,255,255,.78); font-weight: 400; }
+html body.ed-1 .location-inline-contacts .location-sidebar__value{ color: var(--white); }
+html body.ed-1 .location-inline-contacts .location-sidebar__icon{ background: rgba(255,255,255,.08); }
+html body.ed-1 .location-inline-contacts .location-sidebar__item + .location-sidebar__item{ border-color: rgba(255,255,255,.12); }
+html body.ed-1 .location-inline-contacts .location-sidebar__value .location-sidebar__map-link{ color: var(--accent); }
+html body.ed-1 .read-more{ color: var(--accent); }
+html body.ed-1 .event-facts > div{ border: 0; background: #1E2127; }
+html body.ed-1.site .event-facts dd{ color: var(--white); }
+html body.ed-1 .location-gallery__controls button{ border-color: rgba(255,255,255,.18); background: #1E2127; color: var(--white); }
+html body.ed-1 .location-details__contacts .location-sidebar--contact{ border-color: rgba(255,255,255,.08); background: #1E2127; box-shadow: none; }
+html body.ed-1.event-page .location-details__contacts .location-sidebar--contact,
+html body.ed-1 .event-page .location-details__contacts .location-sidebar--contact{ border-color: rgba(248,139,66,.35); }
+html body.ed-1 .location-sidebar--contact .location-sidebar__title{ color: var(--white); }
+html body.ed-1 .event-sidebar-price{ border-color: rgba(255,255,255,.1); color: var(--white); }
+html body.ed-1 .location-sidebar__form .input{ background: #262A31; color: var(--white); }
+html body.ed-1 .location-sidebar__form .input:focus{ background: #262A31; }
+html body.ed-1 .location-sidebar__field-label{ color: rgba(255,255,255,.55); }
+html body.ed-1 .qty__btn{ border-color: rgba(255,255,255,.15); background: #262A31; color: var(--white); }
+html body.ed-1 .qty__input{ color: var(--white); }
+html body.ed-1 .event-included{ border-color: rgba(255,255,255,.1); background: #1E2127; }
+html body.ed-1 .location-details__content .service-item,
+html body.ed-1 .event-page .location-services .service-item{ background: transparent; }
+html body.ed-1 .service-item span,
+html body.ed-1 .event-page .location-services .service-item span,
+html body.ed-1 .location-details__content .service-item span{ color: var(--white); }
+html body.ed-1 .contact-band{ border: 1px solid rgba(255,255,255,.1); background: #1E2127; }
+
+/* ============ 2. ТЁПЛЫЙ РЕСТОРАННЫЙ (serif) ============ */
+html body.ed-2{ background: #FBF6EF; }
+html body.ed-2 h1,
+html body.ed-2 h2,
+html body.ed-2 .location-sidebar--contact .location-sidebar__title,
+html body.ed-2 .contact-band h2{ font-family: "Playfair Display", Georgia, serif; font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+html body.ed-2 h1.location-about__title{ font-size: 52px; line-height: 1.1; }
+html body.ed-2 h2{ color: #3A2A20; font-size: 34px; }
+html body.ed-2 .location-page--panoramic > .location-nav .container{ border-bottom-color: #E8DCCD; }
+html body.ed-2 .location-page--panoramic > .location-nav a{ color: #5A4A3E; text-transform: none; letter-spacing: 0; font-weight: 600; }
+html body.ed-2 .location-page--panoramic > .location-nav a.active{ border-bottom-color: var(--accent-ink); color: var(--accent-ink); }
+html body.ed-2 .location-page--panoramic > .location-nav a:hover{ color: var(--accent-ink); }
+html body.ed-2 .location-about__category{ border: 1px solid var(--accent-ink); background: transparent; color: var(--accent-ink); border-radius: var(--radius-pill); }
+html body.ed-2 .location-page .location-about .section-description{ color: #4A3B30; font-weight: 400; font-size: 17px; line-height: 1.8; }
+html body.ed-2 .location-inline-contacts .location-sidebar__icon{ background: #F1E6D8; }
+html body.ed-2 .location-inline-contacts .location-sidebar__item + .location-sidebar__item{ border-color: #E8DCCD; }
+html body.ed-2 .event-facts > div{ border: 1px solid #EADFD2; background: var(--white); }
+html body.ed-2.site .event-facts dt{ color: var(--accent-ink); }
+html body.ed-2 .location-details__contacts .location-sidebar--contact,
+html body.ed-2 .event-page .location-details__contacts .location-sidebar--contact{ border-color: #EADFD2; border-radius: var(--radius); background: var(--white); }
+html body.ed-2 .event-sidebar-price{ font-family: "Playfair Display", Georgia, serif; border-color: #F1E6D8; }
+html body.ed-2 .location-sidebar__form .input{ background: #F7F0E6; }
+html body.ed-2 .location-details .location-sidebar--contact .location-sidebar__form .location-sidebar__button{ border-radius: var(--radius-pill); background: var(--accent-ink); }
+html body.ed-2 .event-included{ border-color: #EADFD2; background: var(--white); }
+html body.ed-2 .location-gallery__controls button{ border-color: #E3D5C4; background: var(--white); }
+html body.ed-2 .location-gallery--carousel .gallery-grid img{ border-radius: 4px; }
+html body.ed-2 .location-hero__gallery,
+html body.ed-2 .location-hero__gallery img{ border-radius: 4px; }
+html body.ed-2 .contact-band{ background: var(--accent-ink); }
+html body.ed-2 .contact-band__main a{ color: #FFD9BF; }
+html body.ed-2 .contact-band__phone svg{ color: #FFD9BF; }
+html body.ed-2 .contact-band__btn{ background: var(--white); color: var(--accent-ink); }
+html body.ed-2 .contact-band__btn:hover{ background: #FBF6EF; }
+html body.ed-2 .contact-band__btn--light{ background: rgba(255,255,255,.16); color: var(--white); }
+
+/* ============ 3. МИНИМАЛИЗМ ============ */
+html body.ed-3 h1,
+html body.ed-3 h2,
+html body.ed-3 .location-sidebar--contact .location-sidebar__title,
+html body.ed-3 .contact-band h2{ font-family: var(--font-body); font-weight: 700; letter-spacing: -.03em; text-transform: none; color: var(--black); }
+html body.ed-3 h1.location-about__title{ font-size: 44px; line-height: 1.1; }
+html body.ed-3 h2{ font-size: 26px; }
+html body.ed-3 .location-hero__gallery,
+html body.ed-3 .location-hero__gallery img,
+html body.ed-3 .location-gallery--carousel .gallery-grid img{ border-radius: 0; }
+html body.ed-3 .location-page--panoramic > .location-nav .container{ border-bottom-color: #E5E5E5; }
+html body.ed-3 .location-page--panoramic > .location-nav a{ text-transform: none; letter-spacing: 0; font-weight: 600; color: #777; }
+html body.ed-3 .location-page--panoramic > .location-nav a.active,
+html body.ed-3 .location-page--panoramic > .location-nav a:hover{ border-bottom-color: var(--black); color: var(--black); }
+html body.ed-3 .location-about__category{ padding: 0; background: none; color: #777; letter-spacing: .1em; text-transform: uppercase; }
+html body.ed-3 .location-page .location-about .section-description{ color: #333; font-weight: 400; }
+html body.ed-3 .location-inline-contacts .location-sidebar__icon{ width: auto; flex-basis: auto; background: none; }
+html body.ed-3 .location-inline-contacts .location-sidebar__icon img{ filter: grayscale(1) brightness(0); }
+html body.ed-3 .location-inline-contacts .location-sidebar__value .location-sidebar__map-link,
+html body.ed-3 .read-more{ color: var(--black); text-decoration: underline; }
+html body.ed-3 .event-facts > div{ border: 0; border-top: 1px solid #E5E5E5; border-radius: 0; background: none; padding-inline: 0; }
+html body.ed-3.site .event-facts dt{ color: #777; letter-spacing: .1em; }
+html body.ed-3.site .event-facts dd a::after{ background: var(--black); }
+html body.ed-3 .location-details__contacts .location-sidebar--contact,
+html body.ed-3 .event-page .location-details__contacts .location-sidebar--contact{ border-color: #E5E5E5; border-radius: 0; box-shadow: none; }
+html body.ed-3 .location-sidebar__form .input{ border-color: #E5E5E5; border-radius: 0; background: var(--white); }
+html body.ed-3 .location-sidebar__form .input:focus{ border-color: var(--black); }
+html body.ed-3 .qty,
+html body.ed-3 .qty__btn{ border-radius: 0; }
+html body.ed-3 .location-details .location-sidebar--contact .location-sidebar__form .location-sidebar__button{ border-radius: 0; background: var(--black); }
+html body.ed-3 .event-included{ border: 0; border-top: 1px solid #E5E5E5; border-radius: 0; padding-inline: 0; }
+html body.ed-3 .service-item img{ filter: grayscale(1) brightness(.2); }
+html body.ed-3 .location-gallery__controls button{ border-color: #E5E5E5; border-radius: 0; }
+html body.ed-3 .location-gallery__controls button:hover:not(:disabled){ border-color: var(--black); background: var(--black); color: var(--white); }
+html body.ed-3 .contact-band{ padding-inline: 0; border-top: 1px solid var(--black); border-bottom: 1px solid #E5E5E5; border-radius: 0; background: none; color: var(--black); }
+html body.ed-3 .contact-band__main p,
+html body.ed-3 .contact-band__main .contact-band__extra a{ color: #555; }
+html body.ed-3 .contact-band__main a{ color: var(--black); }
+html body.ed-3 .contact-band__phone{ color: var(--black); }
+html body.ed-3 .contact-band__phone svg{ color: var(--black); }
+html body.ed-3 .contact-band__btn{ border-radius: 0; background: var(--black); }
+html body.ed-3 .contact-band__btn--light{ background: #F2F2F2; color: var(--black); }
+
+/* ============ 4. ЯРКИЙ АКЦЕНТ ============ */
+html body.ed-4 .location-about__category{ background: var(--accent); color: var(--white); border-radius: var(--radius-pill); padding-inline: 14px; }
+html body.ed-4 h1.location-about__title{ font-size: 60px; }
+html body.ed-4 h2{ color: var(--black); }
+html body.ed-4 .location-page--panoramic > .location-nav .container{ gap: 8px; padding-block: 10px; border-bottom: 0; }
+html body.ed-4 .location-page--panoramic > .location-nav a{ padding: 10px 18px; border: 0; border-radius: var(--radius-pill); background: var(--surface-soft); font-size: 13px; }
+html body.ed-4 .location-page--panoramic > .location-nav a.active{ background: var(--accent); color: var(--white); }
+html body.ed-4 .location-page--panoramic > .location-nav a:hover{ background: var(--accent-soft); color: var(--accent-ink); }
+html body.ed-4 .location-inline-contacts .location-sidebar__icon{ background: var(--accent-soft); }
+html body.ed-4 .event-facts > div{ border: 0; background: var(--accent-soft); }
+html body.ed-4.site .event-facts dt{ color: var(--accent-ink); }
+html body.ed-4 .location-details__contacts .location-sidebar--contact,
+html body.ed-4 .event-page .location-details__contacts .location-sidebar--contact{ border: 0; border-top: 6px solid var(--accent); border-radius: var(--radius); box-shadow: 0 18px 40px rgba(248,139,66,.18); }
+html body.ed-4 .event-sidebar-price{ color: var(--accent); }
+html body.ed-4 .location-details .location-sidebar--contact .location-sidebar__form .location-sidebar__button{ border-radius: var(--radius-pill); }
+html body.ed-4 .event-included{ border: 0; padding: 0; }
+html body.ed-4 .location-gallery__controls button{ border-color: var(--accent); color: var(--accent); }
+html body.ed-4 .contact-band{ background: var(--accent); }
+html body.ed-4 .contact-band__main p,
+html body.ed-4 .contact-band__main .contact-band__extra a{ color: rgba(255,255,255,.9); }
+html body.ed-4 .contact-band__main a{ color: var(--white); text-decoration: underline; }
+html body.ed-4 .contact-band__phone svg{ color: var(--white); }
+html body.ed-4 .contact-band__btn{ background: var(--white); color: var(--accent-ink); }
+html body.ed-4 .contact-band__btn:hover{ background: var(--accent-soft); }
+html body.ed-4 .contact-band__btn--light{ background: rgba(255,255,255,.2); color: var(--white); }
+
+/* ============ 5. ЖУРНАЛЬНЫЙ ============ */
+html body.ed-5 main{ counter-reset: ed5; }
+html body.ed-5 h1.location-about__title{ font-size: 76px; line-height: .95; text-transform: uppercase; }
+html body.ed-5 .location-about__category{ padding: 0 0 0 40px; border-radius: 0; background: linear-gradient(var(--accent-deep), var(--accent-deep)) left center / 28px 2px no-repeat; color: var(--accent-deep); letter-spacing: .14em; text-transform: uppercase; }
+html body.ed-5 .location-hero__gallery,
+html body.ed-5 .location-hero__gallery img{ border-radius: 0; }
+html body.ed-5 .location-page--panoramic > .location-nav .container{ border-bottom: 2px solid var(--black); }
+html body.ed-5 .location-page--panoramic > .location-nav a{ font-size: 12px; letter-spacing: .16em; }
+html body.ed-5 .location-page--panoramic > .location-nav a.active{ border-bottom-color: var(--black); color: var(--black); }
+html body.ed-5 #details > h2,
+html body.ed-5 .location-gallery__heading h2,
+html body.ed-5 .location-services h2{ padding-top: 20px; border-top: 1px solid var(--black); }
+html body.ed-5 #details > h2::before,
+html body.ed-5 .location-gallery__heading h2::before,
+html body.ed-5 .location-services h2::before{ counter-increment: ed5; content: "0" counter(ed5) " — "; color: var(--accent-deep); }
+html body.ed-5 .location-gallery__heading{ align-items: flex-end; }
+html body.ed-5 .location-gallery__heading h2{ flex: 1; }
+html body.ed-5 .event-facts{ gap: 0; }
+html body.ed-5 .event-facts > div{ border: 0; border-left: 1px solid #DDD; border-radius: 0; background: none; }
+html body.ed-5 .event-facts > div:nth-child(odd){ border-left: 0; padding-left: 0; }
+html body.ed-5.site .event-facts dt{ color: var(--accent-deep); letter-spacing: .14em; }
+html body.ed-5.site .event-facts dd{ font-family: var(--font-heading); font-size: 26px; }
+html body.ed-5 .location-gallery--carousel .gallery-grid img{ border-radius: 0; filter: saturate(.85); }
+html body.ed-5 .location-details__contacts .location-sidebar--contact,
+html body.ed-5 .event-page .location-details__contacts .location-sidebar--contact{ border: 2px solid var(--black); border-radius: 0; box-shadow: 8px 8px 0 var(--accent-soft); }
+html body.ed-5 .location-sidebar__form .input,
+html body.ed-5 .qty,
+html body.ed-5 .qty__btn{ border-radius: 0; }
+html body.ed-5 .location-details .location-sidebar--contact .location-sidebar__form .location-sidebar__button{ border-radius: 0; background: var(--black); letter-spacing: .08em; text-transform: uppercase; }
+html body.ed-5 .event-included{ border: 0; border-radius: 0; padding: 0; }
+html body.ed-5 .contact-band{ border-radius: 0; border-top: 6px solid var(--accent-deep); }
+html body.ed-5 .contact-band__btn{ border-radius: 0; }

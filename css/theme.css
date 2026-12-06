@@ -4,17 +4,33 @@
     text-align: left;
 }
 
-.site .swiper-pagination-bullet-active{
-    background: var(--accent);
+/* Key words of the headline in the accent colour */
+.site .hero-content h1 .hero-accent{
+    color: var(--accent);
 }
 
-/* «Хочу» buttons on offer cards use the accent colour */
+/* «Иду» buttons on offer cards: filled orange, like "Забронировать" */
 .site .event-card__button{
+    width: auto;
+    gap: 6px;
+    padding: 0 16px;
+    border-radius: var(--radius-xs); /* 8px, same as "Забронировать" */
     background: var(--accent);
+    color: var(--white);
+    font-weight: 700;
+    transition: background-color var(--transition);
+}
+
+.site .event-card__button span{
+    transition: transform var(--transition);
 }
 
 .site .event-card__button:hover{
     background: var(--accent-hover);
+}
+
+.site .event-card__button:hover span{
+    transform: translateX(3px);
 }
 
 /* Event details (event.html): accent label and a strong value */
@@ -41,7 +57,7 @@
     text-decoration: none;
 }
 
-/* Accent "go to page" arrow after the organiser name (SVG mask, coloured by --accent) */
+/* Orange "go to page" arrow after the organiser name (SVG mask) */
 .site .event-facts dd a::after{
     content: "";
     flex: 0 0 14px;
@@ -73,30 +89,44 @@
     color: var(--text);
 }
 
-/* Home: semi-transparent header over the slider photo */
-.site--home .header{
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    background: rgba(38,42,49,.6);
+/* Home: the video banner starts below the solid header */
+.site--home .hero-video{
+    height: 650px;
 }
 
-.site--home .header--menu-open{
-    background: var(--header-bg);
-}
-
-/* The photo extends under the header; the text keeps its position on the page */
-.site--home .heroSwiper{
-    height: 722px;
-}
-
-.site--home .hero-content{
-    top: calc(50% + 36px);
-}
-
-/* Event page: light orange outline around the "Принять участие" card */
-.event-page .location-details__contacts .location-sidebar--contact{
+/* Location and event pages: light orange outline around the booking / request card */
+.location-page .location-details__contacts .location-sidebar--contact{
     border-color: rgba(248,139,66,.5);
 }
+
+/* Two oranges (both themes): buttons and icons use the darker --accent,
+   text accents (hero words, logo, header icons, links on hover) use the brighter --accent-bright */
+.site .hero-content h1 .hero-accent,
+.nav a:hover,
+.nav a[aria-current],
+.nav__toggle:hover,
+.nav__toggle[aria-current],
+.nav__toggle[aria-expanded="true"],
+.header__lang:hover span:not(.header__icon),
+.link:hover,
+.footer a:hover,
+.show-more a:hover,
+.about__list a:hover,
+.partners__steps a:hover,
+.start__list a:hover,
+.pdf-menu__download:hover,
+.contact-item dd .contact-item__map,
+.contact-band__main a,
+.contact-band h2 a:hover,
+.location-page--panoramic > .location-nav a.active,
+.location-page--panoramic > .location-nav a:hover,
+.breadcrumbs a:hover,
+.card h3 a:hover{ color: var(--accent-bright); }
+.site .event-facts dd a:hover{ color: var(--accent-bright); }
+.location-page--panoramic > .location-nav a.active{ border-bottom-color: var(--accent-bright); }
+.logo__mark path{ fill: var(--accent-bright); }
+.header__icon{ background: var(--accent-bright); }
+.contact-band__main .contact-band__extra a{ color: inherit; }
+.contact-band__main .contact-band__extra a:hover{ color: var(--accent-bright); }
+.contact-band h2 a{ color: var(--white); }
+.contact-band h2 a:hover{ color: var(--accent-bright); }

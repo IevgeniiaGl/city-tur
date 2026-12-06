@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casa Mare — CityTur</title>
 
-    <link rel="stylesheet" href="css/style.css?v=24">
+    <link rel="stylesheet" href="css/style.css?v=186">
+    <script>document.documentElement.dataset.theme = localStorage.getItem("citytur-theme") || "light";</script>
 </head>
 
 <body class="site">
@@ -31,6 +32,7 @@
                         <a href="#">Бары</a>
                         <a href="hotel.html">Отели</a>
                         <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
                     </div></div>
                 </div>
                 <div class="nav__item">
@@ -62,7 +64,7 @@
         </div>
     </header>
 
-    <main class="location-page location-page--panoramic">
+    <main class="location-page location-page--panoramic location-page--restaurant">
 
         <div class="location-crumbs container"><div class="breadcrumbs"><a href="home.html">Главная</a> / <a href="restaurants.html">Рестораны</a> / Casa Mare</div></div>
         <section class="location-hero location-hero--contained">
@@ -73,9 +75,10 @@
             <div class="container">
                 <a href="#about" class="active">Описание</a>
                 <a href="#gallery">Галерея</a>
-                <a href="#menu">Меню</a>
                 <a href="#services">Услуги</a>
-                <a href="#booking">Бронирование</a>
+                <a href="#menu">Меню</a>
+                <a href="#events">Мероприятия</a>
+                <a href="#contacts">Контакты</a>
                 <a href="#nearby">Рядом</a>
             </div>
         </nav>
@@ -91,16 +94,16 @@
 
                 <div class="location-inline-contacts" aria-label="Контакты">
                     <div class="location-sidebar__item location-sidebar__item--compact location-sidebar__item--distance">
-                        <span class="location-sidebar__icon"><img src="img/icons/distance-pin.svg?v=12" alt=""></span>
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-distance.svg?v=o2" alt=""></span>
                         <div class="location-sidebar__value">350 м от вас</div>
                     </div>
                     <div class="location-sidebar__item location-sidebar__item--compact">
-                        <span class="location-sidebar__icon"><img src="img/icons/phone-contact-orange.svg" alt="Телефон"></span>
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-phone.svg?v=o2" alt="Телефон"></span>
                         <div class="location-sidebar__value"><a href="tel:+37322000120">+373 22 000 120</a></div>
                     </div>
                     <div class="location-sidebar__item location-sidebar__item--compact">
-                        <span class="location-sidebar__icon"><img src="img/icons/pin-contact-orange.svg" alt="Адрес"></span>
-                        <div class="location-sidebar__value">бул. Штефан чел Маре, 120, Кишинёв<a class="location-sidebar__map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Chisinau%2C%20Stefan%20cel%20Mare%20120" target="_blank" rel="noopener noreferrer">(на карте)</a></div>
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-address.svg?v=o2" alt="Адрес"></span>
+                        <div class="location-sidebar__value">бул. Штефан чел Маре, 120, Кишинёв</div>
                     </div>
                 </div>
 
@@ -145,24 +148,6 @@
             </div>
         </section>
 
-        <section class="pdf-menu" id="menu">
-            <div class="container">
-                <h2 class="section-title">Меню</h2>
-                <div class="pdf-menu__card">
-                    <a class="pdf-menu__preview" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener" aria-label="Открыть меню в PDF"><img src="img/citytur/menu-preview.jpg" alt="Первая страница меню Casa Mare" loading="lazy"></a>
-                    <div class="pdf-menu__body">
-                        <h3>Меню ресторана Casa Mare</h3>
-                        <p>Закуски, салаты, супы, горячее, паста, десерты, напитки и вино.</p>
-                        <p class="pdf-menu__meta">PDF, 122 КБ</p>
-                        <div class="pdf-menu__actions">
-                            <a class="btn btn--primary btn--lg" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">Открыть меню</a>
-                            <a class="pdf-menu__download" href="files/menu-casa-mare.pdf" download>Скачать PDF</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <section class="location-services" id="services">
             <div class="container">
 
@@ -171,73 +156,178 @@
                 <div class="services-grid">
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Молдавская и европейская кухня</span>
                     </div>
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Летняя терраса</span>
                     </div>
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
-                        <span>Винная карта молдавских вин</span>
-                    </div>
-
-                    <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Детское меню</span>
                     </div>
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
+                        <span>Винная карта молдавских вин</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Живая музыка по пятницам</span>
                     </div>
 
                     <div class="service-item">
-                        <img src="img/icons/service-check.svg" alt="" width="36" height="36">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
                         <span>Банкеты до 60 гостей</span>
+                    </div>
+
+                    <div class="service-item">
+                        <img src="img/icons/contact-bold-check.svg?v=o2" alt="" width="36" height="36">
+                        <span>Бесплатная парковка</span>
                     </div>
 
                 </div>
 
+            </div>
+        </section>
+
+        <section class="pdf-menu" id="menu">
+            <div class="container">
+                <h2 class="section-title">Меню</h2>
+                <a class="pdf-menu__bar" href="files/menu-casa-mare.pdf" target="_blank" rel="noopener">
+                    <span class="pdf-menu__bar-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+                    <span class="pdf-menu__bar-text"><b>Меню ресторана Casa Mare</b><small>PDF, 122 КБ</small></span>
+                    <span class="pdf-menu__bar-arrow" aria-hidden="true">→</span>
+                </a>
             </div>
         </section>
 
             </div>
             <div class="location-details__contacts">
-                <aside class="location-sidebar location-sidebar--contact" aria-label="Бронирование столика">
-                    <h3 class="location-sidebar__title">Забронировать столик</h3>
+                <aside class="location-sidebar location-sidebar--contact" id="booking" aria-label="Бронирование столика">
+                    <h3 class="location-sidebar__title">Отправить заявку</h3>
                     <form class="location-sidebar__form">
-                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
-                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
-                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">Отправить заявку</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">Отправить заявку</span></button>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Имя <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Телефон <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">E-mail <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="email" name="email" placeholder="Для подтверждения заявки" autocomplete="email" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Дата брони <span class="location-sidebar__req" aria-hidden="true">*</span></span><input class="input" type="date" name="date" required></label>
+                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество гостей</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше гостей">−</button><input class="qty__input" type="number" name="guests" value="2" min="1" max="60" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше гостей">+</button></div></div>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Пожелания</span><textarea class="input" name="message" rows="3" placeholder="Особый повод или пожелания"></textarea></label>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">Забронировать столик</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">Забронировать столик</span></button>
                     </form>
                 </aside>
             </div>
         </div>
 
-        <section class="booking-band" id="booking" aria-labelledby="booking-title"><div class="container booking-layout"><div class="booking-intro"><h2 id="booking-title">Забронировать столик</h2><p>Выберите дату, время и количество гостей. Ресторан подтвердит бронь по телефону.</p><p class="booking-availability">Тестовая страница: заявка никуда не отправляется.</p></div>
-            <form class="booking-form" aria-label="Форма бронирования столика">
-                <label>Ваше имя<input class="input" name="name" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться"></label>
-                <label>Телефон<input class="input" name="phone" type="tel" autocomplete="tel" required minlength="6" maxlength="30" placeholder="+373"></label>
-                <label>Дата<input class="input" name="date" type="date" required></label>
-                <label>Время<input class="input" name="time" type="time" required></label>
-                <label>Количество гостей<input class="input" name="guests" type="number" min="1" step="1" value="2" required></label>
-                <label class="booking-wide">Пожелания <span class="booking-optional">необязательно</span><textarea class="input" name="comment" rows="3" maxlength="1500" placeholder="Особый повод, столик на террасе, детский стул"></textarea></label>
-                <div class="booking-wide booking-submit"><button type="submit" class="btn btn--primary btn--lg">Проверить заявку <span aria-hidden="true">→</span></button><p class="booking-status" role="status" aria-live="polite"></p></div>
-            </form></div>
+
+        <section class="shared-events" id="events">
+            <div class="container">
+                <h2 class="section-title">Мероприятия</h2>
+
+                <div class="events__grid">
+
+                    <article class="card event-card" data-date="2026-10-24">
+                        <div class="event-card__image">
+                            <img src="img/citytur/event-flambe.jpg" alt="Иммерсивный ужин «Пять чувств»" loading="lazy">
+                            <span class="event-card__date">24 октября 2026</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="event-card__body">
+                            <span class="tag tag-orange">Ужин</span>
+
+                            <h3><a href="event.html">Иммерсивный ужин «Пять чувств»</a></h3>
+
+                            <div class="event-card__company">Casa Mare</div>
+
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">1450 <small>MDL</small></div>
+                                <a href="event.html" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card event-card" data-repeat="0,6">
+                        <div class="event-card__image">
+                            <img src="img/citytur/cat-brunch.jpg" alt="Бранч выходного дня" loading="lazy">
+                            <span class="event-card__date">По выходным</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="event-card__body">
+                            <span class="tag tag-brown">Бранч</span>
+
+                            <h3><a href="event.html">Бранч выходного дня</a></h3>
+
+                            <div class="event-card__company">Casa Mare</div>
+
+                            <div class="event-card__bottom">
+                                <div class="event-card__price">350 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card event-card" data-repeat="5">
+                        <div class="event-card__image">
+                            <img src="img/citytur/restaurant-08.jpg" alt="Вечер живой музыки" loading="lazy">
+                            <span class="event-card__date">Каждую пятницу</span>
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="event-card__body">
+                            <span class="tag tag-purple">Живая музыка</span>
+
+                            <h3><a href="event.html">Вечер живой музыки</a></h3>
+
+                            <div class="event-card__company">Casa Mare</div>
+
+                            <div class="event-card__bottom">
+                                <div class="event-card__price"><small>Вход свободный</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-band-section" id="contacts" aria-label="Контакты">
+            <div class="container">
+                <div class="contact-band">
+                    <div class="contact-band__main">
+                        <h2>Casa Mare</h2>
+                        <p class="contact-band__address"><svg class="contact-band__pin" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>бул. Штефан чел Маре, 120, Кишинёв</p>
+                        <p class="contact-band__address contact-band__site"><svg class="contact-band__pin" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg><a href="https://casamare.md" target="_blank" rel="noopener noreferrer">casamare.md</a></p>
+                    </div>
+                    <div class="contact-band__side">
+                        <a class="contact-band__phone" href="tel:+37322000120"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 1.9.7 2.8a1.5 1.5 0 0 1-.4 1.6L8 10a14 14 0 0 0 6 6l1.3-1.3a1.5 1.5 0 0 1 1.6-.4c.9.3 1.8.6 2.8.7a1.5 1.5 0 0 1 1.3 1.5z"/></svg>+373 22 000 120</a>
+                        <div class="contact-band__actions">
+                            <a class="contact-band__btn" href="tel:+37322000120">Позвонить <span aria-hidden="true">→</span></a>
+                            <a class="contact-band__btn contact-band__btn--light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chisinau%2C%20Stefan%20cel%20Mare%20120" target="_blank" rel="noopener noreferrer">Маршрут</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section class="locations" id="nearby">
             <div class="container">
 
-                <div class="section-head">
+                <div class="location-gallery__heading nearby__heading">
                     <h2>Рядом с рестораном</h2>
+                    <div class="location-gallery__controls" aria-label="Листать места рядом">
+                        <button type="button" class="nearby__prev" aria-label="Предыдущие места" aria-controls="nearby-strip" disabled>←</button>
+                        <button type="button" class="nearby__next" aria-label="Следующие места" aria-controls="nearby-strip">→</button>
+                    </div>
                 </div>
 
-                <div class="locations__grid">
+                <div class="locations__grid locations__grid--carousel" id="nearby-strip" tabindex="0" role="group" aria-label="Места рядом, прокручиваемый список">
 
                     <article class="card location-card">
                         <a href="#" class="location-card__link">
@@ -274,8 +364,8 @@
 
                             <h3>Sky Bar 360</h3>
 
-                            <div class="location-card__meta">
-                                <span>800 м от вас</span>
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>800 м до центра</span>
                             </div>
                         </div>
                         </a>
@@ -302,6 +392,51 @@
                         </a>
                     </article>
 
+                    <article class="card location-card">
+                        <a href="hotel.html" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-hotel.jpg" alt="Hotel Central">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-blue">Отель</span>
+                            </div>
+
+                            <h3>Hotel Central</h3>
+
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>1,4 км до центра</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+
+                    <article class="card location-card">
+                        <a href="#" class="location-card__link">
+                        <div class="location-card__image">
+                            <img src="img/citytur/cat-spa.jpg" alt="Aqua SPA">
+                            <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
+                        </div>
+
+                        <div class="location-card__body">
+                            <div class="location-card__tags">
+                                <span class="tag tag-green">СПА</span>
+                            </div>
+
+                            <h3>Aqua SPA</h3>
+
+                            <div class="location-card__meta">
+                                <span>2,2 км от вас</span>
+                            </div>
+                        </div>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="back-link">
+                    <a href="restaurants.html" data-back><span class="back-link__arrow" aria-hidden="true">←</span>Назад</a>
                 </div>
 
             </div>
@@ -320,7 +455,10 @@
                         <span class="logo__text">CityTur</span>
                 </a>
                     <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
-                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                    <div class="theme-switch" role="group" aria-label="Тема сайта">
+                        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Тёмная</button>
+                        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Светлая</button>
+                    </div>
                 </div>
 
                 <nav class="footer__col" aria-label="Город">
@@ -331,6 +469,7 @@
                     <a href="#">Бары</a>
                     <a href="hotel.html">Отели</a>
                     <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
                 </nav>
 
                 <nav class="footer__col" aria-label="Проект">
@@ -355,7 +494,7 @@
         </div>
     </footer>
 
-    <script src="js/include.js?v=7"></script>
+    <script src="js/include.js?v=23"></script>
 
 </body>
 

@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Рестораны Кишинёва — CityTur</title>
 
-    <link rel="stylesheet" href="css/style.css?v=24">
+    <link rel="stylesheet" href="css/style.css?v=186">
+    <script>document.documentElement.dataset.theme = localStorage.getItem("citytur-theme") || "light";</script>
 </head>
 
 <body class="site">
@@ -31,6 +32,7 @@
                         <a href="#">Бары</a>
                         <a href="hotel.html">Отели</a>
                         <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
                     </div></div>
                 </div>
                 <div class="nav__item">
@@ -73,7 +75,7 @@
 
                 <h1>Рестораны Кишинёва</h1>
 
-                <div class="page-tags page-tags--districts" role="group" aria-label="Районы">
+                <div class="page-tags">
                     <a href="#" class="page-tag">Центр</a>
                     <a href="#" class="page-tag">Ботаника</a>
                     <a href="#" class="page-tag">Буюканы</a>
@@ -83,9 +85,6 @@
                     <a href="#" class="page-tag">Старая Почта</a>
                     <a href="#" class="page-tag">Скулянка</a>
                     <a href="#" class="page-tag">Аэропорт</a>
-                </div>
-
-                <div class="page-tags">
                     <a href="#" class="page-tag">Молдавская кухня</a>
                     <a href="#" class="page-tag">Итальянская</a>
                     <a href="#" class="page-tag">Грузинская</a>
@@ -160,8 +159,8 @@
 
                             <h3>Pasta & Vino</h3>
 
-                            <div class="location-card__meta">
-                                <span>600 м от вас</span>
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>600 м до центра</span>
                             </div>
                         </div>
                         </a>
@@ -202,8 +201,8 @@
 
                             <h3>Tbilisi Lounge</h3>
 
-                            <div class="location-card__meta">
-                                <span>1,2 км от вас</span>
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>1,2 км до центра</span>
                             </div>
                         </div>
                         </a>
@@ -244,8 +243,8 @@
 
                             <h3>Green Bowl</h3>
 
-                            <div class="location-card__meta">
-                                <span>1,9 км от вас</span>
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>1,9 км до центра</span>
                             </div>
                         </div>
                         </a>
@@ -286,8 +285,8 @@
 
                             <h3>Bistro Parcul</h3>
 
-                            <div class="location-card__meta">
-                                <span>3,1 км от вас</span>
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>3,1 км до центра</span>
                             </div>
                         </div>
                         </a>
@@ -332,7 +331,10 @@
                         <span class="logo__text">CityTur</span>
                 </a>
                     <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
-                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                    <div class="theme-switch" role="group" aria-label="Тема сайта">
+                        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Тёмная</button>
+                        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Светлая</button>
+                    </div>
                 </div>
 
                 <nav class="footer__col" aria-label="Город">
@@ -343,6 +345,7 @@
                     <a href="#">Бары</a>
                     <a href="hotel.html">Отели</a>
                     <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
                 </nav>
 
                 <nav class="footer__col" aria-label="Проект">
@@ -367,7 +370,7 @@
         </div>
     </footer>
 
-    <script src="js/include.js?v=7"></script>
+    <script src="js/include.js?v=23"></script>
 
 </body>
 

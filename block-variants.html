@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Первый блок места: варианты — CityTur</title>
+
+    <link rel="stylesheet" href="css/style.css?v=186">
+    <script>document.documentElement.dataset.theme = localStorage.getItem("citytur-theme") || "light";</script>
+    <style>
+    .bv-intro{padding-block:24px 8px}
+    .bv-label{display:flex;align-items:baseline;gap:14px;margin-top:72px;padding-top:24px;border-top:2px solid var(--line)}
+    .bv-label__num{flex:0 0 34px;height:34px;display:inline-grid;place-items:center;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;transform:translateY(6px)}
+    .bv-label h2{margin:0;font-size:28px}
+    .bv-label p{margin:6px 0 0;color:var(--gray-600);font-size:14px}
+    .bv .location-page--panoramic .location-details{padding-top:28px}
+    .bv .location-details__contacts .location-sidebar--contact{position:static;max-height:none}
+    .bv .location-about .section-description.is-collapsed{display:none}
+
+    /* 2. Список и акцентная форма */
+    .bv.bv-2 .location-inline-contacts{flex-direction:column;align-items:flex-start;gap:12px}
+    .bv.bv-2 .location-inline-contacts .location-sidebar__item{padding-left:0}
+    .bv.bv-2 .location-inline-contacts .location-sidebar__item + .location-sidebar__item{border-left:0}
+    .bv.bv-2 .location-details__contacts .location-sidebar--contact{border-top:4px solid var(--accent);border-radius:var(--radius)}
+    .bv.bv-2 .location-sidebar--contact .location-sidebar__title{text-align:left}
+    .bv.bv-2 .location-details .location-sidebar--contact .location-sidebar__form .location-sidebar__button{border-radius:var(--radius-sm)}
+
+    /* 3. Контакты-таблетки */
+    .bv.bv-3 .location-inline-contacts{gap:10px}
+    .bv.bv-3 .location-inline-contacts .location-sidebar__item,
+    .bv.bv-3 .location-inline-contacts .location-sidebar__item:first-child{padding:5px 16px 5px 5px;border:1px solid var(--line-input);border-radius:var(--radius-pill)}
+    .bv.bv-3 .location-inline-contacts .location-sidebar__item + .location-sidebar__item{border-left:1px solid var(--line-input)}
+    .bv.bv-3 .location-inline-contacts .location-sidebar__icon{flex-basis:30px;width:30px;height:30px;border-radius:50%}
+    .bv.bv-3 .location-inline-contacts .location-sidebar__icon img{width:18px;height:18px}
+    .bv.bv-3 .location-details__contacts .location-sidebar--contact{border:0;border-radius:var(--radius);background:var(--surface-soft);box-shadow:none}
+    .bv.bv-3 .location-sidebar__form .input{background:var(--white)}
+    :root[data-theme="dark"] .bv.bv-3 .location-sidebar__form .input{background:var(--dark-card)}
+    .bv.bv-3 .qty__btn{background:var(--white)}
+    :root[data-theme="dark"] .bv.bv-3 .qty__btn{background:var(--dark-card)}
+    .bv.bv-3 .location-sidebar__title + .location-sidebar__form::before{background:var(--line-input)}
+
+    /* 4. Полоса контактов */
+    .bv.bv-4 .location-about__category{padding:0;background:none;color:var(--accent-deep);letter-spacing:.12em;text-transform:uppercase}
+    .bv.bv-4 .location-about__title{font-size:64px}
+    .bv.bv-4 .location-inline-contacts{justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .bv.bv-4 .location-details__contacts .location-sidebar--contact{border-radius:var(--radius);overflow:hidden}
+    .bv.bv-4 .location-sidebar--contact .location-sidebar__title{margin:0 0 16px;padding:20px;background:var(--accent-soft);color:var(--accent-ink)}
+    .bv.bv-4 .location-sidebar__title + .location-sidebar__form::before{display:none}
+    .bv.bv-4 .location-details .location-sidebar--contact .location-sidebar__form .location-sidebar__button{border-radius:var(--radius-sm)}
+
+    /* 5. Минимализм */
+    .bv.bv-5 .location-inline-contacts .location-sidebar__icon{flex-basis:auto;width:auto;height:auto;background:none}
+    .bv.bv-5 .location-inline-contacts .location-sidebar__icon img{width:20px;height:20px}
+    .bv.bv-5 .location-details__contacts .location-sidebar--contact{border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+    .bv.bv-5 .location-sidebar--contact .location-sidebar__title{text-align:left}
+    .bv.bv-5 .location-sidebar__title + .location-sidebar__form::before{display:none}
+    .bv.bv-5 .location-sidebar__form .input,
+    .bv.bv-5 .location-sidebar__form .input:focus{padding-inline:0;border:0;border-bottom:1px solid var(--line-input);border-radius:0;background:transparent}
+    .bv.bv-5 .location-sidebar__form .input:focus{border-bottom-color:var(--accent)}
+    .bv.bv-5 .qty{padding-inline:0}
+    .bv.bv-5 .qty__btn{border-radius:50%;background:transparent}
+    .bv.bv-5 .location-details .location-sidebar--contact .location-sidebar__form .location-sidebar__button{border-radius:var(--radius-pill)}
+
+    /* 6. Тёплая форма */
+    .bv.bv-6 .location-inline-contacts .location-sidebar__icon{border-radius:50%;background:var(--accent-soft)}
+    .bv.bv-6 .location-details__contacts .location-sidebar--contact{border:0;border-radius:var(--radius);background:var(--accent-soft);box-shadow:none}
+    .bv.bv-6 .location-sidebar--contact .location-sidebar__title{color:var(--accent-ink)}
+    .bv.bv-6 .location-sidebar__title + .location-sidebar__form::before{background:rgba(201,100,33,.2)}
+    .bv.bv-6 .location-sidebar__form .input{background:var(--white)}
+    :root[data-theme="dark"] .bv.bv-6 .location-sidebar__form .input{background:var(--dark-card)}
+    .bv.bv-6 .qty__btn{border-color:transparent;background:var(--white)}
+    :root[data-theme="dark"] .bv.bv-6 .qty__btn{background:var(--dark-card)}
+    .bv.bv-6 .location-details .location-sidebar--contact .location-sidebar__form .location-sidebar__button{border-radius:var(--radius-sm)}
+    </style>
+</head>
+
+<body class="site">
+
+    <header class="header">
+        <div class="container header__inner">
+
+            <a href="home.html" class="logo">
+                <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                <span class="logo__text">CityTur</span>
+            </a>
+
+            <button class="header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span></span><span></span><span></span></button>
+            <div class="header__menu" id="header-menu">
+            <nav class="nav" aria-label="Основная навигация">
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="places-menu" aria-current="true">Места</button>
+                    <div class="nav__dropdown" id="places-menu"><div class="nav__panel">
+                        <a href="restaurants.html">Рестораны</a>
+                        <a href="#">Кафе и кофейни</a>
+                        <a href="#">Суши и пицца</a>
+                        <a href="#">Бары</a>
+                        <a href="hotel.html">Отели</a>
+                        <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
+                    </div></div>
+                </div>
+                <div class="nav__item">
+                    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="activities-menu">Активности</button>
+                    <div class="nav__dropdown" id="activities-menu"><div class="nav__panel">
+                        <a href="#">Экскурсии и прогулки</a>
+                        <a href="#">Дегустации и гастротуры</a>
+                        <a href="#">Мастер-классы</a>
+                        <a href="#">Квесты и игры</a>
+                        <a href="#">Активный отдых</a>
+                    </div></div>
+                </div>
+                <a href="events.html">Мероприятия</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#" class="header__icon-btn" aria-label="Избранное">
+                    <span class="header__icon header__icon--heart" aria-hidden="true"></span>
+                </a>
+                <button class="header__lang" type="button" aria-label="Язык: русский">
+                    <span class="header__icon header__icon--globe" aria-hidden="true"></span>
+                    <span>ru</span>
+                </button>
+                <a href="#" class="header__icon-btn" aria-label="Личный кабинет">
+                    <span class="header__icon header__icon--user" aria-hidden="true"></span>
+                </a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+        <main>
+        <div class="container bv-intro">
+            <div class="breadcrumbs"><a href="home.html">Главная</a> / <a href="restaurant.html">Casa Mare</a> / Варианты первого блока</div>
+            <h1>Первый блок места: варианты</h1>
+            <p class="page-lead">Название, контакты, описание и форма справа на примере ресторана Casa Mare. Состав и расположение везде одинаковые, меняется оформление.</p>
+        </div>
+
+        <div class="container">
+            <div class="bv-label"><span class="bv-label__num">1</span><div><h2>Сейчас на сайте</h2><p>Контакты в строку с разделителями, иконки в серых квадратах, форма с рамкой.</p></div></div>
+        </div>
+        <div class="bv bv-1">
+        <div class="location-page location-page--panoramic">
+        <div class="location-details container">
+            <div class="location-details__content">
+
+        <section class="location-about">
+            <div class="container">
+
+                <span class="location-about__category">Ресторан</span>
+                <h1 class="location-about__title">Casa Mare</h1>
+
+                <div class="location-inline-contacts" aria-label="Контакты">
+                    <div class="location-sidebar__item location-sidebar__item--compact location-sidebar__item--distance">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-distance.svg?v=o2" alt=""></span>
+                        <div class="location-sidebar__value">350 м от вас</div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-phone.svg?v=o2" alt="Телефон"></span>
+                        <div class="location-sidebar__value"><a href="tel:+37322000120">+373 22 000 120</a></div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-address.svg?v=o2" alt="Адрес"></span>
+                        <div class="location-sidebar__value">бул. Штефан чел Маре, 120, Кишинёв</div>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Casa Mare — ресторан в самом центре Кишинёва, где молдавская домашняя кухня встречается с европейскими блюдами. Большой светлый зал, деревянные столы и открытая кухня создают атмосферу семейного обеда.
+                </p>
+
+                <p class="section-description">
+                    В меню — плацинды, мамалыга с брынзой, зама, блюда на гриле и сезонные салаты. Винная карта собрана из вин небольших молдавских виноделен, а сомелье поможет подобрать вино к каждому блюду.
+                </p>
+
+                <p class="section-description">
+                    Днём сюда заходят на бизнес-ланч, по выходным — на бранч всей семьёй. Летом работает терраса с видом на бульвар, а по пятницам вечером играет живая музыка: джаз и акустические концерты.
+                </p>
+
+                <p class="section-description">
+                    Ресторан принимает банкеты и праздники до 60 гостей. Столик на вечер пятницы и выходных лучше забронировать заранее. Если у гостей есть пищевые ограничения, сообщите о них при бронировании.
+                </p>
+
+            </div>
+        </section>
+
+            </div>
+            <div class="location-details__contacts">
+                <aside class="location-sidebar location-sidebar--contact" aria-label="Бронирование столика">
+                    <h3 class="location-sidebar__title">Отправить заявку</h3>
+                    <form class="location-sidebar__form">
+                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Дата</span><input class="input" type="date" name="date" required></label>
+                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество человек</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше человек">−</button><input class="qty__input" type="number" name="guests" value="2" min="1" max="60" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше человек">+</button></div></div>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">ЗАБРОНИРОВАТЬ</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">ЗАБРОНИРОВАТЬ</span></button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+        </div>
+        </div>
+
+        <div class="container">
+            <div class="bv-label"><span class="bv-label__num">2</span><div><h2>Список и акцентная форма</h2><p>Контакты столбиком, форма со скруглёнными углами и оранжевой полосой сверху.</p></div></div>
+        </div>
+        <div class="bv bv-2">
+        <div class="location-page location-page--panoramic">
+        <div class="location-details container">
+            <div class="location-details__content">
+
+        <section class="location-about">
+            <div class="container">
+
+                <span class="location-about__category">Ресторан</span>
+                <h1 class="location-about__title">Casa Mare</h1>
+
+                <div class="location-inline-contacts" aria-label="Контакты">
+                    <div class="location-sidebar__item location-sidebar__item--compact location-sidebar__item--distance">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-distance.svg?v=o2" alt=""></span>
+                        <div class="location-sidebar__value">350 м от вас</div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-phone.svg?v=o2" alt="Телефон"></span>
+                        <div class="location-sidebar__value"><a href="tel:+37322000120">+373 22 000 120</a></div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-address.svg?v=o2" alt="Адрес"></span>
+                        <div class="location-sidebar__value">бул. Штефан чел Маре, 120, Кишинёв</div>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Casa Mare — ресторан в самом центре Кишинёва, где молдавская домашняя кухня встречается с европейскими блюдами. Большой светлый зал, деревянные столы и открытая кухня создают атмосферу семейного обеда.
+                </p>
+
+                <p class="section-description">
+                    В меню — плацинды, мамалыга с брынзой, зама, блюда на гриле и сезонные салаты. Винная карта собрана из вин небольших молдавских виноделен, а сомелье поможет подобрать вино к каждому блюду.
+                </p>
+
+                <p class="section-description">
+                    Днём сюда заходят на бизнес-ланч, по выходным — на бранч всей семьёй. Летом работает терраса с видом на бульвар, а по пятницам вечером играет живая музыка: джаз и акустические концерты.
+                </p>
+
+                <p class="section-description">
+                    Ресторан принимает банкеты и праздники до 60 гостей. Столик на вечер пятницы и выходных лучше забронировать заранее. Если у гостей есть пищевые ограничения, сообщите о них при бронировании.
+                </p>
+
+            </div>
+        </section>
+
+            </div>
+            <div class="location-details__contacts">
+                <aside class="location-sidebar location-sidebar--contact" aria-label="Бронирование столика">
+                    <h3 class="location-sidebar__title">Отправить заявку</h3>
+                    <form class="location-sidebar__form">
+                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Дата</span><input class="input" type="date" name="date" required></label>
+                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество человек</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше человек">−</button><input class="qty__input" type="number" name="guests" value="2" min="1" max="60" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше человек">+</button></div></div>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">ЗАБРОНИРОВАТЬ</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">ЗАБРОНИРОВАТЬ</span></button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+        </div>
+        </div>
+
+        <div class="container">
+            <div class="bv-label"><span class="bv-label__num">3</span><div><h2>Контакты-таблетки</h2><p>Каждый контакт в отдельной таблетке с обводкой, форма на сером фоне без рамки, белые поля.</p></div></div>
+        </div>
+        <div class="bv bv-3">
+        <div class="location-page location-page--panoramic">
+        <div class="location-details container">
+            <div class="location-details__content">
+
+        <section class="location-about">
+            <div class="container">
+
+                <span class="location-about__category">Ресторан</span>
+                <h1 class="location-about__title">Casa Mare</h1>
+
+                <div class="location-inline-contacts" aria-label="Контакты">
+                    <div class="location-sidebar__item location-sidebar__item--compact location-sidebar__item--distance">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-distance.svg?v=o2" alt=""></span>
+                        <div class="location-sidebar__value">350 м от вас</div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-phone.svg?v=o2" alt="Телефон"></span>
+                        <div class="location-sidebar__value"><a href="tel:+37322000120">+373 22 000 120</a></div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-address.svg?v=o2" alt="Адрес"></span>
+                        <div class="location-sidebar__value">бул. Штефан чел Маре, 120, Кишинёв</div>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Casa Mare — ресторан в самом центре Кишинёва, где молдавская домашняя кухня встречается с европейскими блюдами. Большой светлый зал, деревянные столы и открытая кухня создают атмосферу семейного обеда.
+                </p>
+
+                <p class="section-description">
+                    В меню — плацинды, мамалыга с брынзой, зама, блюда на гриле и сезонные салаты. Винная карта собрана из вин небольших молдавских виноделен, а сомелье поможет подобрать вино к каждому блюду.
+                </p>
+
+                <p class="section-description">
+                    Днём сюда заходят на бизнес-ланч, по выходным — на бранч всей семьёй. Летом работает терраса с видом на бульвар, а по пятницам вечером играет живая музыка: джаз и акустические концерты.
+                </p>
+
+                <p class="section-description">
+                    Ресторан принимает банкеты и праздники до 60 гостей. Столик на вечер пятницы и выходных лучше забронировать заранее. Если у гостей есть пищевые ограничения, сообщите о них при бронировании.
+                </p>
+
+            </div>
+        </section>
+
+            </div>
+            <div class="location-details__contacts">
+                <aside class="location-sidebar location-sidebar--contact" aria-label="Бронирование столика">
+                    <h3 class="location-sidebar__title">Отправить заявку</h3>
+                    <form class="location-sidebar__form">
+                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Дата</span><input class="input" type="date" name="date" required></label>
+                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество человек</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше человек">−</button><input class="qty__input" type="number" name="guests" value="2" min="1" max="60" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше человек">+</button></div></div>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">ЗАБРОНИРОВАТЬ</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">ЗАБРОНИРОВАТЬ</span></button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+        </div>
+        </div>
+
+        <div class="container">
+            <div class="bv-label"><span class="bv-label__num">4</span><div><h2>Полоса контактов</h2><p>Контакты в полосе между двумя линиями, категория текстом, заголовок формы на персиковой плашке.</p></div></div>
+        </div>
+        <div class="bv bv-4">
+        <div class="location-page location-page--panoramic">
+        <div class="location-details container">
+            <div class="location-details__content">
+
+        <section class="location-about">
+            <div class="container">
+
+                <span class="location-about__category">Ресторан</span>
+                <h1 class="location-about__title">Casa Mare</h1>
+
+                <div class="location-inline-contacts" aria-label="Контакты">
+                    <div class="location-sidebar__item location-sidebar__item--compact location-sidebar__item--distance">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-distance.svg?v=o2" alt=""></span>
+                        <div class="location-sidebar__value">350 м от вас</div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-phone.svg?v=o2" alt="Телефон"></span>
+                        <div class="location-sidebar__value"><a href="tel:+37322000120">+373 22 000 120</a></div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-address.svg?v=o2" alt="Адрес"></span>
+                        <div class="location-sidebar__value">бул. Штефан чел Маре, 120, Кишинёв</div>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Casa Mare — ресторан в самом центре Кишинёва, где молдавская домашняя кухня встречается с европейскими блюдами. Большой светлый зал, деревянные столы и открытая кухня создают атмосферу семейного обеда.
+                </p>
+
+                <p class="section-description">
+                    В меню — плацинды, мамалыга с брынзой, зама, блюда на гриле и сезонные салаты. Винная карта собрана из вин небольших молдавских виноделен, а сомелье поможет подобрать вино к каждому блюду.
+                </p>
+
+                <p class="section-description">
+                    Днём сюда заходят на бизнес-ланч, по выходным — на бранч всей семьёй. Летом работает терраса с видом на бульвар, а по пятницам вечером играет живая музыка: джаз и акустические концерты.
+                </p>
+
+                <p class="section-description">
+                    Ресторан принимает банкеты и праздники до 60 гостей. Столик на вечер пятницы и выходных лучше забронировать заранее. Если у гостей есть пищевые ограничения, сообщите о них при бронировании.
+                </p>
+
+            </div>
+        </section>
+
+            </div>
+            <div class="location-details__contacts">
+                <aside class="location-sidebar location-sidebar--contact" aria-label="Бронирование столика">
+                    <h3 class="location-sidebar__title">Отправить заявку</h3>
+                    <form class="location-sidebar__form">
+                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Дата</span><input class="input" type="date" name="date" required></label>
+                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество человек</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше человек">−</button><input class="qty__input" type="number" name="guests" value="2" min="1" max="60" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше человек">+</button></div></div>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">ЗАБРОНИРОВАТЬ</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">ЗАБРОНИРОВАТЬ</span></button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+        </div>
+        </div>
+
+        <div class="container">
+            <div class="bv-label"><span class="bv-label__num">5</span><div><h2>Минимализм</h2><p>Иконки без фона, поля формы с линией снизу, без рамки и заливок, кнопка-таблетка.</p></div></div>
+        </div>
+        <div class="bv bv-5">
+        <div class="location-page location-page--panoramic">
+        <div class="location-details container">
+            <div class="location-details__content">
+
+        <section class="location-about">
+            <div class="container">
+
+                <span class="location-about__category">Ресторан</span>
+                <h1 class="location-about__title">Casa Mare</h1>
+
+                <div class="location-inline-contacts" aria-label="Контакты">
+                    <div class="location-sidebar__item location-sidebar__item--compact location-sidebar__item--distance">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-distance.svg?v=o2" alt=""></span>
+                        <div class="location-sidebar__value">350 м от вас</div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-phone.svg?v=o2" alt="Телефон"></span>
+                        <div class="location-sidebar__value"><a href="tel:+37322000120">+373 22 000 120</a></div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-address.svg?v=o2" alt="Адрес"></span>
+                        <div class="location-sidebar__value">бул. Штефан чел Маре, 120, Кишинёв</div>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Casa Mare — ресторан в самом центре Кишинёва, где молдавская домашняя кухня встречается с европейскими блюдами. Большой светлый зал, деревянные столы и открытая кухня создают атмосферу семейного обеда.
+                </p>
+
+                <p class="section-description">
+                    В меню — плацинды, мамалыга с брынзой, зама, блюда на гриле и сезонные салаты. Винная карта собрана из вин небольших молдавских виноделен, а сомелье поможет подобрать вино к каждому блюду.
+                </p>
+
+                <p class="section-description">
+                    Днём сюда заходят на бизнес-ланч, по выходным — на бранч всей семьёй. Летом работает терраса с видом на бульвар, а по пятницам вечером играет живая музыка: джаз и акустические концерты.
+                </p>
+
+                <p class="section-description">
+                    Ресторан принимает банкеты и праздники до 60 гостей. Столик на вечер пятницы и выходных лучше забронировать заранее. Если у гостей есть пищевые ограничения, сообщите о них при бронировании.
+                </p>
+
+            </div>
+        </section>
+
+            </div>
+            <div class="location-details__contacts">
+                <aside class="location-sidebar location-sidebar--contact" aria-label="Бронирование столика">
+                    <h3 class="location-sidebar__title">Отправить заявку</h3>
+                    <form class="location-sidebar__form">
+                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Дата</span><input class="input" type="date" name="date" required></label>
+                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество человек</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше человек">−</button><input class="qty__input" type="number" name="guests" value="2" min="1" max="60" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше человек">+</button></div></div>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">ЗАБРОНИРОВАТЬ</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">ЗАБРОНИРОВАТЬ</span></button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+        </div>
+        </div>
+
+        <div class="container">
+            <div class="bv-label"><span class="bv-label__num">6</span><div><h2>Тёплая форма</h2><p>Форма на персиковом фоне с белыми полями, иконки контактов в персиковых кругах.</p></div></div>
+        </div>
+        <div class="bv bv-6">
+        <div class="location-page location-page--panoramic">
+        <div class="location-details container">
+            <div class="location-details__content">
+
+        <section class="location-about">
+            <div class="container">
+
+                <span class="location-about__category">Ресторан</span>
+                <h1 class="location-about__title">Casa Mare</h1>
+
+                <div class="location-inline-contacts" aria-label="Контакты">
+                    <div class="location-sidebar__item location-sidebar__item--compact location-sidebar__item--distance">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-distance.svg?v=o2" alt=""></span>
+                        <div class="location-sidebar__value">350 м от вас</div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-phone.svg?v=o2" alt="Телефон"></span>
+                        <div class="location-sidebar__value"><a href="tel:+37322000120">+373 22 000 120</a></div>
+                    </div>
+                    <div class="location-sidebar__item location-sidebar__item--compact">
+                        <span class="location-sidebar__icon"><img src="img/icons/contact-bold-address.svg?v=o2" alt="Адрес"></span>
+                        <div class="location-sidebar__value">бул. Штефан чел Маре, 120, Кишинёв</div>
+                    </div>
+                </div>
+
+                <p class="section-description">
+                    Casa Mare — ресторан в самом центре Кишинёва, где молдавская домашняя кухня встречается с европейскими блюдами. Большой светлый зал, деревянные столы и открытая кухня создают атмосферу семейного обеда.
+                </p>
+
+                <p class="section-description">
+                    В меню — плацинды, мамалыга с брынзой, зама, блюда на гриле и сезонные салаты. Винная карта собрана из вин небольших молдавских виноделен, а сомелье поможет подобрать вино к каждому блюду.
+                </p>
+
+                <p class="section-description">
+                    Днём сюда заходят на бизнес-ланч, по выходным — на бранч всей семьёй. Летом работает терраса с видом на бульвар, а по пятницам вечером играет живая музыка: джаз и акустические концерты.
+                </p>
+
+                <p class="section-description">
+                    Ресторан принимает банкеты и праздники до 60 гостей. Столик на вечер пятницы и выходных лучше забронировать заранее. Если у гостей есть пищевые ограничения, сообщите о них при бронировании.
+                </p>
+
+            </div>
+        </section>
+
+            </div>
+            <div class="location-details__contacts">
+                <aside class="location-sidebar location-sidebar--contact" aria-label="Бронирование столика">
+                    <h3 class="location-sidebar__title">Отправить заявку</h3>
+                    <form class="location-sidebar__form">
+                        <label class="location-sidebar__field"><span class="visually-hidden">Имя</span><input class="input" type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
+                        <label class="location-sidebar__field"><span class="visually-hidden">Телефон</span><input class="input" type="tel" name="phone" placeholder="+373 __ ___ ___" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="location-sidebar__field"><span class="location-sidebar__field-label">Дата</span><input class="input" type="date" name="date" required></label>
+                        <div class="location-sidebar__field"><span class="location-sidebar__field-label" id="guests-label">Количество человек</span><div class="qty" role="group" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="-1" aria-label="Меньше человек">−</button><input class="qty__input" type="number" name="guests" value="2" min="1" max="60" step="1" inputmode="numeric" aria-labelledby="guests-label"><button type="button" class="qty__btn" data-step="1" aria-label="Больше человек">+</button></div></div>
+                        <button type="submit" class="location-sidebar__button btn btn--primary btn--lg"><span class="location-sidebar__button-label">ЗАБРОНИРОВАТЬ</span><span class="location-sidebar__button-label location-sidebar__button-label--mobile">ЗАБРОНИРОВАТЬ</span></button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+        </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__top">
+
+                <div class="footer__brand">
+                    <a href="home.html" class="logo">
+                    <svg class="logo__mark" viewBox="0 0 40 48" width="30" height="36" aria-hidden="true"><path d="M20 2C11.2 2 4 9 4 17.6 4 29 20 46 20 46S36 29 36 17.6C36 9 28.8 2 20 2Z" fill="var(--accent)"/><g fill="var(--header-bg)"><rect x="10" y="17" width="5" height="11" rx=".6"/><rect x="16.5" y="10" width="7" height="18" rx=".6"/><rect x="25" y="14" width="5" height="14" rx=".6"/><rect x="9" y="27.5" width="22" height="2" rx="1"/></g></svg>
+                        <span class="logo__text">CityTur</span>
+                </a>
+                    <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                    <div class="theme-switch" role="group" aria-label="Тема сайта">
+                        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Тёмная</button>
+                        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Светлая</button>
+                    </div>
+                </div>
+
+                <nav class="footer__col" aria-label="Город">
+                    <h3 class="footer__title">Город</h3>
+                    <a href="home.html">Главная</a>
+                    <a href="restaurants.html">Рестораны</a>
+                    <a href="#">Кофейни</a>
+                    <a href="#">Бары</a>
+                    <a href="hotel.html">Отели</a>
+                    <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
+                </nav>
+
+                <nav class="footer__col" aria-label="Проект">
+                    <h3 class="footer__title">Проект</h3>
+                    <a href="about.html">О проекте</a>
+                    <a href="partners.html">Партнёрам</a>
+                </nav>
+
+                <div class="footer__col">
+                    <h3 class="footer__title">Контакты</h3>
+                    <a href="mailto:hello@citytur.md">hello@citytur.md</a>
+                    <span>Кишинёв, Молдова</span>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <span>© 2026 CityTur</span>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/include.js?v=23"></script>
+
+</body>
+
+</html>

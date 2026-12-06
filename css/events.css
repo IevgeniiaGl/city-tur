@@ -106,7 +106,7 @@
     width: 18px;
     height: 18px;
     margin-right: 8px;
-    background: var(--accent);
+    background: #342D27;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11.2c0-1 .4-1.8 1.2-2.4l5.4-4.5a2.2 2.2 0 0 1 2.8 0l5.4 4.5c.8.6 1.2 1.4 1.2 2.4V18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM9 16.5h6'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11.2c0-1 .4-1.8 1.2-2.4l5.4-4.5a2.2 2.2 0 0 1 2.8 0l5.4 4.5c.8.6 1.2 1.4 1.2 2.4V18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM9 16.5h6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -157,4 +157,195 @@
     .page-hero + .events .events__grid{
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+/* DATE FILTER (events page): same look as the list / map switch */
+.date-filter{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-gray);
+}
+
+/* Calendar: white like the active switch button */
+.date-filter__icon{
+    flex: 0 0 40px;
+    height: 36px;
+    border-radius: var(--radius-xs);
+    background: var(--white) url("../img/icons/calendar-contact-orange.svg") center / 20px no-repeat;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+.date-filter__body{
+    display: flex;
+    min-width: 0;
+}
+
+.date-filter__label{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.date-filter__range{
+    display: flex;
+    align-items: center;
+}
+
+.date-filter__divider{
+    flex: 0 0 1px;
+    height: 18px;
+    background: var(--line-input);
+}
+
+.date-filter__field{
+    position: relative;
+    width: 118px;
+    padding: 0 12px;
+}
+
+.date-filter__input{
+    position: relative;
+    width: 100%;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: 600 14px/36px var(--font-body);
+    cursor: pointer;
+}
+
+.date-filter__input:focus{
+    outline: none;
+}
+
+/* The whole field opens the calendar */
+.date-filter__input::-webkit-calendar-picker-indicator{
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.date-filter__input.is-empty:not(:focus),
+.date-filter__input.is-empty:not(:focus)::-webkit-datetime-edit{
+    color: transparent;
+}
+
+.date-filter__placeholder{
+    position: absolute;
+    inset: 0 12px;
+    display: flex;
+    align-items: center;
+    color: var(--gray-500);
+    font: 600 14px/36px var(--font-body);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: color var(--transition);
+}
+
+.date-filter__field:hover .date-filter__placeholder{
+    color: var(--text);
+}
+
+.date-filter__input:not(.is-empty) + .date-filter__placeholder,
+.date-filter__input:focus + .date-filter__placeholder{
+    display: none;
+}
+
+.date-filter__input:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.date-filter__clear{
+    flex: 0 0 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.date-filter__clear::before{
+    content: "\00D7";
+    font-size: 20px;
+    line-height: 32px;
+}
+
+.date-filter__clear[hidden]{
+    display: none;
+}
+
+.date-filter__clear:hover{
+    background: var(--white);
+    color: var(--text);
+}
+
+.event-card[hidden],
+.events__empty[hidden]{
+    display: none;
+}
+
+.events__empty{
+    padding: 40px 0;
+    color: var(--gray-600);
+    font-size: 17px;
+    text-align: center;
+}
+
+@media (max-width: 767px){
+    .locations-toolbar:has(.date-filter){
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .date-filter__body,
+    .date-filter__range,
+    .date-filter__field{ flex: 1; }
+
+    .date-filter__field{ width: auto; }
+}
+
+/* The whole event card opens the event page: the title link stretches over the card.
+   "Иду" (booking pop-up) and the heart stay clickable on their own. */
+.event-card{
+    position: relative;
+}
+
+.event-card h3 a{
+    color: inherit;
+}
+
+.event-card h3 a::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.event-card .event-card__button{
+    position: relative;
+    z-index: 2;
+}
+
+/* The heart keeps its own position: absolute (it is also used on location cards) */
+.event-card .event-card__favorite{
+    z-index: 2;
+}
+
+/* The title does not light up when the card is hovered */
+.site .event-card h3 a:hover{
+    color: inherit;
 }

@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CityTur — Кишинёв</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="css/style.css?v=24">
+    <link rel="stylesheet" href="css/style.css?v=186">
+    <script>document.documentElement.dataset.theme = localStorage.getItem("citytur-theme") || "light";</script>
 </head>
 
 <body class="site site--home">
@@ -32,6 +32,7 @@
                         <a href="#">Бары</a>
                         <a href="hotel.html">Отели</a>
                         <a href="#">СПА и фитнес</a>
+                        <a href="culture.html">Театры и культура</a>
                     </div></div>
                 </div>
                 <div class="nav__item">
@@ -65,42 +66,15 @@
 
     <main>
 
-        <section class="hero-slider">
-            <div class="swiper heroSwiper">
-                <div class="swiper-wrapper">
-
-                    <div class="swiper-slide">
-                        <img src="img/citytur/restaurant-01.jpg" alt="">
-                        <div class="hero-overlay"></div>
-                        <div class="hero-content container">
-                            <h1>Куда пойти в Кишинёве сегодня?</h1>
-                            <p>Рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
-                            <a href="restaurants.html" class="btn btn--primary btn--lg">Найти место</a>
-                        </div>
-                    </div>
-
-                    <div class="swiper-slide">
-                        <img src="img/citytur/hero-lobby.jpg" alt="">
-                        <div class="hero-overlay"></div>
-                        <div class="hero-content container">
-                            <h1>Отели и СПА для выходных в городе</h1>
-                            <p>Номера, СПА-программы и предложения для двоих.</p>
-                            <a href="restaurants.html" class="btn btn--primary btn--lg">Найти место</a>
-                        </div>
-                    </div>
-
-                    <div class="swiper-slide">
-                        <img src="img/citytur/restaurant-08.jpg" alt="">
-                        <div class="hero-overlay"></div>
-                        <div class="hero-content container">
-                            <h1>Бронируйте столик без звонков</h1>
-                            <p>Отправляйте заявки в рестораны, отели и СПА прямо на сайте.</p>
-                            <a href="restaurants.html" class="btn btn--primary btn--lg">Найти место</a>
-                        </div>
-                    </div>
-
-                </div>
-                <div class="swiper-pagination"></div>
+        <section class="hero-video">
+            <video class="hero-video__media" autoplay muted loop playsinline preload="auto" poster="img/citytur/hero-video-poster.jpg?v=2" aria-hidden="true">
+                <source src="video/hero.mp4?v=2" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content container">
+                <h1>Куда <span class="hero-accent">пойти в Кишинёве</span> сегодня?</h1>
+                <p>Рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
+                <a href="locations.html" class="btn btn--primary btn--lg">Найти место</a>
             </div>
         </section>
 
@@ -178,71 +152,71 @@
             <div class="container">
 
                 <div class="section-head">
-                    <h2>Предложения недели</h2>
-                    <p>Бранчи, ужины от шефа и СПА-программы в заведениях города.</p>
+                    <h2>Мероприятия в городе</h2>
+                    <p>Ужины, дегустации, вечеринки и мастер-классы в Кишинёве.</p>
                 </div>
 
                 <div class="events__grid">
 
                     <article class="card event-card">
                         <div class="event-card__image">
-                            <img src="img/citytur/cat-brunch.jpg" alt="Бранч выходного дня">
-                            <span class="event-card__date">По выходным</span>
+                            <img src="img/citytur/cat-bar.jpg" alt="Вечер авторских коктейлей" loading="lazy">
+                            <span class="event-card__date">11 декабря 2026</span>
                             <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
                         </div>
 
                         <div class="event-card__body">
-                            <span class="tag tag-orange">Ресторан</span>
+                            <span class="tag tag-purple">Вечеринка</span>
 
-                            <h3>Бранч выходного дня</h3>
+                            <h3><a href="event.html">Вечер авторских коктейлей</a></h3>
 
-                            <div class="event-card__company">Casa Mare</div>
+                            <div class="event-card__company">Sky Bar 360</div>
 
                             <div class="event-card__bottom">
-                                <div class="event-card__price">350 <small>MDL</small></div>
-                                <a href="#" class="btn btn--green event-card__button">Хочу</a>
+                                <div class="event-card__price">300 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
                             </div>
                         </div>
                     </article>
 
                     <article class="card event-card">
                         <div class="event-card__image">
-                            <img src="img/citytur/offer-spa.jpg" alt="СПА-день для двоих">
-                            <span class="event-card__date">До 31 октября 2026</span>
+                            <img src="img/citytur/cat-pastry.jpg" alt="Мастер-класс по десертам" loading="lazy">
+                            <span class="event-card__date">12 декабря 2026</span>
                             <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
                         </div>
 
                         <div class="event-card__body">
-                            <span class="tag tag-green">СПА</span>
+                            <span class="tag tag-blue">Мастер-класс</span>
 
-                            <h3>СПА-день для двоих</h3>
+                            <h3><a href="event.html">Мастер-класс по десертам</a></h3>
 
-                            <div class="event-card__company">Aqua SPA</div>
+                            <div class="event-card__company">Dolce Pâtisserie</div>
 
                             <div class="event-card__bottom">
-                                <div class="event-card__price">1200 <small>MDL</small></div>
-                                <a href="#" class="btn btn--green event-card__button">Хочу</a>
+                                <div class="event-card__price">500 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
                             </div>
                         </div>
                     </article>
 
                     <article class="card event-card">
                         <div class="event-card__image">
-                            <img src="img/citytur/restaurant-03.jpg" alt="Ужин от шефа: 5 блюд">
-                            <span class="event-card__date">24 октября 2026</span>
+                            <img src="img/citytur/restaurant-05.jpg" alt="Дегустация молдавских вин" loading="lazy">
+                            <span class="event-card__date">19 декабря 2026</span>
                             <button class="event-card__favorite" type="button" aria-label="В избранное">♡</button>
                         </div>
 
                         <div class="event-card__body">
-                            <span class="tag tag-orange">Ресторан</span>
+                            <span class="tag tag-green">Дегустация</span>
 
-                            <h3><a href="event.html">Иммерсивный ужин «Пять чувств»</a></h3>
+                            <h3><a href="event.html">Дегустация молдавских вин</a></h3>
 
-                            <div class="event-card__company">Casa Mare</div>
+                            <div class="event-card__company">Pasta &amp; Vino</div>
 
                             <div class="event-card__bottom">
-                                <div class="event-card__price">1450 <small>MDL</small></div>
-                                <a href="event.html" class="btn btn--green event-card__button">Хочу</a>
+                                <div class="event-card__price">650 <small>MDL</small></div>
+                                <a href="#" class="btn btn--green event-card__button">Иду</a>
                             </div>
                         </div>
                     </article>
@@ -301,8 +275,8 @@
 
                             <h3>Kofeinia Centru</h3>
 
-                            <div class="location-card__meta">
-                                <span>800 м от вас</span>
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>800 м до центра</span>
                             </div>
                         </div>
                         </a>
@@ -343,8 +317,8 @@
 
                             <h3>Hotel Central</h3>
 
-                            <div class="location-card__meta">
-                                <span>1,4 км от вас</span>
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>1,4 км до центра</span>
                             </div>
                         </div>
                         </a>
@@ -385,8 +359,8 @@
 
                             <h3>Dolce Pâtisserie</h3>
 
-                            <div class="location-card__meta">
-                                <span>2,7 км от вас</span>
+                            <div class="location-card__meta location-card__meta--center">
+                                <span>2,7 км до центра</span>
                             </div>
                         </div>
                         </a>
@@ -410,7 +384,10 @@
                         <span class="logo__text">CityTur</span>
                 </a>
                     <p class="footer__about">Городской гид по Кишинёву: рестораны, кофейни, бары, отели и СПА рядом с вами.</p>
-                    <p class="footer__about">Фото: Wikimedia Commons, авторы и лицензии в <a href="img/citytur/CREDITS.txt">CREDITS.txt</a>.</p>
+                    <div class="theme-switch" role="group" aria-label="Тема сайта">
+                        <button type="button" class="theme-switch__btn" data-theme-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Тёмная</button>
+                        <button type="button" class="theme-switch__btn" data-theme-set="light" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>Светлая</button>
+                    </div>
                 </div>
 
                 <nav class="footer__col" aria-label="Город">
@@ -421,6 +398,7 @@
                     <a href="#">Бары</a>
                     <a href="hotel.html">Отели</a>
                     <a href="#">СПА</a>
+                    <a href="culture.html">Театры и культура</a>
                 </nav>
 
                 <nav class="footer__col" aria-label="Проект">
@@ -445,9 +423,7 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/include.js?v=7"></script>
+    <script src="js/include.js?v=23"></script>
 
 </body>
 
